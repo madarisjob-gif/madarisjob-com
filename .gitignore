@@ -1,0 +1,20 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & caches
+node_modules/
+.firebase/
+.surge/
+dist/
+dist-firebase/
+
+# Backups, archives & APK build artifacts
+backups/
+*.bak
+*.zip
+*.apk
+*.apk.*
+android_build/
+

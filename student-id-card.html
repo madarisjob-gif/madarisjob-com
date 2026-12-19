@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="icon" href="assets/logo.jpg">
+  <title>PVC شناختی کارڈ اسٹوڈیو | Madrasa Islamia Basatpur</title>
+  <meta name="description" content="مدرسہ اسلامیہ بستپور کا باضابطہ آن لائن شناختی کارڈ اسٹوڈیو: طلبہ و اساتذہ کے CR80 PVC آئی ڈی کارڈ بنائیں، تصدیق کریں، PNG/PDF میں ڈاؤن لوڈ کریں۔">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://madrasabasatpur.com/student-id-card.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madrasabasatpur.com/student-id-card.html">
+  <meta property="og:title" content="آئی ڈی کارڈ اسٹوڈیو | PVC ID Card Studio - Madrasa Islamia Basatpur">
+  <meta property="og:description" content="طلبہ و اساتذہ کے باضابطہ CR80 PVC شناختی کارڈز بنانے، تصدیق کرنے اور ڈاؤن لوڈ کرنے کا سرکاری پورٹل۔">
+  <meta property="og:image" content="https://madrasabasatpur.com/assets/og-image.jpg">
+  <meta property="og:site_name" content="Madrasa Basatpur">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PVC ID Card Studio - Madrasa Islamia Basatpur">
+  <meta name="twitter:image" content="https://madrasabasatpur.com/assets/og-image.jpg">
+  
+  <!-- Preload Official Jameel Noori Nastaleeq Regular & Kasheeda Fonts -->
+  <link rel="preload" href="assets/fonts/JameelNooriNastaleeqRegular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JameelNooriNastaleeqKasheeda.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Shared PVC Student & Faculty ID Card Stylesheet -->
+  <link rel="stylesheet" href="css/student-id-card.css?v=20261215_pvc_fix2">
+  <!-- Premium 3D Animation, Parallax & View Transition Stylesheet -->
+  <link rel="stylesheet" href="css/premium-3d.css?v=20261209_3d_v3">
+
+  <!-- Google Fonts: Noto Nastaliq Urdu + Amiri + Outfit + Poppins + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JsBarcode CDN for Barcode generation -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <!-- QRCode.js CDN for dynamic QR Code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- html2canvas & jsPDF for high-res PDF and PNG downloads (deferred for faster load) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+  <!-- Application Default Seed Data -->
+  <script src="js/data.js?v=20261212_audit_v2"></script>
+  <!-- Multilingual Auto-Transliteration & Translation Engine -->
+  <script src="js/transliteration.js?v=20261212_restore_v1"></script>
+  <!-- Universal Client-Side Image Compression (WebP / EXIF Orientation) -->
+  <script src="js/image-compressor.js?v=20261212_restore_v1"></script>
+  <!-- Primary Cloud Database: Supabase PostgreSQL & Realtime Cloud Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-sync.js?v=20261216_cardfix_v1"></script>
+  <!-- Live Visitor Tracker -->
+  <script src="js/visitor-analytics.js?v=20261212_restore_v1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+  <script src="js/photo-processor.js?v=20261212_restore_v1"></script>
+
+  <style>
+    /* ================= OFFICIAL URDU NASTALIQ FONTS (REGULAR & KASHEEDA) ================= */
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq';
+      src: local('Jameel Noori Nastaleeq'),
+           local('Jameel Noori Nastaleeq Regular'),
+           url('assets/fonts/JameelNooriNastaleeqRegular.woff2') format('woff2'),
+           url('assets/fonts/JameelNooriNastaleeqRegular.woff') format('woff');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda';
+      src: local('Jameel Noori Nastaleeq Kasheeda'),
+           url('assets/fonts/JameelNooriNastaleeqKasheeda.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ================= BILINGUAL TYPOGRAPHY ================= */
+    .font-urdu {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif;
+      line-height: 1.8;
+    }
+    .font-urdu-kasheeda {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif;
+      line-height: 1.5;
+    }
+    .font-en {
+      font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= STANDARD CR80 PVC CARD SPECIFICATIONS =================
+       Physical Dimensions: 85.60mm x 53.98mm (Corner Radius: 3.18mm)
+       Aspect Ratio: 1.5858 (85.6 / 53.98)
+       Screen Dimensions: 536px x 338px (Standard 1:1 view scale)
+    ======================================================================== */
+    :root {
+      --card-maroon: #4d0b17;
+      --card-maroon-dark: #3b060f;
+      --card-gold: #c8963e;
+      --card-gold-light: #fbe29d;
+      --card-gold-accent: #d4af37;
+      --card-bg: #fffdf7;
+    }
+
+    /* Base PVC Card Frame */
+    .pvc-card {
+      width: 536px;
+      height: 338px;
+      min-width: 536px;
+      min-height: 338px;
+      max-width: 536px;
+      max-height: 338px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--card-bg);
+      box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(77, 11, 23, 0.15);
+      border: 1px solid rgba(200, 150, 62, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      box-sizing: border-box;
+      background-image: 
+        radial-gradient(rgba(200, 150, 62, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #faf5ea 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Maroon Header Banner (Grand Full-Line Layout) */
+    .card-header-maroon {
+      background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+      border-bottom: 2px solid var(--card-gold-accent);
+      padding: 4px 14px 4px 10px;
+      height: 68px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+
+    .card-header-titles {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 60px;
+      box-sizing: border-box;
+    }
+
+    /* Luxurious Logo Badge with Gold Embossed Rim & Glow */
+    .logo-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #ffd54f;
+      outline: 1.5px solid #d4af37;
+      outline-offset: 1px;
+      box-shadow: 0 0 10px rgba(255, 213, 79, 0.45), 0 3px 6px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      background-color: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Full-Span Header Typography with Fixed Heights - Kasheeda Grand Bold Heading Style */
+    .title-urdu {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+      font-size: 25px;
+      font-weight: 900;
+      color: #ffffff;
+      height: 35px;
+      line-height: 35px;
+      margin: 0;
+      padding: 0;
+      display: block;
+      text-shadow: 0 0 1px rgba(255,255,255,0.85), 0 2px 4px rgba(0,0,0,0.7);
+      letter-spacing: normal !important;
+      font-feature-settings: "kern" 1, "liga" 1;
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+    }
+    .title-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd54f;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      height: 14px;
+      line-height: 14px;
+      margin: 5px 0 0 0;
+      padding: 0;
+      display: block;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .back-title-urdu {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+      height: 40px;
+      line-height: 40px;
+      margin: 0;
+      padding: 0;
+      display: block;
+      text-shadow: 0 0 1px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.6);
+      letter-spacing: normal !important;
+      font-feature-settings: "kern" 1, "liga" 1;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .info-addr-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.25;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .info-nid-val {
+      font-family: monospace;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #701a75;
+      line-height: 1.25;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Madrasa Campus Building Watermark Background */
+    .pvc-building-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pvc-building-watermark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.34) 0%, rgba(255, 253, 247, 0.26) 100%);
+    }
+
+    .pvc-building-watermark-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      opacity: 0.34;
+      filter: contrast(1.08) saturate(1.12) brightness(1.02);
+      transform: scale(1.02);
+    }
+
+    .pvc-building-front-img {
+      object-position: center 32%;
+      opacity: 0.34;
+      filter: contrast(1.08) saturate(1.12) brightness(1.02);
+      transform: scale(1.02);
+    }
+
+    .pvc-building-back-img {
+      object-position: center 32%;
+      opacity: 0.35;
+      filter: contrast(1.08) saturate(1.12) brightness(1.02);
+      transform: scale(1.02);
+    }
+
+    .info-label,
+    #cardNameUrdu,
+    #cardNameEn,
+    #cardFatherUrdu,
+    #cardFatherEn,
+    #cardIdVal,
+    #cardNationalId,
+    #cardClass,
+    #cardRollNo,
+    #cardBloodGroup,
+    #cardSession,
+    #cardPhone,
+    #cardBackAddress {
+      text-shadow: 0 0 6px rgba(255, 253, 247, 0.98), 0 0 2px rgba(255, 255, 255, 0.98);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .guideline-item {
+      font-size: 17.5px !important;
+      line-height: 1.5 !important;
+      font-weight: 800 !important;
+      color: #030712 !important;
+      text-shadow: 0 0 6px rgba(255, 253, 247, 0.98), 0 0 2px rgba(255, 255, 255, 0.98);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pvc-en-address-back {
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: #033d2c;
+      line-height: 1.45;
+      text-align: left;
+      direction: ltr;
+      margin-top: 2px;
+      padding-bottom: 3px;
+      display: block;
+      overflow: visible;
+      text-shadow: 0 0 6px rgba(255, 253, 247, 0.98), 0 0 2px rgba(255, 255, 255, 0.98);
+    }
+
+    /* Maroon Footer Bar */
+    .card-footer-maroon {
+      background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+      border-top: 1.5px solid var(--card-gold-accent);
+      height: 10px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .card-footer-maroon-web {
+      background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+      border-top: 1.5px solid var(--card-gold-accent);
+      height: 20px;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd700;
+      font-family: Poppins, monospace, sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding-bottom: 1px;
+      letter-spacing: 0.7px;
+    }
+
+    /* Photo Frame with Golden Double-Border */
+    .photo-gold-frame {
+      width: 106px;
+      height: 130px;
+      border: 2px solid #b8860b;
+      outline: 1.5px solid #d4af37;
+      outline-offset: 1px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    /* Dynamic QR Code Container */
+    .qr-container {
+      width: 70px;
+      height: 70px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid rgba(184, 134, 11, 0.45);
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Embossed Metallic Golden Seal Accent */
+    .gold-seal-wrap {
+      width: 72px;
+      height: 72px;
+      opacity: 0.92;
+      filter: drop-shadow(0 3px 5px rgba(74, 12, 22, 0.35));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Information Labels with Authentic Connected Urdu Typography (Zero Letter-Spacing) */
+    .info-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      letter-spacing: normal !important;
+      text-transform: none !important;
+      white-space: nowrap;
+    }
+
+    .info-label .lbl-en {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .info-label .lbl-sep {
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1;
+      margin: 0 1px;
+    }
+
+    .info-label .lbl-ur {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      color: #3a040e !important;
+      letter-spacing: normal !important;
+      text-transform: none !important;
+      direction: rtl !important;
+      unicode-bidi: isolate;
+      line-height: 1.1;
+      display: inline-block;
+    }
+
+    /* Signature Line */
+    .sig-line {
+      width: 100px;
+      height: 1.5px;
+      background: #1f2937;
+      margin-bottom: 2px;
+    }
+
+    /* Dynamic Barcode Container */
+    .barcode-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* Responsive scale wrapper for mobile devices */
+    .card-scale-wrapper {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    @media (max-width: 410px) {
+      .card-scale-wrapper {
+        transform: scale(0.56);
+        margin-bottom: -145px;
+      }
+    }
+    @media (min-width: 411px) and (max-width: 600px) {
+      .card-scale-wrapper {
+        transform: scale(0.66);
+        margin-bottom: -112px;
+      }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      .card-scale-wrapper {
+        transform: scale(0.85);
+        margin-bottom: -50px;
+      }
+    }
+
+    /* Custom Scrollbar for sidebar form */
+    .control-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+    .control-panel::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .print-area, .print-area * {
+        visibility: visible;
+      }
+      .print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-scale-wrapper {
+        transform: none !important;
+        margin: 0 0 20px 0 !important;
+        page-break-after: always;
+      }
+      .pvc-card {
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#FAF8F3] text-[#1F2937] font-sans min-h-screen flex flex-col selection:bg-[#C49A3A] selection:text-white overflow-x-clip max-w-full">
+  <!-- Scroll Reading Progress Bar -->
+  <div id="mibScrollProgress" class="mib-scroll-progress no-print" aria-hidden="true"></div>
+
+  <!-- ================= TOP HEADER BAR ================= -->
+  <header class="bg-[#0E4D2D] mib-particles-host text-white border-b-2 border-[#C49A3A]/80 shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <img src="assets/logo.jpg" alt="Logo" width="507" height="512" decoding="async" class="w-12 h-12 sm:w-14 sm:h-14 mib-logo-medallion-sm rounded-full border-2 border-gold-400 shadow object-cover bg-[#05231a]">
+          <div>
+            <h1 class="font-urdu text-base sm:text-lg font-bold text-white group-hover:text-gold-300 transition leading-tight">
+              مدرسہ اسلامیہ بستپور بارا نیپال
+            </h1>
+            <p class="text-[10px] sm:text-[11px] font-sans font-bold text-gold-400 uppercase tracking-wider">
+              CR80 PVC Identity Card Studio (Students & Teachers)
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="shareActiveCardLink()" class="px-3.5 py-2 rounded-xl bg-teal-800 hover:bg-teal-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5 border border-teal-400/50" title="اس کارڈ کا لائیو لنک کاپی کر کے واٹس ایپ پر بھیجیں">
+          <i class="fa-solid fa-share-nodes text-amber-300"></i>
+          <span>لنک شیئر کریں</span>
+        </button>
+        <button onclick="saveCardChanges()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow transition flex items-center gap-1.5 border border-emerald-400/50">
+          <i class="fa-solid fa-floppy-disk text-gold-300"></i>
+          <span>محفوظ کریں</span>
+        </button>
+        <button onclick="printCard()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-print text-gold-400"></i>
+          <span class="hidden sm:inline">پرنٹ</span>
+        </button>
+        <button onclick="downloadPDF(this)" class="px-4 py-2 rounded-xl bg-gold-gradient hover:brightness-105 text-emerald-950 font-bold text-xs shadow-md active:scale-95 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>ڈاؤنلوڈ PDF</span>
+        </button>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i>
+          <span>ویب سائٹ</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast for Save / Update Feedback -->
+  <div id="pvcToast" class="fixed top-16 right-4 z-50 bg-emerald-900 text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-gold-400 font-urdu text-xs font-bold flex items-center gap-2 transform translate-y-[-100px] opacity-0 transition duration-300 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+    <span id="pvcToastMsg">تبدیلیاں کامیابی سے محفوظ ہو گئیں!</span>
+  </div>
+
+  <!-- Main Content Layout (Sidebar Controls + Live Preview) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
+    
+    <!-- LEFT / CONTROLS PANEL (Sticky on Desktop) -->
+    <aside class="w-full lg:w-[410px] bg-white rounded-3xl p-5 sm:p-6 shadow-xl border border-stone-200 control-panel no-print shrink-0">
+      
+      <!-- Top Title & Badge -->
+      <div class="flex justify-between items-center pb-3 mb-3 border-b border-stone-200">
+        <div>
+          <h2 class="font-urdu font-bold text-base text-emerald-950 flex items-center gap-2">
+            <i class="fa-solid fa-id-card-clip text-gold-600"></i>
+            <span>پی وی سی کارڈ ڈیزائنر و ایڈیٹر</span>
+          </h2>
+          <p class="text-[11px] text-stone-500 font-urdu">خودکار ڈیٹا بھرا ہوا آئے گا، آپ ترمیم بھی کر سکتے ہیں</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold font-en">CR80 PVC</span>
+      </div>
+
+      <!-- 1. Card Category / Role Switcher Tabs (Students vs Teachers) -->
+      <div class="mb-3.5">
+        <label class="block text-[11px] font-bold text-stone-700 mb-1 font-urdu">شناختی کارڈ کی قسم (Card Category):</label>
+        <div class="grid grid-cols-2 gap-2 bg-stone-100 p-1 rounded-2xl border border-stone-200">
+          <button type="button" id="roleBtnStudent" onclick="switchCardRole('student')" class="py-2 px-3 rounded-xl bg-emerald-900 text-white font-bold text-xs font-urdu shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-user-graduate text-gold-400"></i>
+            <span>طالب علم (Student)</span>
+          </button>
+          <button type="button" id="roleBtnFaculty" onclick="switchCardRole('faculty')" class="py-2 px-3 rounded-xl bg-transparent text-stone-700 hover:text-emerald-950 font-bold text-xs font-urdu transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-chalkboard-user text-amber-600"></i>
+            <span>استاد / فیکلٹی (Teacher)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Dynamic Comprehensive Presets / Person Selector -->
+      <div class="mb-4">
+        <label class="block text-[11px] font-bold text-stone-700 mb-1 font-urdu" for="presetSelector">طالب علم یا استاد منتخب کریں (Select Person):</label>
+        <select id="presetSelector" onchange="handlePresetSelection(this.value)" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-stone-50 font-urdu focus:outline-none focus:border-emerald-700">
+          <!-- Dynamically populated by JS with all Teachers & Students -->
+        </select>
+      </div>
+
+      <!-- 3. Edit Form (Adapts dynamically between Student & Faculty) -->
+      <form id="cardEditForm" onsubmit="event.preventDefault(); updatePreview();" class="space-y-3">
+        
+        <!-- Name in Urdu & English -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="lblUrduName" class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputNameUrdu">نام (اردو) *</label>
+            <input type="text" id="inputNameUrdu" value="عبداللہ" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+          </div>
+          <div>
+            <label id="lblEnName" class="block text-[11px] font-bold text-stone-700 mb-0.5 font-en" for="inputNameEn">Name (English) *</label>
+            <input type="text" id="inputNameEn" value="Abdullah" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-en focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Designation (For Faculty only) -->
+        <div id="rowDesignation" class="grid grid-cols-2 gap-2 hidden">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputDesigUrdu">منصب / عہدہ (اردو) *</label>
+            <input type="text" id="inputDesigUrdu" value="صدر المدرسین و ناظمِ تعلیمات" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-en" for="inputDesigEn">Designation (English) *</label>
+            <input type="text" id="inputDesigEn" value="Head Mudarris & Academic Director" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-en focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Father's Name (Urdu & English) -->
+        <div id="rowFatherName" class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputFatherUrdu">والد کا نام (اردو) *</label>
+            <input type="text" id="inputFatherUrdu" value="نور الہدیٰ" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-en" for="inputFatherEn">Father Name (English) *</label>
+            <input type="text" id="inputFatherEn" value="Noorul Huda" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-en focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Class & Roll No (For Student only) -->
+        <div id="rowStudentClassRoll" class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputClass">تعلیمی درجہ / شعبہ *</label>
+            <input type="text" id="inputClass" value="درجہ حفظ القرآن" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputRollNo">رول نمبر (Roll No) *</label>
+            <input type="text" id="inputRollNo" value="MIB-01" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-mono font-bold focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Student Category Badge (For Student only) -->
+        <div id="rowStudentBadge">
+          <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputCategoryBadge">زمرہ / بیج (Category) *</label>
+          <select id="inputCategoryBadge" onchange="handleCategoryBadgeChange()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+            <option value="مقیم طالب علم (دار الاقامہ)">مقیم طالب علم (دار الاقامہ)</option>
+            <option value="مقامی طالب علم (بنین)">مقامی طالب علم (بنین)</option>
+            <option value="مقامی طالبہ (بنات)">مقامی طالبہ (بنات)</option>
+          </select>
+        </div>
+
+        <!-- ID Card Number (Student ID / Faculty ID) & National ID -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="lblIdCardNo" class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputIdNumber">آئی ڈی کارڈ نمبر *</label>
+            <input type="text" id="inputIdNumber" value="BSTP-01" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-mono font-bold uppercase focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+          <div id="colNationalId">
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputNationalId">ملکی شناختی نمبر (National ID)</label>
+            <input type="text" id="inputNationalId" value="12-01-78-04521" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-mono font-bold focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Session / Validity & Phone Number -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="lblSession" class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputSession">تعلیمی سال / میعاد</label>
+            <input type="text" id="inputSession" value="2026-2027ء" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputPhone">رابطہ فون نمبر *</label>
+            <input type="text" id="inputPhone" value="+977 9801490395" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-mono focus:outline-none focus:border-emerald-700" dir="ltr">
+          </div>
+        </div>
+
+        <!-- Blood Group (For Faculty only) -->
+        <div id="rowFacultyBlood" class="hidden">
+          <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputBloodGroup">بلڈ گروپ (Blood Group)</label>
+          <input type="text" id="inputBloodGroup" value="B+" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-mono font-bold focus:outline-none focus:border-emerald-700" dir="ltr">
+        </div>
+
+        <!-- Address on Back Card (Bilingual Urdu & English) -->
+        <div>
+          <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-urdu" for="inputAddress">پتہ اردو میں (برائے پشت کارڈ)</label>
+          <input type="text" id="inputAddress" value="بستپور، ضلع بارا، مدھیش، نیپال" oninput="updatePreview()" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-urdu focus:outline-none focus:border-emerald-700">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-stone-700 mb-0.5 font-sans" for="inputAddressEn">Address (English):</label>
+          <input type="text" id="inputAddressEn" value="Basatpur, Bara, Madhesh, Nepal" oninput="updatePreview()" dir="ltr" class="w-full px-2.5 py-1.5 text-xs rounded-xl border border-stone-300 font-sans font-semibold text-left focus:outline-none focus:border-emerald-700">
+        </div>
+
+        <!-- Photo Upload & Actions -->
+        <div>
+          <label class="block text-[11px] font-bold text-stone-700 mb-1 font-urdu">پاسپورٹ سائز تصویر (Photo):</label>
+          <div class="flex items-center gap-2">
+            <label class="flex-1 cursor-pointer px-3 py-2 rounded-xl border-2 border-dashed border-emerald-600 bg-emerald-50/50 hover:bg-emerald-100/60 transition text-center text-xs font-bold text-emerald-900 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-cloud-arrow-up text-emerald-700"></i>
+              <span>نئی تصویر اپلوڈ کریں</span>
+              <input type="file" id="photoFileInput" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+            </label>
+            <button type="button" onclick="clearCustomPhoto()" title="تصویر خالی رکھیں" class="px-2.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>خالی</span>
+            </button>
+            <button type="button" onclick="resetToSamplePhoto()" title="اصل تصویر بحال کریں" class="px-2.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold transition">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+
+          <!-- Auto Background Replacement Options -->
+          <div class="mt-2 pt-2 border-t border-stone-200 flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[11px] font-bold text-stone-700 font-urdu flex items-center gap-1">
+              <i class="fa-solid fa-wand-magic-sparkles text-gold-600"></i>
+              <span>خودکار بیک گراؤنڈ:</span>
+            </span>
+            <div class="inline-flex items-center gap-1 bg-stone-100 p-1 rounded-xl text-[10px] font-urdu">
+              <button type="button" onclick="setPhotoBgOption('blue')" id="btnBgBlue" class="px-2 py-0.5 rounded-lg font-bold bg-blue-700 text-white shadow-xs transition flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-blue-600 border border-white"></span>
+                <span>پاسپورٹ نیلا</span>
+              </button>
+              <button type="button" onclick="setPhotoBgOption('skyblue')" id="btnBgSkyblue" class="px-2 py-0.5 rounded-lg text-stone-700 hover:bg-white transition flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-sky-400 border border-stone-300"></span>
+                <span>ہلکا نیلا</span>
+              </button>
+              <button type="button" onclick="setPhotoBgOption('white')" id="btnBgWhite" class="px-2 py-0.5 rounded-lg text-stone-700 hover:bg-white transition flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-white border border-stone-300"></span>
+                <span>سفید</span>
+              </button>
+              <button type="button" onclick="setPhotoBgOption('original')" id="btnBgOriginal" class="px-2 py-0.5 rounded-lg text-stone-700 hover:bg-white transition flex items-center gap-1">
+                <span>اصل</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="pt-2 flex items-center gap-2">
+          <button type="button" onclick="saveCardChanges()" class="flex-1 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+            <span>تبدیلیاں محفوظ کریں (Save)</span>
+          </button>
+          <button type="button" onclick="createNewBlankForm()" class="px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i>
+            <span>نیا فارم</span>
+          </button>
+          <button type="button" onclick="deleteCurrentPvcRecord()" title="اس ریکارڈ کو ڈیٹا بیس سے مکمل حذف کریں" class="px-3 py-2.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition flex items-center gap-1 border border-red-200">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>حذف</span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Side Actions & Downloads -->
+      <div class="mt-5 pt-4 border-t border-stone-200 space-y-2">
+        <button onclick="downloadPNG('front', this)" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold shadow flex items-center justify-center gap-2 transition active:scale-95">
+          <i class="fa-solid fa-image text-gold-400"></i>
+          <span>ڈاؤنلوڈ سامنے کا کارڈ (Front PNG)</span>
+        </button>
+        <button onclick="downloadPNG('back', this)" class="w-full py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-xs font-bold shadow flex items-center justify-center gap-2 transition active:scale-95">
+          <i class="fa-solid fa-image text-gold-400"></i>
+          <span>ڈاؤنلوڈ پشت کا کارڈ (Back PNG)</span>
+        </button>
+        <button onclick="downloadPDF(this)" class="w-full py-2.5 rounded-xl bg-gold-gradient hover:brightness-105 text-emerald-950 text-xs font-bold shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>ڈاؤنلوڈ دونوں سائیڈ (CR80 PVC PDF)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT / LIVE CARDS DISPLAY (FRONT & BACK) -->
+    <section class="flex-1 w-full flex flex-col items-center">
+      
+      <!-- Top Instructions & Badges -->
+      <div class="w-full max-w-2xl flex flex-col sm:flex-row justify-between items-center gap-2 mb-4 no-print text-center sm:text-right">
+        <div>
+          <h3 id="previewTitle" class="font-urdu text-lg font-bold text-emerald-950">پی وی سی کارڈ لائیو پریویو (Live Preview)</h3>
+          <p class="text-xs text-stone-500 font-urdu">معیاری سائز: 85.6mm × 53.98mm (CR80 ISO/IEC 7810)</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+          <div id="cardApprovalStatusBadge"></div>
+          <button onclick="printCard()" class="px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow transition active:scale-95">
+            <i class="fa-solid fa-print text-gold-400"></i>
+            <span>براہِ راست پرنٹ کریں</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CARDS CONTAINER (Will be printed) -->
+      <div class="print-area w-full flex flex-col items-center gap-8 py-2">
+        
+        <!-- ================= CARD 1: FRONT SIDE (سامنے کا رخ) ================= -->
+        <div class="card-scale-wrapper">
+          <div class="text-xs font-bold text-stone-500 mb-1.5 text-center font-urdu no-print">
+            <i class="fa-solid fa-circle-chevron-left text-gold-600"></i> سامنے کا رخ (Front Side - 85.6mm × 53.98mm)
+          </div>
+
+          <div class="mib-pvc-tilt-shell">
+          <div id="cardFront" class="pvc-card" dir="ltr">
+            
+            <!-- STUDENT FRONT LAYOUT (Existing - 100% Unchanged) -->
+            <div id="studentFrontLayout" class="w-full h-full flex flex-col justify-between">
+              <!-- Maroon Top Header with Madrasa Logo & Full-Span Grand Title -->
+              <div class="card-header-maroon">
+                <!-- Madrasa Circular Logo with Gold Rim & Glow -->
+                <div class="logo-badge">
+                  <img src="assets/logo.jpg" alt="Madrasa Logo" width="507" height="512" decoding="async">
+                </div>
+
+                <!-- Header Titles (Full-Span Urdu & English in Dedicated Blocks) -->
+                <div class="card-header-titles">
+                  <div class="title-urdu" dir="rtl">
+                    مدرسہ اسلامیہ بستپور بارا نیپال
+                  </div>
+                  <div class="title-en" dir="ltr">
+                    MADRASA ISLAMIA BASATPUR BARA NEPAL
+                  </div>
+                </div>
+              </div>
+
+              <!-- Optional Sub-banner for Faculty -->
+              <div id="cardFacultyBanner" class="hidden bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-emerald-950 text-[10.5px] font-bold py-0.5 px-3 text-center tracking-wider font-sans uppercase shadow-sm">
+                اسکولی و تدریسی شناختی کارڈ • FACULTY IDENTITY CARD
+              </div>
+
+              <!-- Card Body: Two Columns -->
+              <div class="flex-1 flex gap-3.5 items-stretch relative overflow-hidden" style="box-sizing: border-box; padding: 4px 14px 3px 14px; min-height: 248px;">
+                <!-- Madrasa Building Campus Photo Watermark in Background -->
+                <div class="pvc-building-watermark">
+                  <img src="assets/building_card_front_bg.jpg" alt="Madrasa Campus Front Background" width="1600" height="1200" decoding="async" class="pvc-building-watermark-img pvc-building-front-img">
+                </div>
+
+                <!-- Left Column: Photo & QR Code -->
+                <div class="flex flex-col items-center justify-between shrink-0 relative z-10" style="width: 104px;">
+                  <!-- Photo Frame with Gold Double Border -->
+                  <div class="photo-gold-frame relative overflow-hidden bg-white">
+                    <img id="cardPhotoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="طالب علم کی تصویر" width="1" height="1" decoding="async" class="w-full h-full object-cover hidden">
+                    <div id="cardPhotoEmptyPlaceholder" class="w-full h-full bg-white flex flex-col items-center justify-center text-center p-1">
+                      <div class="w-10 h-10 rounded-full border border-dashed border-[#b6882b]/50 flex items-center justify-center text-stone-300 mb-1">
+                        <i class="fa-solid fa-user text-lg text-stone-300"></i>
+                      </div>
+                      <span class="text-[7.5px] font-urdu font-bold text-stone-400 leading-tight">تصویر کی جگہ</span>
+                      <span class="text-[6.5px] font-sans font-semibold text-stone-300 uppercase tracking-wider">Photo Here</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic QR Code Container with Verified Badge & Category Badge -->
+                  <div class="flex flex-col items-center mt-auto">
+                    <div id="cardQrCodeBox" class="qr-container"></div>
+                    <div class="flex items-center gap-1 mt-1">
+                      <div class="text-[7px] font-mono font-extrabold text-emerald-950 uppercase tracking-wider bg-white/95 px-1 py-0.5 rounded border border-[#d4af37]/70 shadow-sm flex items-center gap-0.5">
+                        <i class="fa-solid fa-circle-check text-emerald-700 text-[6.5px]"></i>
+                        <span>VERIFIED</span>
+                      </div>
+                      <div id="cardCategoryBadge" dir="rtl" class="text-[7.5px] font-urdu font-bold text-amber-950 bg-amber-100/90 px-1 py-0.5 rounded border border-amber-300 shadow-sm whitespace-nowrap">
+                        مقیم طالب علم
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Details & Golden Seal -->
+                <div class="flex-1 flex flex-col justify-between text-left relative min-w-0 z-10" dir="ltr" style="padding-top: 0;">
+                  
+                  <div style="display: flex; flex-direction: column; gap: 2.5px; padding-top: 1px;">
+                    
+                    <!-- Row 1: Name (Urdu & English Prominent) -->
+                    <div style="border-bottom: 1px solid #e5cf9f; padding-bottom: 1px;">
+                      <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span class="info-label"><span class="lbl-en">NAME</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">نام :</span></span>
+                        <span id="cardNameUrdu" class="font-urdu-kasheeda font-bold text-[19.5px] text-[#3a0610]" dir="rtl">عبداللہ</span>
+                      </div>
+                      <div id="cardNameEn" class="font-sans font-extrabold text-[19.5px] leading-tight text-[#090d16] uppercase tracking-wide">Abdullah</div>
+                    </div>
+
+                    <!-- Row 2 (Faculty only): Designation -->
+                    <div id="cardRowDesig" class="hidden" style="border-bottom: 1px solid #e5cf9f; padding-bottom: 2px;">
+                      <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span class="info-label"><span class="lbl-en">POST</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">منصب :</span></span>
+                        <span id="cardDesigUrdu" class="font-urdu font-bold text-[16px] text-[#3a0610]" dir="rtl">صدر المدرسین و ناظمِ تعلیمات</span>
+                      </div>
+                      <div id="cardDesigEn" class="font-sans font-bold text-[12.5px] text-emerald-950 tracking-wide">Head Mudarris & Academic Director</div>
+                    </div>
+
+                    <!-- Row 3: Father Name (English & Urdu side-by-side) -->
+                    <div id="cardRowFather" style="display: flex; align-items: center; justify-content: space-between;">
+                      <div style="display: flex; align-items: center; gap: 6px;">
+                        <span class="info-label" style="min-width: 95px;"><span class="lbl-en">FATHER</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">والد :</span></span>
+                        <span id="cardFatherEn" class="font-sans font-extrabold text-[14px] text-[#090d16]">Noorul Huda</span>
+                      </div>
+                      <span id="cardFatherUrdu" class="font-urdu font-bold text-[17px] text-[#3a0610]" dir="rtl">نور الہدیٰ</span>
+                    </div>
+
+                    <!-- Row 4: ID Card Number & Blood Group -->
+                    <div id="cardRowId" style="display: flex; align-items: center; justify-content: space-between;">
+                      <div style="display: flex; align-items: center; gap: 6px;">
+                        <span id="cardIdLabel" class="info-label" style="min-width: 95px;"><span id="cardIdLabelEn" class="lbl-en">CARD ID</span><span class="lbl-sep">/</span><span id="cardIdLabelUr" class="lbl-ur" dir="rtl">شناختی نمبر :</span></span>
+                        <bdo dir="ltr" id="cardIdVal" class="font-mono font-extrabold text-[14.5px] text-[#053b2c]" style="unicode-bidi: isolate;">BSTP-01</bdo>
+                      </div>
+                      <div id="cardRowBloodInline" class="hidden" style="display: flex; align-items: center; gap: 4px;">
+                        <span class="info-label"><span class="lbl-en">BLOOD :</span></span>
+                        <bdo dir="ltr" id="cardBloodGroup" class="font-sans font-bold text-[13.5px] text-red-700" style="unicode-bidi: isolate;">B+</bdo>
+                      </div>
+                    </div>
+
+                    <!-- Row 5 (Student only): National ID -->
+                    <div id="cardRowNationalId" style="display: flex; align-items: center; gap: 6px;">
+                      <span class="info-label" style="min-width: 95px;"><span class="lbl-en">NATIONAL ID</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">شناختی نمبر :</span></span>
+                      <bdo dir="ltr" id="cardNationalId" class="info-nid-val font-extrabold text-[#5b0e5f]">—</bdo>
+                    </div>
+
+                    <!-- Row 6 (Student only): Class -->
+                    <div id="cardRowClass" style="display: flex; align-items: center; gap: 6px;">
+                      <span class="info-label" style="min-width: 95px;"><span class="lbl-en">CLASS</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">درجہ :</span></span>
+                      <span id="cardClass" class="font-urdu font-bold text-[16px] text-[#090d16]" dir="rtl">درجہ حفظ القرآن</span>
+                    </div>
+
+                    <!-- Row 7 (Student only): Roll No -->
+                    <div id="cardRowRoll" style="display: flex; align-items: center; gap: 6px;">
+                      <span class="info-label" style="min-width: 95px;"><span class="lbl-en">ROLL NO</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">رول نمبر :</span></span>
+                      <bdo dir="ltr" id="cardRollNo" class="font-mono font-extrabold text-[15px] text-[#053b2c]" style="unicode-bidi: isolate;">MIB-01</bdo>
+                    </div>
+
+                    <!-- Row 8: Academic Session / Validity -->
+                    <div id="cardRowSession" style="display: flex; align-items: center; gap: 6px;">
+                      <span id="cardSessionLabel" class="info-label" style="min-width: 95px;"><span id="cardSessionLabelEn" class="lbl-en">SESSION</span><span class="lbl-sep">/</span><span id="cardSessionLabelUr" class="lbl-ur" dir="rtl">تعلیمی سال :</span></span>
+                      <span class="font-sans font-extrabold text-[14px] text-[#090d16]"><bdo dir="ltr" id="cardSession" style="unicode-bidi: isolate;">2026-2027</bdo></span>
+                    </div>
+
+                    <!-- Row 9: Contact Phone -->
+                    <div id="cardRowPhone" style="display: flex; align-items: center; gap: 6px;">
+                      <span class="info-label" style="min-width: 95px;"><span class="lbl-en">PHONE</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">رابطہ :</span></span>
+                      <bdo dir="ltr" id="cardPhone" class="font-sans font-extrabold text-[14px] text-[#090d16]" style="unicode-bidi: isolate;">+977 9801490395</bdo>
+                    </div>
+
+                  </div>
+
+                  <!-- Bottom Right: Embossed Metallic Golden Seal Accent -->
+                  <div class="absolute bottom-0 right-0 gold-seal-wrap pointer-events-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                      <defs>
+                        <linearGradient id="goldGradFront" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#cf9d38" />
+                          <stop offset="25%" stop-color="#fff2a8" />
+                          <stop offset="50%" stop-color="#b6882b" />
+                          <stop offset="75%" stop-color="#fdf5b7" />
+                          <stop offset="100%" stop-color="#936416" />
+                        </linearGradient>
+                        <linearGradient id="goldRim" x1="100%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#ffe680" />
+                          <stop offset="50%" stop-color="#c59837" />
+                          <stop offset="100%" stop-color="#7a4f09" />
+                        </linearGradient>
+                        <filter id="sealShd" x="-10%" y="-10%" width="120%" height="120%">
+                          <feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#4a3006" flood-opacity="0.35"/>
+                        </filter>
+                      </defs>
+                      <polygon points="98.0,50.0 93.3,53.8 97.3,58.3 92.0,61.3 95.1,66.4 89.4,68.4 91.6,74.0 85.6,75.0 86.8,80.9 80.8,80.8 80.9,86.8 75.0,85.6 74.0,91.6 68.4,89.4 66.4,95.1 61.3,92.0 58.3,97.3 53.8,93.3 50.0,98.0 46.2,93.3 41.7,97.3 38.7,92.0 33.6,95.1 31.6,89.4 26.0,91.6 25.0,85.6 19.1,86.8 19.2,80.8 13.2,80.9 14.4,75.0 8.4,74.0 10.6,68.4 4.9,66.4 8.0,61.3 2.7,58.3 6.7,53.8 2.0,50.0 6.7,46.2 2.7,41.7 8.0,38.7 4.9,33.6 10.6,31.6 8.4,26.0 14.4,25.0 13.2,19.1 19.2,19.2 19.1,13.2 25.0,14.4 26.0,8.4 31.6,10.6 33.6,4.9 38.7,8.0 41.7,2.7 46.2,6.7 50.0,2.0 53.8,6.7 58.3,2.7 61.3,8.0 66.4,4.9 68.4,10.6 74.0,8.4 75.0,14.4 80.9,13.2 80.8,19.2 86.8,19.1 85.6,25.0 91.6,26.0 89.4,31.6 95.1,33.6 92.0,38.7 97.3,41.7 93.3,46.2" fill="url(#goldGradFront)" filter="url(#sealShd)"/>
+                      <circle cx="50" cy="50" r="37" fill="none" stroke="url(#goldRim)" stroke-width="2"/>
+                      <circle cx="50" cy="50" r="32" fill="url(#goldGradFront)" stroke="#fff" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+                      <circle cx="50" cy="50" r="26" fill="none" stroke="url(#goldRim)" stroke-width="1.5"/>
+                      <g transform="translate(50,50) scale(0.65)" stroke="#744a08" fill="#744a08">
+                        <polygon points="0,-12 3,-4 11,-4 5,1 7,9 0,4 -7,9 -5,1 -11,-4 -3,-4" fill="#613e06"/>
+                        <path d="M-15,10 C-18,0 -12,-10 -4,-15" fill="none" stroke-width="2"/>
+                        <path d="M15,10 C18,0 12,-10 4,-15" fill="none" stroke-width="2"/>
+                        <circle cx="-16" cy="2" r="1.5"/>
+                        <circle cx="-13" cy="-6" r="1.5"/>
+                        <circle cx="16" cy="2" r="1.5"/>
+                        <circle cx="13" cy="-6" r="1.5"/>
+                      </g>
+                    </svg>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- Deep Maroon Bottom Accent Strip -->
+              <div class="card-footer-maroon"></div>
+            </div>
+
+            <!-- TEACHER FRONT LAYOUT (Royal Navy & Platinum Silver Smart Pass) -->
+            <div id="teacherFrontLayout" class="w-full h-full flex flex-col justify-between relative overflow-hidden" dir="ltr" style="display: none; background: #ffffff;">
+              <!-- Subtle Islamic Geometric Lattice Overlay -->
+              <div class="teacher-watermark-overlay"></div>
+
+              <!-- Full-Bleed Royal Navy Header with Moroccan Cusped Arch & Platinum Silver Trim -->
+              <div class="teacher-navy-header-wrap relative z-10">
+                <svg viewBox="0 0 536 92" width="536" height="92" preserveAspectRatio="none" class="teacher-navy-arch-svg">
+                  <defs>
+                    <linearGradient id="tNavySpandrel" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#041124" />
+                      <stop offset="100%" stop-color="#0a2342" />
+                    </linearGradient>
+                    <radialGradient id="tNavyDome" cx="50%" cy="42%" r="60%">
+                      <stop offset="0%" stop-color="#123866" />
+                      <stop offset="65%" stop-color="#0a264a" />
+                      <stop offset="100%" stop-color="#05172e" />
+                    </radialGradient>
+                    <linearGradient id="tSilverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#94a3b8" />
+                      <stop offset="18%" stop-color="#f8fafc" />
+                      <stop offset="50%" stop-color="#ffffff" />
+                      <stop offset="82%" stop-color="#f8fafc" />
+                      <stop offset="100%" stop-color="#94a3b8" />
+                    </linearGradient>
+                    <pattern id="tCornerLattice" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <path d="M9 0 L18 9 L9 18 L0 9 Z M0 0 L18 18 M18 0 L0 18" fill="none" stroke="rgba(203,213,225,0.22)" stroke-width="0.65" />
+                    </pattern>
+                  </defs>
+                  <!-- Dark Patterned Corner Spandrels -->
+                  <rect x="0" y="0" width="536" height="89" fill="url(#tNavySpandrel)" />
+                  <rect x="0" y="0" width="536" height="89" fill="url(#tCornerLattice)" />
+                  <!-- Inner Bright Royal Navy Moroccan Arch Dome -->
+                  <path d="M0,88.5 Q10,72 26,65 Q24,49 42,45 Q42,28 60,25 Q64,8 92,0 L444,0 Q472,8 476,25 Q494,28 494,45 Q512,49 510,65 Q526,72 536,88.5 Z" fill="url(#tNavyDome)" />
+                  <!-- Metallic Silver Moroccan Arch Rim & Full-Width Bottom Trim -->
+                  <path d="M0,88.5 Q10,72 26,65 Q24,49 42,45 Q42,28 60,25 Q64,8 92,0 M444,0 Q472,8 476,25 Q494,28 494,45 Q512,49 510,65 Q526,72 536,88.5" fill="none" stroke="url(#tSilverGrad)" stroke-width="2.4" />
+                  <line x1="0" y1="89.8" x2="536" y2="89.8" stroke="url(#tSilverGrad)" stroke-width="3.2" />
+                </svg>
+
+                <!-- Header Titles inside Central Arch -->
+                <div class="absolute inset-x-0 top-0 bottom-[10px] flex flex-col items-center justify-center pointer-events-none" style="z-index: 5;">
+                  <h2 class="teacher-title-urdu" dir="rtl">مدرسہ اسلامیہ بستپور بارا نیپال</h2>
+                  <p class="teacher-title-en" dir="ltr">Madrasa Islamiya Basatpur Bara Nepal</p>
+                </div>
+
+                <!-- Centered Platinum Silver Capsule Badge Straddling Arch Bottom -->
+                <div class="teacher-sub-pill-badge" dir="ltr">
+                  <span class="pill-ar" dir="rtl">بطاقة المعلم</span><span class="pill-en">• FACULTY SMART PASS</span>
+                </div>
+              </div>
+
+              <!-- Card Body: 3 Columns (Metallic Framed Portrait, Bold Info Grid, Crisp Smart Tech) -->
+              <div class="flex-1 flex items-center gap-3 px-3.5 pt-[12px] pb-3.5 relative z-10 min-h-0">
+                
+                <!-- Left Column: Beveled Metallic Silver Portrait -->
+                <div class="flex flex-col items-center justify-center shrink-0" style="width: 112px;">
+                  <div class="teacher-photo-frame relative overflow-hidden">
+                    <img id="teacherPhotoImg" src="assets/mufti_zeyaullah.jpg" alt="Teacher Photo" width="1200" height="1600" decoding="async" class="w-full h-full object-cover object-top rounded-[7px] bg-slate-100">
+                    <div id="teacherPhotoEmptyPlaceholder" class="w-full h-full bg-slate-50 flex flex-col items-center justify-center text-center p-1 hidden rounded-[7px]">
+                      <i class="fa-solid fa-user-tie text-2xl text-slate-400 mb-1"></i>
+                      <span class="text-[9px] font-urdu font-bold text-slate-500">تصویر استاد</span>
+                      <span class="text-[7px] font-sans text-slate-400 uppercase">Faculty Photo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Center Column: High-Contrast Bilingual Information -->
+                <div class="flex-1 flex flex-col justify-center min-w-0 pr-0.5" dir="ltr">
+                  <!-- Row 1: Name -->
+                  <div class="pb-0.5 border-b border-slate-300/90">
+                    <div class="flex items-center justify-between">
+                      <span class="teacher-field-en">Name:</span>
+                      <span class="teacher-field-ur" dir="rtl">نام /</span>
+                    </div>
+                    <div id="teacherNameUrdu" class="teacher-name-kasheeda font-bold text-[17.5px] text-[#071b30] text-right whitespace-nowrap overflow-visible" dir="rtl" style="line-height: 1.58;">
+                      مولانا قاری عبد الحنان صاحب
+                    </div>
+                    <div id="teacherNameEn" class="font-sans font-bold text-[13px] text-slate-900 tracking-normal whitespace-nowrap overflow-visible pb-0.5" style="line-height: 1.38;">
+                      Qari Abdul Hannan
+                    </div>
+                  </div>
+
+                  <!-- Row 2: Designation -->
+                  <div class="py-0.5 border-b border-slate-300/90">
+                    <div class="flex items-center justify-between">
+                      <span class="teacher-field-en">Designation:</span>
+                      <span class="teacher-field-ur" dir="rtl">عہدہ /</span>
+                    </div>
+                    <div id="teacherDesigUrdu" class="teacher-urdu-val font-bold text-[16px] text-[#071b30] text-right whitespace-nowrap overflow-visible" dir="rtl" style="line-height: 1.52;">
+                      استاذ ارشد، شعبہ حفظ و تجوید
+                    </div>
+                    <div id="teacherDesigEn" class="font-sans font-semibold text-[11px] text-slate-800 tracking-normal whitespace-nowrap overflow-visible pb-0.5" style="line-height: 1.35;">
+                      Senior Hifz &amp; Tajweed Professor
+                    </div>
+                  </div>
+
+                  <!-- Row 3 & 4: Divided Metadata Grid -->
+                  <div class="grid grid-cols-2 border-b border-slate-200/80 py-0.5">
+                    <div class="pr-2 border-r border-slate-300 min-w-0">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="teacher-field-en">Teacher ID:</span>
+                        <span class="teacher-field-ur text-[12px]" dir="rtl">فیکلٹی کوڈ /</span>
+                      </div>
+                      <div id="teacherIdVal" class="font-sans font-extrabold text-[12.5px] text-[#071b30] whitespace-nowrap overflow-visible pt-0.5 pb-0.5" style="line-height: 1.35;">
+                        T-102
+                      </div>
+                    </div>
+
+                    <div class="pl-2.5 min-w-0">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="teacher-field-en">Session:</span>
+                        <span class="teacher-field-ur text-[12px]" dir="rtl">سیشن /</span>
+                      </div>
+                      <div id="teacherSessionVal" class="font-sans font-extrabold text-[12.5px] text-[#071b30] whitespace-nowrap overflow-visible pt-0.5 pb-0.5" style="line-height: 1.35;">
+                        2026-2027
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 pt-0.5">
+                    <div class="pr-2 min-w-0">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="teacher-field-en">Contact Phone:</span>
+                        <span class="teacher-field-ur text-[12px]" dir="rtl">رابطہ /</span>
+                      </div>
+                      <div id="teacherPhoneVal" class="font-sans font-bold text-[12px] text-slate-900 whitespace-nowrap overflow-visible pt-0.5 pb-0.5" style="line-height: 1.35;">
+                        +977 9801490395
+                      </div>
+                    </div>
+
+                    <div class="pl-2.5 min-w-0">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="teacher-field-en">Blood Group:</span>
+                        <span class="teacher-field-ur text-[12px]" dir="rtl">بلڈ گروپ /</span>
+                      </div>
+                      <div id="teacherBloodVal" class="font-sans font-extrabold text-[13px] text-[#071b30] whitespace-nowrap overflow-visible pt-0.5 pb-0.5" style="line-height: 1.35;">
+                        B+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Vector Metallic EMV Chip, Crisp QR Code, Vector Silver 8-Point Hologram Star -->
+                <div class="flex flex-col items-center justify-between shrink-0 self-stretch py-0.5" style="width: 68px;">
+                  <!-- Crisp Vector Silver EMV Smart Chip -->
+                  <svg viewBox="0 0 64 48" class="w-[52px] h-[39px] drop-shadow-xs" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="tChipMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc" />
+                        <stop offset="35%" stop-color="#cbd5e1" />
+                        <stop offset="70%" stop-color="#94a3b8" />
+                        <stop offset="100%" stop-color="#e2e8f0" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="60" height="44" rx="7" fill="url(#tChipMetal)" stroke="#64748b" stroke-width="1.4" />
+                    <g fill="none" stroke="#475569" stroke-width="1.2">
+                      <line x1="2" y1="16" x2="21" y2="16" />
+                      <line x1="2" y1="32" x2="21" y2="32" />
+                      <line x1="43" y1="16" x2="62" y2="16" />
+                      <line x1="43" y1="32" x2="62" y2="32" />
+                      <line x1="32" y1="2" x2="32" y2="12" />
+                      <line x1="32" y1="36" x2="32" y2="46" />
+                      <rect x="21" y="12" width="22" height="24" rx="5" fill="rgba(255,255,255,0.28)" />
+                      <line x1="21" y1="24" x2="14" y2="24" />
+                      <line x1="43" y1="24" x2="50" y2="24" />
+                    </g>
+                  </svg>
+
+                  <!-- Crisp High-Contrast QR Code -->
+                  <div class="p-1 bg-white rounded-md border border-slate-300 shadow-xs flex items-center justify-center">
+                    <div id="teacherQrCodeBox" class="w-[56px] h-[56px]"></div>
+                  </div>
+
+                  <!-- Crisp Vector Faceted 8-Point Platinum Silver Hologram Star -->
+                  <svg viewBox="0 0 80 80" class="w-[56px] h-[56px] drop-shadow-xs" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="tHoloA" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc" />
+                        <stop offset="45%" stop-color="#cbd5e1" />
+                        <stop offset="100%" stop-color="#64748b" />
+                      </linearGradient>
+                      <linearGradient id="tHoloB" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#94a3b8" />
+                        <stop offset="50%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#94a3b8" />
+                      </linearGradient>
+                    </defs>
+                    <g stroke="#94a3b8" stroke-width="0.9">
+                      <rect x="16" y="16" width="48" height="48" fill="url(#tHoloA)" opacity="0.92" />
+                      <rect x="16" y="16" width="48" height="48" transform="rotate(45 40 40)" fill="url(#tHoloB)" opacity="0.88" />
+                      <circle cx="40" cy="40" r="19" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9" />
+                      <polygon points="40,14 46,34 66,40 46,46 40,66 34,46 14,40 34,34" fill="url(#tHoloA)" stroke="#64748b" stroke-width="0.7" />
+                      <polygon points="40,22 44,36 58,40 44,44 40,58 36,44 22,40 36,36" fill="#ffffff" opacity="0.65" />
+                      <circle cx="40" cy="40" r="8" fill="url(#tHoloB)" stroke="#94a3b8" stroke-width="0.8" />
+                    </g>
+                  </svg>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          </div>
+        </div>
+
+        <!-- ================= CARD 2: BACK SIDE (پشت کا رخ) ================= -->
+        <div class="card-scale-wrapper">
+          <div class="text-xs font-bold text-stone-500 mb-1.5 text-center font-urdu no-print">
+            <i class="fa-solid fa-circle-chevron-left text-gold-600"></i> پشت کا رخ (Back Side - 85.6mm × 53.98mm)
+          </div>
+
+          <div class="mib-pvc-tilt-shell">
+          <div id="cardBack" class="pvc-card" dir="rtl">
+            
+            <!-- STUDENT BACK LAYOUT (Existing - 100% Unchanged) -->
+            <div id="studentBackLayout" class="w-full h-full flex flex-col justify-between">
+              <!-- Maroon Top Header with Grand Title across Full Line -->
+              <div class="card-header-maroon justify-center !h-[48px] !p-1.5">
+                <div id="cardBackHeaderTitle" class="back-title-urdu" dir="rtl">
+                  مدرسہ اسلامیہ بستپور بارا نیپال • ضروری ہدایات
+                </div>
+              </div>
+
+              <!-- Center Guidelines (4 Numbered Rules in Urdu RTL + Madrasa Contact Strip) -->
+              <div class="px-5 py-0.5 flex-1 flex flex-col justify-center space-y-0 text-right font-urdu text-[15px] text-[#090d16] relative">
+                <!-- Campus Photo Watermark -->
+                <div class="pvc-building-watermark">
+                  <img src="assets/building_card_bg.jpg" alt="Madrasa Campus Background" width="1600" height="1200" decoding="async" class="pvc-building-watermark-img pvc-building-back-img">
+                </div>
+                
+                <div class="guideline-item flex items-start gap-2 relative z-10 text-[15px]" style="font-size: 15px !important; line-height: 1.4 !important;">
+                  <span class="font-bold text-[#4a0c16] text-[16px]">۱.</span>
+                  <span id="guidelineRule1">یہ شناختی کارڈ دورانِ مدرسہ ہر وقت جیب میں رکھنا لازمی ہے۔</span>
+                </div>
+
+                <div class="guideline-item flex items-start gap-2 relative z-10 text-[15px]" style="font-size: 15px !important; line-height: 1.4 !important;">
+                  <span class="font-bold text-[#4a0c16] text-[16px]">۲.</span>
+                  <span>کارڈ کی میعاد تعلیمی سال <bdo dir="ltr" style="font-family: Poppins, sans-serif; font-weight: 700; unicode-bidi: isolate;"><span id="cardBackSession">2026-2027</span></bdo><span style="font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu';">ء</span> تک ہے۔</span>
+                </div>
+
+                <div class="guideline-item flex items-start gap-2 relative z-10 text-[15px]" style="font-size: 15px !important; line-height: 1.4 !important;">
+                  <span class="font-bold text-[#4a0c16] text-[16px]">۳.</span>
+                  <span id="guidelineRule3">کارڈ گم ہونے پر فوراً دفترِ اہتمام سے رجوع فرمائیں۔</span>
+                </div>
+
+                <div class="guideline-item flex flex-col relative z-10 text-[14.5px]" style="gap: 2px; font-size: 14.5px !important; line-height: 1.38 !important;">
+                  <div class="flex items-start gap-2">
+                    <span class="font-bold text-[#3a040e] text-[16px]">۴.</span>
+                    <span id="cardBackAddress">پتہ: بستپور، ضلع بارا، مدھیش، نیپال <span style="margin: 0 4px; color: #b8860b;">|</span> فون: <bdo dir="ltr" style="font-family: Poppins, sans-serif; font-weight: 800; unicode-bidi: isolate;">+977 9801490395</bdo><div dir="ltr" class="pvc-en-address-back" style="font-size: 10px; line-height: 1.45; margin-top: 2px; padding-bottom: 3px;">Address: Basatpur, Bara, Madhesh, Nepal</div></span>
+                  </div>
+                </div>
+
+                <div class="mt-1 px-2.5 py-0.5 rounded bg-[#fef9e7]/95 border border-[#b8860b]/55 flex items-center justify-between gap-2 relative z-10" dir="rtl" style="line-height: 1.35;">
+                  <span class="font-urdu text-[12px] font-bold text-[#3a040e] shrink-0">
+                    <i class="fa-solid fa-phone-volume text-[8.5px] text-[#b8860b] ml-1"></i>مدرسہ کا کنٹیکٹ نمبر:
+                  </span>
+                  <bdo dir="ltr" class="font-sans font-extrabold text-[10px] text-[#090d16] whitespace-nowrap" style="unicode-bidi: isolate; line-height: 1.35;">
+                    IN: +91 9199926301 &nbsp;|&nbsp; NP: +977 9801490395
+                  </bdo>
+                </div>
+
+              </div>
+
+              <!-- Bottom Section: 3 Columns (Signature, Barcode, Principal Seal/Sig) -->
+              <div class="px-5 pb-1 pt-0.5 flex items-end justify-between border-t border-stone-200/80 bg-white/90 shrink-0 relative z-10">
+                
+                <!-- 1. Left: Signatures -->
+                <div class="flex flex-col items-center">
+                  <div class="sig-line"></div>
+                  <span id="lblSignature" class="font-urdu text-[12px] font-bold text-[#1f2937] pb-0.5" style="line-height: 1.4;">دستخط سرپرست</span>
+                </div>
+
+                <!-- 2. Middle: Dynamic Barcode with ID & Madrasa Website -->
+                <div class="barcode-wrap flex flex-col items-center justify-end" dir="ltr">
+                  <svg id="cardBarcodeSvg"></svg>
+                  <div class="card-back-web-text text-[9px] font-mono font-bold text-[#374151] tracking-wider text-center" style="line-height: 1.3;" dir="ltr">madrasabasatpur.com</div>
+                </div>
+
+                <!-- 3. Right: Principal Stamp & Signature -->
+                <div class="flex flex-col items-center relative">
+                  <div class="relative w-[44px] h-[28px] flex items-center justify-center">
+                    <img src="assets/madrasa_seal.png" alt="Seal" width="400" height="400" decoding="async" class="w-[32px] h-[32px] object-contain filter hue-rotate-[320deg] saturate-[2.2] opacity-90 -rotate-6">
+                    <img src="assets/sadr_mudarris_signature.png" alt="Signature" width="900" height="531" decoding="async" class="absolute w-[42px] h-[18px] object-contain -rotate-6 pointer-events-none">
+                  </div>
+                  <span class="font-urdu text-[10px] font-bold text-[#1f2937] pb-0.5" style="line-height: 1.4;">مہر و دستخط مہتمم</span>
+                </div>
+
+              </div>
+
+              <!-- Deep Maroon Bottom Accent Strip with Official Website Address -->
+              <div class="card-footer-maroon-web" dir="ltr">
+                <span class="inline-flex items-center gap-1.5 drop-shadow">
+                  <i class="fa-solid fa-globe text-[9px] text-[#ffd700]"></i>
+                  <span>madrasabasatpur.com</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- TEACHER BACK LAYOUT (Royal Navy & Platinum Silver Guidelines) -->
+            <div id="teacherBackLayout" class="w-full h-full flex flex-col justify-between relative overflow-hidden" dir="rtl" style="display: none; background: #ffffff;">
+              <!-- Subtle Islamic Geometric Lattice Overlay -->
+              <div class="teacher-watermark-overlay"></div>
+
+              <!-- Top Header: Deep Royal Navy with White Kasheeda Urdu and Platinum Silver Trim -->
+              <div class="shrink-0 relative z-10">
+                <div class="teacher-back-header">
+                  <div class="teacher-back-title-kasheeda font-bold text-white tracking-normal drop-shadow text-center">
+                    مدرسہ اسلامیہ بستپور بارا نیپال • ضروری ہدایات
+                  </div>
+                </div>
+                <div class="teacher-back-trim"></div>
+              </div>
+
+              <!-- Middle Guidelines: 3 Prominent Urdu Teacher Rules -->
+              <div class="px-7 py-0.5 flex-1 flex flex-col justify-center space-y-0.5 text-right text-[17px] text-[#0b192c] relative z-10">
+                <div class="flex items-start gap-2.5 teacher-urdu-val" style="line-height: 1.35;">
+                  <span class="font-bold text-[#071b30] text-[18px]">١۔</span>
+                  <span>یہ شناختی کارڈ مدرسہ کی امانت ہے، دورانِ تدریس ہمراہ رکھنا لازمی ہے۔</span>
+                </div>
+                <div class="flex items-start gap-2.5 teacher-urdu-val" style="line-height: 1.35;">
+                  <span class="font-bold text-[#071b30] text-[18px]">۲۔</span>
+                  <span>کارڈ گم ہونے کی صورت میں فوری طور پر دفتر اہتمام کو اطلاع دیں۔</span>
+                </div>
+                <div class="flex items-start gap-2.5 teacher-urdu-val" style="line-height: 1.35;">
+                  <span class="font-bold text-[#071b30] text-[18px]">۳۔</span>
+                  <span>کسی غیر متعلقہ شخص کو کارڈ منتقل کرنا سخت ممنوع ہے۔</span>
+                </div>
+              </div>
+
+              <!-- Full-Width Metallic Platinum Silver Divider Bar -->
+              <div class="teacher-silver-bar shrink-0 relative z-10 flex-col gap-0" style="padding: 2px 14px; min-height: 24px;">
+                <div id="teacherBackAddress" class="teacher-urdu-val font-bold text-[#071b30] text-[13px]" style="line-height: 1.25;">
+                  بستپور، ضلع بارا، مدھیش، نیپال &nbsp;|&nbsp; فون: <bdo dir="ltr" class="font-sans text-[11px] font-extrabold text-[#071b30] inline-block ml-1">+977 9801490395</bdo>
+                </div>
+                <div id="teacherMadrasaContactLine" class="flex items-center justify-center gap-2 text-[#05172e] flex-wrap" dir="rtl" style="line-height: 1.2;">
+                  <span class="teacher-urdu-val font-bold text-[12px] text-[#071b30]">مدرسہ کا کنٹیکٹ نمبر:</span>
+                  <bdo dir="ltr" class="font-sans text-[10.5px] font-extrabold text-[#05172e]" style="unicode-bidi: isolate;">IN: +91 9199926301 &nbsp;|&nbsp; NP: +977 9801490395</bdo>
+                </div>
+              </div>
+
+              <!-- Bottom Section: Clean Calligraphic Signature, Barcode, Madrasa Seal + Muhtamim (Safe Print Margin) -->
+              <div class="px-5 pt-0.5 pb-2.5 flex items-end justify-between bg-white/95 shrink-0 relative z-10" dir="ltr" style="height: 74px;">
+                <!-- 1. Left: Calligraphic Teacher Signature -->
+                <div class="flex flex-col items-center justify-end" style="width: 128px;">
+                  <svg viewBox="0 0 110 34" class="w-[96px] h-[30px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 24 C22 10, 34 6, 36 16 C37 22, 26 27, 22 21 C18 15, 38 9, 48 16 C52 19, 48 24, 56 19 C64 14, 70 12, 76 18 C82 22, 92 12, 100 11" stroke="#071b30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M8 26 Q54 20 98 16" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                  <div class="text-center mt-0.5">
+                    <div class="teacher-urdu-val text-[14px] font-bold text-[#071b30]">دستخط استاذ</div>
+                    <div class="text-[10px] font-sans font-bold text-[#0f172a] leading-tight">Teacher Signature</div>
+                  </div>
+                </div>
+
+                <!-- 2. Center: Crisp Code-128 Barcode -->
+                <div class="flex flex-col items-center justify-end flex-1 px-2">
+                  <svg id="teacherBarcodeSvg" class="max-h-[34px] w-full"></svg>
+                  <div id="teacherBarcodeLabel" class="text-[11px] font-mono font-extrabold text-[#071b30] tracking-wider text-center mt-0.5">
+                    BSTP-FAC-102
+                  </div>
+                </div>
+
+                <!-- 3. Right: Royal Navy Seal + Crisp Muhtamim Signature -->
+                <div class="flex items-end justify-center gap-2" style="width: 152px;">
+                  <img src="assets/madrasa_seal_navy.png" alt="Madrasa Seal" width="400" height="400" decoding="async" class="w-[52px] h-[52px] object-contain shrink-0">
+                  <div class="flex flex-col items-center justify-end">
+                    <img src="assets/muhtamim_sig_navy.png" alt="Muhtamim Signature" width="176" height="100" decoding="async" class="w-[56px] h-[28px] object-contain mb-0.5">
+                    <div class="teacher-urdu-val text-[14px] font-bold text-[#071b30]">مہتمم</div>
+                    <div class="text-[10px] font-sans font-bold text-[#0f172a] leading-tight">Muhtamim</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ADMIN PERMISSION & APPROVAL MODAL FOR PVC ID CARD DOWNLOAD & PRINT -->
+  <div id="pvcApprovalModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-emerald-900 text-center animate-scale-up">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto mb-4 border border-amber-300 shadow-inner">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h4 class="font-urdu text-xl font-bold text-emerald-950 mb-1">ایڈمن کی اجازت ضروری ہے!</h4>
+      <div class="text-[11px] font-sans text-gold-600 font-bold mb-3 uppercase tracking-wider">ID Card Download & Print Authorization</div>
+      <p class="font-urdu text-xs text-stone-600 leading-relaxed mb-4">
+        تعلیمی و انتظامی ضوابط کے تحت شناختی کارڈ ڈاؤن لوڈ یا پرنٹ کرنے کے لیے <strong>مدرسہ ایڈمن کی باضابطہ اجازت یا پاس ورڈ</strong> درج کرنا لازمی ہے۔
+      </p>
+
+      <!-- Student / Faculty Details Box -->
+      <div class="bg-amber-50/80 p-3 rounded-2xl border border-amber-200 text-right text-xs mb-4 space-y-1 font-urdu">
+        <div class="flex items-center justify-between text-stone-700 border-b border-amber-200/60 pb-1">
+          <span class="text-stone-500">حاملِ کارڈ:</span>
+          <strong id="pvcModalPersonName" class="text-emerald-950 font-bold">-</strong>
+        </div>
+        <div class="flex items-center justify-between text-stone-700 border-b border-amber-200/60 pb-1">
+          <span class="text-stone-500">آئی ڈی / رول نمبر:</span>
+          <strong id="pvcModalPersonId" class="font-mono font-bold text-emerald-950">-</strong>
+        </div>
+        <div class="flex items-center justify-between text-stone-700">
+          <span class="text-stone-500">حیثیت:</span>
+          <span id="pvcModalPersonRole" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-bold text-[10px]">طالب علم</span>
+        </div>
+      </div>
+
+      <!-- Quick Admin PIN Input Box -->
+      <div class="mb-4 p-3.5 bg-stone-50 rounded-2xl border border-stone-200 text-right">
+        <label class="block text-xs font-bold text-stone-700 font-urdu mb-1.5 flex items-center justify-between" for="pvcAdminPinInput">
+          <span>ایڈمن پاس ورڈ (Admin PIN) درج کریں:</span>
+          <i class="fa-solid fa-key text-gold-600"></i>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <input type="password" id="pvcAdminPinInput" placeholder="ایڈمن پن درج کریں..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-stone-300 font-mono tracking-widest text-center focus:outline-none focus:border-emerald-700">
+          <button type="button" onclick="verifyPvcAdminPin()" class="px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white font-bold text-xs font-urdu shadow transition">
+            اجازت و ڈاؤنلوڈ
+          </button>
+        </div>
+        <p class="text-[10px] text-stone-400 font-urdu mt-1">پاس ورڈ درج کرنے کے بعد کارڈ فوراً ڈاؤنلوڈ ہو جائے گا</p>
+      </div>
+
+      <div class="space-y-2 font-urdu">
+        <!-- WhatsApp Request Button -->
+        <button type="button" onclick="sendPvcApprovalWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-950 hover:from-emerald-900 hover:to-emerald-950 text-white font-bold text-xs shadow flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-sm text-green-400"></i>
+          <span>واٹس ایپ پر ایڈمن سے اجازت طلب کریں</span>
+        </button>
+        <button type="button" onclick="closePvcApprovalModal()" class="w-full py-2 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-semibold text-xs transition">
+          بند کریں
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ENGINE ================= -->
+  <script>
+    // Security: Admin access is strictly session-based and never persists in localStorage
+    try { localStorage.removeItem('mib_admin_auth'); } catch(e){}
+
+    // State management: active role is 'student' or 'faculty'
+    let activeRole = 'student';
+
+    // Active Card Data Object (Fully populated & editable)
+    let currentPerson = {
+      role: 'student',
+      nameUrdu: "عبداللہ",
+      nameEn: "Abdullah",
+      desigUrdu: "",
+      desigEn: "",
+      fatherUrdu: "نور الہدیٰ",
+      fatherEn: "Noorul Huda",
+      className: "درجہ حفظ القرآن",
+      rollNo: "MIB-01",
+      idNumber: "BSTP-01",
+      nationalId: "—",
+      session: "2026-2027ء",
+      phone: "+977 9801490395",
+      address: "بستپور، ضلع بارا، مدھیش، نیپال",
+      categoryBadge: "مقیم طالب علم (دار الاقامہ)",
+      bloodGroup: "B+",
+      photoUrl: "assets/id_card_sample_reference.jpg"
+    };
+    window.currentPerson = currentPerson;
+
+    let qrCodeInstance = null;
+    let croppedSamplePhoto = null;
+
+    function isValidPvcTeacherRecord(item) {
+      if (!item || typeof item !== 'object') return false;
+      if (item.type === 'student' || item.role === 'student') return false;
+      if (item.studentType || item.student_type || item.boarding || item.sponsorshipStatus || item.sponsorship_status || item.idCardStatus || item.id_card_status || item.formNo || item.form_no) {
+        return false;
+      }
+      const rollVal = String(item.rollNo || item.roll_no || '').trim();
+      if (rollVal && !/^(?:MIB-FAC|BSTP-FAC|T-)/i.test(rollVal)) return false;
+      const cardCandidates = [item.idCardNo, item.id_card_no, item.cardNo, item.idNumber, item.id]
+        .map(v => String(v || '').trim())
+        .filter(Boolean);
+      const studentIdPattern = /^(?:BSTP-(?!FAC)\d+|MIB-(?!FAC)\d+|LOC-\d+|MK-\d+|MIB-(?:STU|LOC)-|STU-\d+|ADM-)/i;
+      if (cardCandidates.some(c => studentIdPattern.test(c))) return false;
+      return Boolean(item.nameUrdu || item.name_urdu || item.nameEn || item.name_en || item.name);
+    }
+
+    function sanitizePvcTeachersList(list) {
+      if (!Array.isArray(list)) return [];
+      const seen = new Set();
+      return list.filter(t => {
+        if (!isValidPvcTeacherRecord(t)) return false;
+        const key = String(t.id || t.idCardNo || t.nameUrdu || '').trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    // Helper: Safely retrieve teachers and students from DB / LocalStorage (Database Driven - No Mock Fallbacks)
+    function getTeachersList() {
+      let list = [];
+      try {
+        const raw = localStorage.getItem('mib_teachers');
+        if (raw) list = JSON.parse(raw);
+      } catch(e){}
+
+      if (!Array.isArray(list)) list = [];
+      const clean = sanitizePvcTeachersList(list);
+      if (clean.length !== list.length) {
+        try {
+          localStorage.setItem('mib_teachers', JSON.stringify(clean));
+          localStorage.setItem('mib_teachers_db', JSON.stringify(clean));
+        } catch(e){}
+      }
+      return clean;
+    }
+
+    function getStudentsList() {
+      let deletedRolls = [];
+      try {
+        const rawDel = localStorage.getItem('mib_deleted_student_rolls');
+        if (rawDel) deletedRolls = JSON.parse(rawDel);
+      } catch(e){}
+
+      let list = [];
+      try {
+        const raw = localStorage.getItem('mib_enrolled_students') ||
+                    localStorage.getItem('mib_students') ||
+                    localStorage.getItem('mib_students_db');
+        if (raw) list = JSON.parse(raw);
+      } catch(e){}
+      if (!Array.isArray(list)) {
+        list = [];
+      }
+
+      // Only fallback to seed students if cache is completely empty and uninitialized
+      const def = (typeof defaultData !== 'undefined' && defaultData.seedStudents) ||
+                  (window.appDefaultData && window.appDefaultData.seedStudents) || [];
+      if (list.length === 0 && !localStorage.getItem('mib_enrolled_students')) {
+        list = JSON.parse(JSON.stringify(def));
+      }
+
+      // Merge realtime cloud students if available in memory
+      if (typeof window.studentsDB !== 'undefined' && Array.isArray(window.studentsDB)) {
+        window.studentsDB.forEach(s => {
+          const sRoll = String(s.rollNo || s.id || '').toLowerCase();
+          if (sRoll && !list.some(item => String(item.rollNo || item.id || '').toLowerCase() === sRoll)) {
+            list.push(JSON.parse(JSON.stringify(s)));
+          }
+        });
+      }
+
+      // Also append online admissions if any
+      try {
+        const rawAdm = localStorage.getItem('mib_admissions');
+        if (rawAdm) {
+          const admList = JSON.parse(rawAdm);
+          if (Array.isArray(admList)) {
+            admList.forEach(a => {
+              if (!a || String(a.regId || '').startsWith('SYSTEM_')) return;
+              const aRoll = String(a.rollNo || a.regId || '').toLowerCase();
+              if (aRoll && !list.some(s => String(s.rollNo || s.regId || '').toLowerCase() === aRoll)) {
+                list.push(a);
+              }
+            });
+          }
+        }
+      } catch(e){}
+
+      // Filter out permanently deleted students
+      list = list.filter(s => {
+        const roll = String(s.rollNo || s.regId || s.id || '').toLowerCase();
+        return !deletedRolls.some(d => String(d).toLowerCase() === roll);
+      });
+
+      if (typeof window.compareStudentsByRoll === 'function') {
+        list.sort(window.compareStudentsByRoll);
+      } else {
+        list.sort((a, b) => {
+          const getNum = (s) => {
+            const raw = String(s?.rollNo || s?.idCardNo || s?.id || '').trim().toUpperCase();
+            const m = raw.match(/^(?:MIB|BSTP|MIB-STU|MIB-LOC)-(\d+)$/i) || raw.match(/(\d+)$/);
+            return m ? parseInt(m[1], 10) : 999999;
+          };
+          return getNum(a) - getNum(b);
+        });
+      }
+
+      return list;
+    }
+
+    // Toast Feedback
+    function showPvcToast(msg) {
+      const toast = document.getElementById('pvcToast');
+      const toastMsg = document.getElementById('pvcToastMsg');
+      if (toast && toastMsg) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-[-100px]', 'opacity-0');
+        }, 2600);
+      }
+    }
+
+    // Role Switcher: 'student' or 'faculty'
+    function switchCardRole(role, preventSync = false) {
+      activeRole = role;
+      const btnStudent = document.getElementById('roleBtnStudent');
+      const btnFaculty = document.getElementById('roleBtnFaculty');
+
+      const rowDesig = document.getElementById('rowDesignation');
+      const rowClassRoll = document.getElementById('rowStudentClassRoll');
+      const rowBadge = document.getElementById('rowStudentBadge');
+      const rowBlood = document.getElementById('rowFacultyBlood');
+      const facultyBanner = document.getElementById('cardFacultyBanner');
+      const cardRowDesig = document.getElementById('cardRowDesig');
+      const cardRowClass = document.getElementById('cardRowClass');
+      const cardRowRoll = document.getElementById('cardRowRoll');
+      const cardRowBloodInline = document.getElementById('cardRowBloodInline');
+      const cardRowNationalId = document.getElementById('cardRowNationalId');
+
+      const previewTitle = document.getElementById('previewTitle');
+      const cardBackHeaderTitle = document.getElementById('cardBackHeaderTitle');
+      const guidelineRule1 = document.getElementById('guidelineRule1');
+      const guidelineRule3 = document.getElementById('guidelineRule3');
+      const lblSignature = document.getElementById('lblSignature');
+      const cardCategoryBadge = document.getElementById('cardCategoryBadge');
+      const cardIdLabel = document.getElementById('cardIdLabel');
+      const lblIdCardNo = document.getElementById('lblIdCardNo');
+      const cardSessionLabel = document.getElementById('cardSessionLabel');
+
+      if (role === 'faculty') {
+        // Faculty Active styling
+        btnFaculty.className = 'py-2 px-3 rounded-xl bg-amber-700 text-white font-bold text-xs font-urdu shadow-sm transition flex items-center justify-center gap-1.5';
+        btnStudent.className = 'py-2 px-3 rounded-xl bg-transparent text-stone-700 hover:text-emerald-950 font-bold text-xs font-urdu transition flex items-center justify-center gap-1.5';
+
+        // *** Show TEACHER Layout, Hide STUDENT Layout ***
+        const teacherFrontLayout = document.getElementById('teacherFrontLayout');
+        const studentFrontLayout = document.getElementById('studentFrontLayout');
+        const teacherBackLayout = document.getElementById('teacherBackLayout');
+        const studentBackLayout = document.getElementById('studentBackLayout');
+        const cardFrontEl = document.getElementById('cardFront');
+        const cardBackEl = document.getElementById('cardBack');
+        if (cardFrontEl) cardFrontEl.classList.add('pvc-card-teacher-navy');
+        if (cardBackEl) cardBackEl.classList.add('pvc-card-teacher-navy');
+        if (teacherFrontLayout) { teacherFrontLayout.style.display = 'flex'; teacherFrontLayout.classList.remove('hidden'); }
+        if (studentFrontLayout) { studentFrontLayout.style.display = 'none'; studentFrontLayout.classList.add('hidden'); }
+        if (teacherBackLayout) { teacherBackLayout.style.display = 'flex'; teacherBackLayout.classList.remove('hidden'); }
+        if (studentBackLayout) { studentBackLayout.style.display = 'none'; studentBackLayout.classList.add('hidden'); }
+
+        // Show faculty form fields, hide student-only form fields
+        if (rowDesig) { rowDesig.classList.remove('hidden'); rowDesig.style.display = 'block'; }
+        if (rowBlood) { rowBlood.classList.remove('hidden'); rowBlood.style.display = 'block'; }
+        if (rowClassRoll) { rowClassRoll.classList.add('hidden'); rowClassRoll.style.display = 'none'; }
+        if (rowBadge) { rowBadge.classList.add('hidden'); rowBadge.style.display = 'none'; }
+
+        // Card Preview Elements: Strictly NO Class, NO Roll No, NO Yellow Banner (to prevent clipping)
+        if (facultyBanner) { facultyBanner.classList.add('hidden'); facultyBanner.style.display = 'none'; }
+        if (cardRowDesig) { cardRowDesig.classList.remove('hidden'); cardRowDesig.style.display = 'block'; }
+        if (cardRowBloodInline) { cardRowBloodInline.classList.remove('hidden'); cardRowBloodInline.style.display = 'flex'; }
+        if (cardRowClass) { cardRowClass.classList.add('hidden'); cardRowClass.style.display = 'none'; }
+        if (cardRowRoll) { cardRowRoll.classList.add('hidden'); cardRowRoll.style.display = 'none'; }
+        if (cardRowNationalId) { cardRowNationalId.classList.add('hidden'); cardRowNationalId.style.display = 'none'; }
+        if (cardCategoryBadge) { cardCategoryBadge.classList.add('hidden'); cardCategoryBadge.style.display = 'none'; }
+
+        if (previewTitle) previewTitle.textContent = 'استاذ / فیکلٹی کارڈ لائیو پریویو (Live Preview)';
+        if (cardBackHeaderTitle) cardBackHeaderTitle.textContent = 'مدرسہ اسلامیہ بستپور بارا نیپال • ضوابط و ہدایات برائے اساتذہ';
+        if (guidelineRule1) guidelineRule1.textContent = 'یہ شناختی کارڈ دورانِ تدریس و دفتری امور ہمہ وقت ہمراہ رکھنا لازمی ہے۔';
+        if (guidelineRule3) guidelineRule3.textContent = 'گمشدگی کی صورت میں فوری طور پر دفترِ اہتمام کو مطلع فرمائیں۔';
+        if (lblSignature) lblSignature.textContent = 'دستخط حاملِ کارڈ';
+        if (cardIdLabel) {
+          cardIdLabel.innerHTML = '<span class="lbl-en">FACULTY ID</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">شناختی نمبر :</span>';
+        }
+        if (lblIdCardNo) lblIdCardNo.textContent = 'فیکلٹی آئی ڈی کارڈ نمبر *';
+        if (cardSessionLabel) {
+          cardSessionLabel.innerHTML = '<span class="lbl-en">VALIDITY</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">میعاد :</span>';
+        }
+      } else {
+        // Student Active styling
+        btnStudent.className = 'py-2 px-3 rounded-xl bg-emerald-900 text-white font-bold text-xs font-urdu shadow-sm transition flex items-center justify-center gap-1.5';
+        btnFaculty.className = 'py-2 px-3 rounded-xl bg-transparent text-stone-700 hover:text-emerald-950 font-bold text-xs font-urdu transition flex items-center justify-center gap-1.5';
+
+        // *** Show STUDENT Layout, Hide TEACHER Layout ***
+        const teacherFrontLayout = document.getElementById('teacherFrontLayout');
+        const studentFrontLayout = document.getElementById('studentFrontLayout');
+        const teacherBackLayout = document.getElementById('teacherBackLayout');
+        const studentBackLayout = document.getElementById('studentBackLayout');
+        const cardFrontEl = document.getElementById('cardFront');
+        const cardBackEl = document.getElementById('cardBack');
+        if (cardFrontEl) cardFrontEl.classList.remove('pvc-card-teacher-navy');
+        if (cardBackEl) cardBackEl.classList.remove('pvc-card-teacher-navy');
+        if (studentFrontLayout) { studentFrontLayout.style.display = 'flex'; studentFrontLayout.classList.remove('hidden'); }
+        if (teacherFrontLayout) { teacherFrontLayout.style.display = 'none'; teacherFrontLayout.classList.add('hidden'); }
+        if (studentBackLayout) { studentBackLayout.style.display = 'flex'; studentBackLayout.classList.remove('hidden'); }
+        if (teacherBackLayout) { teacherBackLayout.style.display = 'none'; teacherBackLayout.classList.add('hidden'); }
+
+        // Show student fields
+        if (rowDesig) { rowDesig.classList.add('hidden'); rowDesig.style.display = 'none'; }
+        if (rowBlood) { rowBlood.classList.add('hidden'); rowBlood.style.display = 'none'; }
+        if (rowClassRoll) { rowClassRoll.classList.remove('hidden'); rowClassRoll.style.display = 'grid'; }
+        if (rowBadge) { rowBadge.classList.remove('hidden'); rowBadge.style.display = 'block'; }
+
+        // Card Preview Elements
+        if (facultyBanner) { facultyBanner.classList.add('hidden'); facultyBanner.style.display = 'none'; }
+        if (cardRowDesig) { cardRowDesig.classList.add('hidden'); cardRowDesig.style.display = 'none'; }
+        if (cardRowBloodInline) { cardRowBloodInline.classList.add('hidden'); cardRowBloodInline.style.display = 'none'; }
+        if (cardRowClass) { cardRowClass.classList.remove('hidden'); cardRowClass.style.display = 'flex'; }
+        if (cardRowRoll) { cardRowRoll.classList.remove('hidden'); cardRowRoll.style.display = 'flex'; }
+        if (cardRowNationalId) { cardRowNationalId.classList.remove('hidden'); cardRowNationalId.style.display = 'flex'; }
+        if (cardCategoryBadge) { cardCategoryBadge.classList.remove('hidden'); cardCategoryBadge.style.display = 'block'; }
+
+        if (previewTitle) previewTitle.textContent = 'طالب علم شناختی کارڈ لائیو پریویو (Live Preview)';
+        if (cardBackHeaderTitle) cardBackHeaderTitle.textContent = 'مدرسہ اسلامیہ بستپور بارا نیپال • ضروری ہدایات';
+        if (guidelineRule1) guidelineRule1.textContent = 'یہ شناختی کارڈ دورانِ مدرسہ ہر وقت جیب میں رکھنا لازمی ہے۔';
+        if (guidelineRule3) guidelineRule3.textContent = 'کارڈ گم ہونے پر فوراً دفترِ اہتمام سے رجوع فرمائیں۔';
+        if (lblSignature) lblSignature.textContent = 'دستخط سرپرست';
+        if (cardIdLabel) {
+          cardIdLabel.innerHTML = '<span class="lbl-en">ID</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">کارڈ نمبر :</span>';
+        }
+        if (lblIdCardNo) lblIdCardNo.textContent = 'آئی ڈی کارڈ نمبر *';
+        if (cardSessionLabel) {
+          cardSessionLabel.innerHTML = '<span class="lbl-en">SESSION</span><span class="lbl-sep">/</span><span class="lbl-ur" dir="rtl">تعلیمی سال :</span>';
+        }
+      }
+
+      const prevRole = currentPerson.role;
+      currentPerson.role = role;
+      window.currentPerson = currentPerson;
+      if (!preventSync && prevRole !== role) {
+        if (role === 'student') {
+          const stList = getStudentsList();
+          if (stList.length > 0 && stList[0]) {
+            loadStudentData(stList[0]);
+          } else {
+            loadBlankStudent();
+          }
+          const sel = document.getElementById('presetSelector');
+          if (sel) {
+            const stuOpt = Array.from(sel.options).find(o => o.value && o.value.startsWith('student_'));
+            if (stuOpt) sel.value = stuOpt.value;
+          }
+          return;
+        } else if (role === 'faculty') {
+          const tList = getTeachersList();
+          if (tList.length > 0 && tList[0]) {
+            loadTeacherById(tList[0].id);
+          } else {
+            loadBlankFaculty();
+          }
+          return;
+        }
+      }
+      if (!preventSync) updatePreview();
+    }
+
+    // Comprehensive Dynamic Presets Population
+    function buildComprehensivePresets() {
+      const sel = document.getElementById('presetSelector');
+      if (!sel) return;
+      sel.innerHTML = '';
+
+      // Check if an active custom person is loaded in localStorage
+      try {
+        const stored = localStorage.getItem('mib_active_pvc_person');
+        if (stored) {
+          const act = JSON.parse(stored);
+          if (act && (act.nameUrdu || act.name)) {
+            const grpActive = document.createElement('optgroup');
+            grpActive.label = '⭐ منتخب شدہ فعال فرد (Currently Active Person)';
+            const optActive = document.createElement('option');
+            optActive.value = 'active_person';
+            optActive.textContent = `${act.nameUrdu || act.name} - ${act.role === 'faculty' ? (act.desigUrdu || 'استاذ') : (act.className || 'طالب علم')} [منتخب]`;
+            grpActive.appendChild(optActive);
+            sel.appendChild(grpActive);
+          }
+        }
+      } catch(e){}
+
+      // Group 1: Teachers & Faculty
+      const grpTeachers = document.createElement('optgroup');
+      grpTeachers.label = '👨‍🏫 اساتذہ و فیکلٹی کرام (Teachers & Faculty)';
+      const teachers = getTeachersList();
+      if (teachers.length === 0) {
+        const opt = document.createElement('option');
+        opt.disabled = true;
+        opt.textContent = 'فی الوقت کوئی استاد درج نہیں ہے (No teachers listed)';
+        grpTeachers.appendChild(opt);
+      } else {
+        teachers.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = 'teacher_' + t.id;
+          opt.textContent = `${t.nameUrdu} (${t.designationUrdu})`;
+          grpTeachers.appendChild(opt);
+        });
+      }
+      sel.appendChild(grpTeachers);
+
+      // Group 2: Resident Students
+      const grpResident = document.createElement('optgroup');
+      grpResident.label = '🎓 مقیم طلبہ کرام - دار الاقامہ (Resident Students)';
+      const students = getStudentsList();
+      students.filter(s => s.studentType !== 'local' && (!s.boarding || !s.boarding.includes('مقامی'))).forEach(s => {
+        const opt = document.createElement('option');
+        const formTag = (typeof window.getStudentFormNo === 'function' ? window.getStudentFormNo(s) : s.formNo) || '';
+        opt.value = 'student_' + (s.rollNo || s.regId || s.id);
+        opt.textContent = `${s.name || s.studentName} (${s.nameEn || s.studentNameEn || ''}) - Roll ${s.rollNo || s.regId}${formTag ? ' | ' + formTag : ''}`;
+        grpResident.appendChild(opt);
+      });
+      if (grpResident.children.length === 0) {
+        const opt = document.createElement('option');
+        opt.disabled = true;
+        opt.textContent = 'فی الوقت کوئی مقیم طالب علم درج نہیں ہے (نیا داخلہ فارم بھریں)';
+        grpResident.appendChild(opt);
+      }
+      sel.appendChild(grpResident);
+
+      // Group 3: Local Day Scholars
+      const grpLocal = document.createElement('optgroup');
+      grpLocal.label = '🏠 مقامی طلبہ و طالبات - ڈے اسکالر (Day Scholars)';
+      students.filter(s => s.studentType === 'local' || (s.boarding && s.boarding.includes('مقامی'))).forEach(s => {
+        const opt = document.createElement('option');
+        const formTag = (typeof window.getStudentFormNo === 'function' ? window.getStudentFormNo(s) : s.formNo) || '';
+        opt.value = 'student_' + (s.rollNo || s.regId || s.id);
+        opt.textContent = `${s.name || s.studentName} (${s.nameEn || s.studentNameEn || ''}) - Roll ${s.rollNo || s.regId}${formTag ? ' | ' + formTag : ''}`;
+        grpLocal.appendChild(opt);
+      });
+      if (grpLocal.children.length === 0) {
+        const opt = document.createElement('option');
+        opt.disabled = true;
+        opt.textContent = 'فی الوقت کوئی مقامی طالب علم درج نہیں ہے (نیا داخلہ فارم بھریں)';
+        grpLocal.appendChild(opt);
+      }
+      sel.appendChild(grpLocal);
+
+      // Group 4: Online Admissions / Enrolled Records
+      try {
+        const rawAdm = localStorage.getItem('mib_admissions');
+        if (rawAdm) {
+          const admissions = JSON.parse(rawAdm);
+          if (Array.isArray(admissions) && admissions.length > 0) {
+            const grpAdm = document.createElement('optgroup');
+            grpAdm.label = '📝 آن لائن داخلہ فارمز (Online Admissions)';
+            admissions.forEach(adm => {
+              if (!adm || String(adm.regId || '').startsWith('SYSTEM_') || (!adm.studentName && !adm.name)) return;
+              const opt = document.createElement('option');
+              opt.value = 'admission_' + (adm.regId || adm.rollNo);
+              opt.textContent = `${adm.studentName || adm.name} - ${adm.course || adm.deptName || 'شعبہ حفظ و ناظرہ'} (${adm.regId || adm.rollNo})`;
+              grpAdm.appendChild(opt);
+            });
+            sel.appendChild(grpAdm);
+          }
+        }
+      } catch (e) {
+        console.warn('Admissions preset error:', e);
+      }
+
+      // Group 5: Blank Custom Form
+      const grpBlank = document.createElement('optgroup');
+      grpBlank.label = '➕ نیا خالی کارڈ فارم (New Blank / Custom)';
+      const optBlankStudent = document.createElement('option');
+      optBlankStudent.value = 'blank_student';
+      optBlankStudent.textContent = 'نیا طالب علم فارم (New Blank Student)';
+      grpBlank.appendChild(optBlankStudent);
+
+      const optBlankFaculty = document.createElement('option');
+      optBlankFaculty.value = 'blank_faculty';
+      optBlankFaculty.textContent = 'نیا استاد / فیکلٹی فارم (New Blank Teacher)';
+      grpBlank.appendChild(optBlankFaculty);
+      sel.appendChild(grpBlank);
+    }
+
+    // Handle Selection from Preset Dropdown
+    function handlePresetSelection(val) {
+      if (val === 'active_person') {
+        loadFromStoredActivePerson();
+      } else if (val.startsWith('teacher_')) {
+        const id = parseInt(val.replace('teacher_', ''), 10);
+        loadTeacherById(id);
+      } else if (val.startsWith('student_')) {
+        const roll = val.replace('student_', '');
+        loadStudentByRoll(roll);
+      } else if (val.startsWith('admission_')) {
+        const reg = val.replace('admission_', '');
+        loadStudentByRoll(reg);
+      } else if (val.startsWith('enrolled_')) {
+        const roll = val.replace('enrolled_', '');
+        loadEnrolledStudentByRoll(roll);
+      } else if (val === 'blank_student') {
+        loadBlankStudent();
+      } else if (val === 'blank_faculty') {
+        loadBlankFaculty();
+      }
+    }
+
+    // Helper: Load from Stored Active Person
+    function loadFromStoredActivePerson() {
+      try {
+        const stored = localStorage.getItem('mib_active_pvc_person');
+        if (stored) {
+          const data = JSON.parse(stored);
+          if (data && (data.nameUrdu || data.name)) {
+            if (data.type === 'faculty' || data.role === 'faculty') {
+              currentPerson = {
+                role: 'faculty',
+                nameUrdu: data.nameUrdu || data.name || '',
+                nameEn: data.nameEn || '',
+                desigUrdu: data.designationUrdu || data.desigUrdu || 'صدر المدرسین و ناظمِ تعلیمات',
+                desigEn: data.designationEn || data.desigEn || 'Academic Director & Head Mudarris',
+                fatherUrdu: data.fatherName || data.fatherUrdu || '',
+                fatherEn: data.fatherEn || '',
+                idNumber: data.cardNo || data.idNumber || data.idCardNo || 'MIB-FAC-2011-01',
+                nationalId: data.nationalId || '—',
+                session: data.validity || data.session || '2024 - 2027ء',
+                phone: data.phone || '+977 9801490395',
+                address: data.address || 'بستپور، وارڈ 4، ضلع بارا، مدھیش، نیپال',
+                bloodGroup: data.bloodGroup || 'B+',
+                photoUrl: data.image || data.photoUrl || ''
+              };
+              populateFormFields(currentPerson);
+              switchCardRole('faculty', true);
+              updatePreview();
+              return true;
+            } else {
+              loadStudentData(data);
+              return true;
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('loadFromStoredActivePerson error:', e);
+      }
+      return false;
+    }
+
+    // Load Teacher By ID into Form & Preview
+    function loadTeacherById(teacherId) {
+      const teachers = getTeachersList();
+      const tIdStr = String(teacherId || '').toLowerCase().trim();
+      
+      // 1. Direct match on id
+      let t = teachers.find(item => String(item.id) === tIdStr || item.id == teacherId);
+      
+      // 2. Exact card number match (e.g. MIB-FAC-2016-06 or MIB-FAC-2011-01)
+      if (!t && tIdStr) {
+        t = teachers.find(item => String(item.idCardNo || '').toLowerCase().trim() === tIdStr);
+      }
+      
+      // 3. Suffix / clean numeric match (e.g. "2016-06" or "06" -> 6)
+      if (!t && tIdStr) {
+        const cleanTId = tIdStr.replace('mib-fac-', '').replace('mib-', '').split('-').pop();
+        const numId = parseInt(cleanTId, 10);
+        if (!isNaN(numId)) {
+          t = teachers.find(item => item.id == numId);
+        }
+      }
+      
+      // 4. Name match (Urdu or English)
+      if (!t && tIdStr) {
+        t = teachers.find(item => 
+          String(item.nameUrdu || '').toLowerCase().includes(tIdStr) || 
+          String(item.nameEn || '').toLowerCase().includes(tIdStr)
+        );
+      }
+      
+      if (!t && teachers.length > 0) t = teachers[0];
+      if (!t) return false;
+
+      currentPerson = {
+        role: 'faculty',
+        originalId: t.id,
+        nameUrdu: t.nameUrdu || t.name || '',
+        nameEn: t.nameEn || '',
+        desigUrdu: t.designationUrdu || t.desigUrdu || 'استاذِ جامعہ',
+        desigEn: t.designationEn || t.desigEn || 'Faculty Member',
+        fatherUrdu: t.fatherName || t.fatherUrdu || 'جناب والد محترم',
+        fatherEn: t.fatherEn || 'Father Name',
+        idNumber: t.idCardNo || `MIB-FAC-2011-${String(t.id).padStart(2, '0')}`,
+        nationalId: t.nationalId || '12-01-78-04521',
+        session: t.validity || t.session || '2024 - 2027ء',
+        phone: t.phone || '+977 9801490395',
+        address: t.address || 'بستپور، وارڈ 4، ضلع بارا، مدھیش، نیپال',
+        bloodGroup: t.bloodGroup || 'B+',
+        photoUrl: t.image || 'assets/mufti_zeyaullah.jpg'
+      };
+
+      populateFormFields(currentPerson);
+      switchCardRole('faculty', true);
+      const sel = document.getElementById('presetSelector');
+      if (sel) sel.value = 'teacher_' + t.id;
+      updatePreview();
+      try {
+        localStorage.setItem('mib_active_pvc_person', JSON.stringify(currentPerson));
+      } catch(e){}
+      return true;
+    }
+
+    // Load Student By Roll into Form & Preview
+    function loadStudentByRoll(rollNo) {
+      if (!rollNo) return false;
+      const target = String(rollNo).trim().toLowerCase();
+      const isExplicitLocal = /^(loc|mk)-/.test(target);
+      const isExplicitResident = /^mib-(?!loc-|stu-)/.test(target);
+      const cleanQ = target.replace('mib-stu-', '').replace('mib-loc-', '').replace('loc-', '').replace('mk-', '').replace('bstp-', '').replace('mib-', '');
+      const cleanNum = cleanQ.replace(/[^0-9]/g, '') !== '' ? parseInt(cleanQ.replace(/[^0-9]/g, ''), 10) : null;
+      const students = getStudentsList();
+      
+      // 1. Exact match on rollNo, formNo, idCardNo, regId, or id
+      let s = students.find(item => {
+        const r = String(item.rollNo || '').toLowerCase();
+        const fn = String((typeof window.getStudentFormNo === 'function' ? window.getStudentFormNo(item) : item.formNo) || '').toLowerCase();
+        const id = String(item.idCardNo || '').toLowerCase();
+        const reg = String(item.regId || '').toLowerCase();
+        const itemid = String(item.id || '').toLowerCase();
+        return r === target || (fn && fn === target) || id === target || reg === target || itemid === target;
+      });
+
+      // 2. Fallback: match by clean numeric/alphanumeric suffix within same residence prefix
+      if (!s) {
+        s = students.find(item => {
+          const isItemLocal = item.studentType === 'local' || (item.boarding && item.boarding.includes('مقامی'));
+          if (isExplicitLocal && !isItemLocal) return false;
+          if (isExplicitResident && isItemLocal) return false;
+          const r = String(item.rollNo || '').toLowerCase().replace('mib-stu-', '').replace('mib-loc-', '').replace('loc-', '').replace('mk-', '').replace('bstp-', '').replace('mib-', '');
+          const id = String(item.idCardNo || '').toLowerCase().replace('mib-stu-', '').replace('mib-loc-', '').replace('loc-', '').replace('mk-', '').replace('bstp-', '').replace('mib-', '');
+          const reg = String(item.regId || '').toLowerCase().replace('adm-', '').replace('adm', '');
+          const rNum = r.replace(/[^0-9]/g, '') !== '' ? parseInt(r.replace(/[^0-9]/g, ''), 10) : null;
+          const numMatch = cleanNum !== null && rNum !== null && cleanNum === rNum;
+          return r === cleanQ || id === cleanQ || reg === cleanQ || numMatch;
+        });
+      }
+
+      // 3. Fallback: match by name (Urdu or English)
+      if (!s && target) {
+        s = students.find(item => {
+          const uName = String(item.name || item.studentName || item.nameUrdu || '').toLowerCase();
+          const eName = String(item.nameEn || item.studentNameEn || '').toLowerCase();
+          return uName.includes(target) || eName.includes(target);
+        });
+      }
+
+      if (s) {
+        loadStudentData(s);
+        const sel = document.getElementById('presetSelector');
+        if (sel) {
+          sel.value = 'student_' + (s.rollNo || s.regId || s.id);
+          if (!sel.value) sel.value = 'admission_' + (s.regId || s.rollNo);
+        }
+        try {
+          localStorage.setItem('mib_active_pvc_person', JSON.stringify(currentPerson));
+        } catch(e){}
+        return true;
+      }
+      return false;
+    }
+
+    // Load Enrolled Student By Roll
+    function loadEnrolledStudentByRoll(rollNo) {
+      return loadStudentByRoll(rollNo);
+    }
+
+    // Format canonical full student roll number (MIB-XX for resident, LOC-XX for local)
+    function formatStudioStudentRoll(rawRoll, isLocal) {
+      const raw = String(rawRoll || '').trim().toUpperCase();
+      const prefix = isLocal ? 'LOC-' : 'MIB-';
+      const numMatch = raw.match(/^(?:MIB-STU-\d{4}-|MIB-STU-|MIB-LOC-|LOC-|MK-|BSTP-|MIB-|STU-)?(\d{1,5})$/i);
+      if (numMatch) {
+        return prefix + numMatch[1].padStart(2, '0');
+      }
+      if (!raw) return prefix + '01';
+      if (/^(?:MIB|LOC)-/i.test(raw) && !/^MIB-(?:STU|LOC)-/i.test(raw)) {
+        return prefix + raw.replace(/^(?:MIB|LOC)-/i, '');
+      }
+      return raw;
+    }
+
+    // Helper: Map Student Object to CurrentPerson & Form
+    function loadStudentData(s) {
+      const isLocal = s.studentType === 'local' || s.studentType === 'maqami' || (s.boarding && s.boarding.includes('مقامی')) || (s.categoryBadge && s.categoryBadge.includes('مقامی')) || s.isLocal;
+      const rawRoll = String(s.rollNo || s.displayRoll || s.regId || s.id || (isLocal ? 'LOC-01' : 'MIB-01')).trim().toUpperCase();
+      const cleanRoll = rawRoll.replace(/^(?:MIB-STU-\d{4}-|MIB-STU-|MIB-LOC-|LOC-|MK-|BSTP-|MIB-|STU-)/i, '');
+      const resolvedForm = (typeof window.getStudentFormNo === 'function' ? window.getStudentFormNo(s) : s.formNo) || '';
+      const formDigits = resolvedForm ? resolvedForm.replace(/[^0-9]/g, '') : cleanRoll;
+      const studentRoll = formatStudioStudentRoll(rawRoll, isLocal);
+      const rollDigitsOnly = studentRoll.replace(/^(?:MIB|LOC)-/i, '') || cleanRoll;
+      const studentId = s.idCardNo || s.cardNo || s.studentId || ('BSTP-' + String(formDigits || rollDigitsOnly).padStart(2, '0'));
+
+      let photo = '';
+      if (s.image && typeof s.image === 'string' && s.image.trim() !== '' && !s.image.includes('placeholder')) {
+        photo = s.image;
+      } else if (s.photoUrl && typeof s.photoUrl === 'string' && s.photoUrl.trim() !== '') {
+        photo = s.photoUrl;
+      } else if (s.studentPhoto && typeof s.studentPhoto === 'string' && s.studentPhoto.trim() !== '') {
+        photo = s.studentPhoto;
+      } else if (cleanRoll === '104' && croppedSamplePhoto && (!s.name || s.name === 'عبداللہ')) {
+        photo = croppedSamplePhoto;
+      } else {
+        photo = '';
+      }
+
+      const categoryBadge = s.categoryBadge || (isLocal ? (s.gender === 'girl' ? 'مقامی طالبہ (بنات)' : 'مقامی طالب علم (بنین)') : 'مقیم طالب علم (دار الاقامہ)');
+
+      currentPerson = {
+        role: 'student',
+        nameUrdu: s.nameUrdu || s.name || s.studentName || '',
+        nameEn: typeof formatEnglishName === 'function' ? formatEnglishName(s.nameEn || s.studentNameEn || '') : (s.nameEn || s.studentNameEn || ''),
+        fatherUrdu: s.fatherUrdu || s.fatherName || '',
+        fatherEn: typeof formatEnglishName === 'function' ? formatEnglishName(s.fatherEn || s.fatherNameEn || '') : (s.fatherEn || s.fatherNameEn || ''),
+        className: s.className || s.deptName || s.course || 'درجہ حفظ القرآن',
+        rollNo: studentRoll,
+        idNumber: studentId,
+        nationalId: s.nationalId || s.aadhaar || '12-01-78-04521',
+        session: s.academicYear ? (s.academicYear.endsWith('ء') ? s.academicYear : (s.academicYear + 'ء')) : (s.session || s.validity || '2026-2027ء'),
+        phone: s.phone || '+977 9801490395',
+        address: s.address || 'بستپور، ضلع بارا، مدھیش، نیپال',
+        addressEn: s.addressEn || 'Basatpur, Bara, Madhesh, Nepal',
+        categoryBadge: categoryBadge,
+        bloodGroup: s.bloodGroup || 'B+',
+        photoUrl: photo,
+        idCardStatus: s.idCardStatus || 'pending'
+      };
+
+      populateFormFields(currentPerson);
+      switchCardRole('student', true);
+      const sel = document.getElementById('presetSelector');
+      if (sel) {
+        if (s.rollNo) {
+          sel.value = 'student_' + s.rollNo;
+          if (!sel.value) sel.value = 'admission_' + (s.regId || s.rollNo);
+        }
+      }
+      updatePreview();
+      try {
+        localStorage.setItem('mib_active_pvc_person', JSON.stringify(currentPerson));
+      } catch(e){}
+    }
+
+    // Populate Input Elements from Data
+    function populateFormFields(d) {
+      document.getElementById('inputNameUrdu').value = d.nameUrdu || '';
+      document.getElementById('inputNameEn').value = typeof formatEnglishName === 'function' ? formatEnglishName(d.nameEn || '') : (d.nameEn || '');
+      document.getElementById('inputFatherUrdu').value = d.fatherUrdu || '';
+      document.getElementById('inputFatherEn').value = typeof formatEnglishName === 'function' ? formatEnglishName(d.fatherEn || '') : (d.fatherEn || '');
+      document.getElementById('inputIdNumber').value = d.idNumber || '';
+      document.getElementById('inputNationalId').value = d.nationalId || '';
+      document.getElementById('inputSession').value = d.session || '2026-2027ء';
+      document.getElementById('inputPhone').value = d.phone || '';
+      document.getElementById('inputAddress').value = d.address || 'بستپور، ضلع بارا، مدھیش، نیپال';
+      if (document.getElementById('inputAddressEn')) {
+        document.getElementById('inputAddressEn').value = d.addressEn || 'Basatpur, Bara, Madhesh, Nepal';
+      }
+
+      if (d.role === 'faculty') {
+        document.getElementById('inputDesigUrdu').value = d.desigUrdu || 'صدر المدرسین و ناظمِ تعلیمات';
+        document.getElementById('inputDesigEn').value = d.desigEn || 'Academic Director & Head Mudarris';
+        document.getElementById('inputBloodGroup').value = d.bloodGroup || 'B+';
+      } else {
+        document.getElementById('inputClass').value = d.className || 'درجہ حفظ القرآن';
+        document.getElementById('inputRollNo').value = d.rollNo || 'MIB-01';
+        const badgeEl = document.getElementById('inputCategoryBadge');
+        if (badgeEl) {
+          const badgeStr = String(d.categoryBadge || '').trim();
+          const hasExact = badgeStr && Array.from(badgeEl.options).some(o => o.value === badgeStr);
+          if (hasExact) {
+            badgeEl.value = badgeStr;
+          } else {
+            const isLocBadge = badgeStr.includes('مقامی') || /^LOC-/i.test(String(d.rollNo || ''));
+            badgeEl.value = isLocBadge
+              ? (badgeStr.includes('بنات') ? 'مقامی طالبہ (بنات)' : 'مقامی طالب علم (بنین)')
+              : 'مقیم طالب علم (دار الاقامہ)';
+          }
+        }
+      }
+
+      currentPerson.photoUrl = d.photoUrl || '';
+    }
+
+    // Load Blank Forms
+    function loadBlankStudent() {
+      currentPerson = {
+        role: 'student',
+        nameUrdu: '',
+        nameEn: '',
+        fatherUrdu: '',
+        fatherEn: '',
+        className: 'شعبہ تحفیظ القرآن',
+        rollNo: 'MIB-01',
+        idNumber: 'BSTP-01',
+        nationalId: '12-01-78-00000',
+        session: '2026-2027ء',
+        phone: '+977 ',
+        address: 'بستپور، ضلع بارا، مدھیش، نیپال',
+        categoryBadge: 'مقیم طالب علم (دار الاقامہ)',
+        bloodGroup: 'B+',
+        photoUrl: ''
+      };
+      populateFormFields(currentPerson);
+      switchCardRole('student', true);
+      clearCustomPhoto();
+      updatePreview();
+    }
+
+    function loadBlankFaculty() {
+      currentPerson = {
+        role: 'faculty',
+        nameUrdu: '',
+        nameEn: '',
+        desigUrdu: 'استاذِ شعبہ حفظ',
+        desigEn: 'Teacher of Hifz-ul-Quran',
+        fatherUrdu: '',
+        fatherEn: '',
+        idNumber: 'MIB-FAC-2026-05',
+        nationalId: '12-01-78-00000',
+        session: '2024 - 2027ء',
+        phone: '+977 ',
+        address: 'بستپور، وارڈ 4، ضلع بارا، مدھیش، نیپال',
+        bloodGroup: 'B+',
+        photoUrl: ''
+      };
+      populateFormFields(currentPerson);
+      switchCardRole('faculty', true);
+      clearCustomPhoto();
+      updatePreview();
+    }
+
+    function createNewBlankForm() {
+      if (activeRole === 'faculty') loadBlankFaculty();
+      else loadBlankStudent();
+    }
+
+    async function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        if (typeof window.validateImageFile === 'function') {
+          window.validateImageFile(file);
+        } else if (!file.type || !file.type.startsWith('image/')) {
+          throw new Error('صرف تصویری فائل منتخب کریں (JPG / PNG / WebP)');
+        }
+
+        showPvcToast('تصویر کمپریس اور پروسیس ہو رہی ہے... ⏳');
+
+        const compRes = typeof window.compressImage === 'function'
+          ? await window.compressImage(file, { preset: 'profile', maxWidth: 720, maxHeight: 720, targetMaxBytes: 125 * 1024 })
+          : { dataUrl: '', blob: file, compressedSize: file.size };
+
+        const compressedBase64 = compRes.dataUrl;
+        window.rawIdCardPhotoBackup = compressedBase64;
+        let finalPhoto = compressedBase64;
+        if (typeof processStudentPhotoBackground === 'function') {
+          showPvcToast('تصویر کا پاسپورٹ نیلا بیک گراؤنڈ خودکار تیار ہو رہا ہے... ⏳');
+          finalPhoto = await processStudentPhotoBackground(compressedBase64, window.selectedBgOption || 'blue');
+        }
+
+        if (window.MIB_SUPABASE && typeof window.MIB_SUPABASE.uploadPhotoToSupabase === 'function') {
+          try {
+            const upRes = await window.MIB_SUPABASE.uploadPhotoToSupabase(finalPhoto, {
+              preset: 'profile',
+              bucket: 'avatars',
+              folder: currentPerson.role === 'faculty' ? 'teachers' : 'students',
+              maxWidth: 720,
+              maxHeight: 720,
+              targetMaxBytes: 125 * 1024
+            });
+            if (upRes && upRes.url) {
+              finalPhoto = upRes.url;
+            }
+          } catch (storageEx) {
+            console.warn('ID Card storage upload fallback:', storageEx);
+          }
+        }
+
+        currentPerson.photoUrl = finalPhoto;
+        const img = document.getElementById('cardPhotoImg');
+        const ph = document.getElementById('cardPhotoEmptyPlaceholder');
+        if (img) {
+          img.src = currentPerson.photoUrl;
+          img.classList.remove('hidden');
+        }
+        if (ph) ph.classList.add('hidden');
+        saveCardChanges();
+        const kb = compRes.compressedSize ? Math.max(1, Math.round(compRes.compressedSize / 1024)) : '';
+        showPvcToast(`ماشاءاللہ! تصویر (${kb ? kb + ' KB WebP' : 'تیار'}) نیلے بیک گراؤنڈ کے ساتھ محفوظ ہو گئی ✨`);
+      } catch (err) {
+        console.error('Photo compress error:', err);
+        showPvcToast(err.message || 'تصویر پروسیس کرنے میں غلطی ہوئی');
+      } finally {
+        if (event.target) event.target.value = '';
+      }
+    }
+
+    function clearCustomPhoto() {
+      currentPerson.photoUrl = '';
+      const img = document.getElementById('cardPhotoImg');
+      const ph = document.getElementById('cardPhotoEmptyPlaceholder');
+      if (img) img.classList.add('hidden');
+      if (ph) ph.classList.remove('hidden');
+      const fileIn = document.getElementById('photoFileInput');
+      if (fileIn) fileIn.value = '';
+    }
+
+    function resetToSamplePhoto() {
+      if (croppedSamplePhoto) {
+        currentPerson.photoUrl = croppedSamplePhoto;
+      } else {
+        currentPerson.photoUrl = 'assets/id_card_sample_reference.jpg';
+      }
+      const img = document.getElementById('cardPhotoImg');
+      const ph = document.getElementById('cardPhotoEmptyPlaceholder');
+      if (img) {
+        img.src = currentPerson.photoUrl;
+        img.classList.remove('hidden');
+      }
+      if (ph) ph.classList.add('hidden');
+      const fileIn = document.getElementById('photoFileInput');
+      if (fileIn) fileIn.value = '';
+    }
+
+    function handleCategoryBadgeChange() {
+      const badgeEl = document.getElementById('inputCategoryBadge');
+      const rollEl = document.getElementById('inputRollNo');
+      if (badgeEl && rollEl && activeRole !== 'faculty') {
+        const isLocal = badgeEl.value.includes('مقامی');
+        rollEl.value = formatStudioStudentRoll(rollEl.value || (isLocal ? 'LOC-01' : 'MIB-01'), isLocal);
+      }
+      updatePreview();
+    }
+
+    // Read form inputs and sync to live preview with dynamic font auto-scaling
+    function updatePreview() {
+      currentPerson.role = activeRole;
+      currentPerson.nameUrdu = document.getElementById('inputNameUrdu').value.trim();
+      currentPerson.nameEn = document.getElementById('inputNameEn').value.trim();
+      currentPerson.fatherUrdu = document.getElementById('inputFatherUrdu').value.trim();
+      currentPerson.fatherEn = document.getElementById('inputFatherEn').value.trim();
+      currentPerson.idNumber = document.getElementById('inputIdNumber').value.trim();
+      currentPerson.nationalId = document.getElementById('inputNationalId').value.trim() || '—';
+      currentPerson.session = document.getElementById('inputSession').value.trim() || '2026-2027ء';
+      currentPerson.phone = document.getElementById('inputPhone').value.trim() || '+977 9801490395';
+      currentPerson.address = document.getElementById('inputAddress').value.trim() || 'بستپور، ضلع بارا، مدھیش، نیپال';
+      currentPerson.addressEn = (document.getElementById('inputAddressEn')?.value || '').trim() || currentPerson.addressEn || 'Basatpur, Bara, Madhesh, Nepal';
+
+      if (activeRole === 'faculty') {
+        currentPerson.desigUrdu = document.getElementById('inputDesigUrdu').value.trim() || 'صدر المدرسین و ناظمِ تعلیمات';
+        currentPerson.desigEn = document.getElementById('inputDesigEn').value.trim() || 'Academic Director & Head Mudarris';
+        currentPerson.bloodGroup = document.getElementById('inputBloodGroup').value.trim() || 'B+';
+      } else {
+        currentPerson.className = document.getElementById('inputClass').value.trim() || 'درجہ حفظ القرآن';
+        const badgeEl = document.getElementById('inputCategoryBadge');
+        if (badgeEl && badgeEl.value) currentPerson.categoryBadge = badgeEl.value;
+        const rawRollVal = document.getElementById('inputRollNo').value.trim();
+        const isLocalStudio = (currentPerson.categoryBadge || '').includes('مقامی') || /^(?:LOC|MK|MIB-LOC)-/i.test(rawRollVal);
+        currentPerson.rollNo = formatStudioStudentRoll(rawRollVal || (isLocalStudio ? 'LOC-01' : 'MIB-01'), isLocalStudio);
+      }
+
+      // Sync Front Card DOM with Dynamic Name Scaling
+      const nameUrduEl = document.getElementById('cardNameUrdu');
+      const nameEnEl = document.getElementById('cardNameEn');
+      nameUrduEl.textContent = currentPerson.nameUrdu;
+      nameEnEl.textContent = currentPerson.nameEn;
+
+      if (currentPerson.nameUrdu.length > 25) {
+        nameUrduEl.style.fontSize = '16.5px';
+        nameUrduEl.style.lineHeight = '1.25';
+      } else if (currentPerson.nameUrdu.length > 18) {
+        nameUrduEl.style.fontSize = '18.5px';
+        nameUrduEl.style.lineHeight = '1.35';
+      } else {
+        nameUrduEl.style.fontSize = '21px';
+        nameUrduEl.style.lineHeight = '';
+      }
+
+      if (currentPerson.nameEn.length > 28) {
+        nameEnEl.style.fontSize = '13.5px';
+        nameEnEl.style.lineHeight = '1.15';
+      } else if (currentPerson.nameEn.length > 20) {
+        nameEnEl.style.fontSize = '16px';
+        nameEnEl.style.lineHeight = '1.2';
+      } else {
+        nameEnEl.style.fontSize = '20.5px';
+        nameEnEl.style.lineHeight = '';
+      }
+
+      document.getElementById('cardFatherUrdu').textContent = currentPerson.fatherUrdu;
+      document.getElementById('cardFatherEn').textContent = currentPerson.fatherEn;
+      document.getElementById('cardIdVal').textContent = currentPerson.idNumber;
+      document.getElementById('cardNationalId').textContent = currentPerson.nationalId;
+      document.getElementById('cardSession').textContent = currentPerson.session.replace('ء', '').trim();
+      document.getElementById('cardPhone').textContent = currentPerson.phone;
+
+      if (activeRole === 'faculty') {
+        const desigUrduEl = document.getElementById('cardDesigUrdu');
+        const desigEnEl = document.getElementById('cardDesigEn');
+        desigUrduEl.textContent = currentPerson.desigUrdu;
+        desigEnEl.textContent = currentPerson.desigEn;
+        if (currentPerson.desigUrdu.length > 25) {
+          desigUrduEl.style.fontSize = '14px';
+        } else {
+          desigUrduEl.style.fontSize = '16px';
+        }
+        document.getElementById('cardBloodGroup').textContent = currentPerson.bloodGroup;
+
+        // *** Also sync TEACHER layout elements ***
+        const tNameUrdu = document.getElementById('teacherNameUrdu');
+        const tNameEn = document.getElementById('teacherNameEn');
+        const tDesigUrdu = document.getElementById('teacherDesigUrdu');
+        const tDesigEn = document.getElementById('teacherDesigEn');
+        const tIdVal = document.getElementById('teacherIdVal');
+        const tSessionVal = document.getElementById('teacherSessionVal');
+        const tPhoneVal = document.getElementById('teacherPhoneVal');
+        const tBloodVal = document.getElementById('teacherBloodVal');
+        const tBarcodeLabel = document.getElementById('teacherBarcodeLabel');
+        const tBackAddr = document.getElementById('teacherBackAddress');
+        const tPhotoImg = document.getElementById('teacherPhotoImg');
+        const tPhotoEmpty = document.getElementById('teacherPhotoEmptyPlaceholder');
+
+        if (tNameUrdu) {
+          tNameUrdu.textContent = currentPerson.nameUrdu;
+          tNameUrdu.style.fontSize = (currentPerson.nameUrdu || '').length > 26 ? '16.5px' : '18.5px';
+        }
+        if (tNameEn) tNameEn.textContent = currentPerson.nameEn;
+        if (tDesigUrdu) {
+          tDesigUrdu.textContent = currentPerson.desigUrdu;
+          tDesigUrdu.style.fontSize = (currentPerson.desigUrdu || '').length > 30 ? '15.5px' : '17.5px';
+        }
+        if (tDesigEn) tDesigEn.textContent = currentPerson.desigEn;
+        if (tIdVal) tIdVal.textContent = currentPerson.idNumber || 'T-102';
+        if (tSessionVal) tSessionVal.textContent = (currentPerson.session || '2026-2027').replace('ء', '').trim();
+        if (tPhoneVal) tPhoneVal.textContent = currentPerson.phone || '+977 9801490395';
+        if (tBloodVal) tBloodVal.textContent = currentPerson.bloodGroup || 'B+';
+        const rawFacCode = String(currentPerson.idNumber || '102').trim();
+        const barcodeCode = rawFacCode.toUpperCase().startsWith('BSTP-') ? rawFacCode : ('BSTP-FAC-' + (rawFacCode.replace(/[^0-9]/g, '').slice(-3) || '102').padStart(3, '0'));
+        if (tBarcodeLabel) tBarcodeLabel.textContent = barcodeCode;
+        const tAddrStr = currentPerson.address || 'بستپور، ضلع بارا، مدھیش، نیپال';
+        if (tBackAddr) {
+          tBackAddr.style.fontSize = tAddrStr.length > 42 ? '12.5px' : '14.5px';
+          tBackAddr.innerHTML = `${tAddrStr} &nbsp;|&nbsp; فون: <bdo dir="ltr" class="font-sans text-[12.5px] font-extrabold text-[#071b30] inline-block ml-1">${currentPerson.phone || '+977 9801490395'}</bdo>`;
+        }
+
+        // Teacher Photo sync
+        if (currentPerson.photoUrl && currentPerson.photoUrl.trim() !== '' && !currentPerson.photoUrl.includes('placeholder')) {
+          if (tPhotoImg) { tPhotoImg.src = currentPerson.photoUrl; tPhotoImg.classList.remove('hidden'); }
+          if (tPhotoEmpty) tPhotoEmpty.classList.add('hidden');
+        } else {
+          if (tPhotoImg) tPhotoImg.classList.add('hidden');
+          if (tPhotoEmpty) tPhotoEmpty.classList.remove('hidden');
+        }
+
+        // Teacher QR Code
+        const tQrBox = document.getElementById('teacherQrCodeBox');
+        if (tQrBox && typeof QRCode !== 'undefined') {
+          tQrBox.innerHTML = '';
+          const cleanId = currentPerson.idNumber || 'T-102';
+          const qrData = `https://madrasabasatpur.com/?verify=${encodeURIComponent(cleanId)}&type=faculty`;
+          try {
+            new QRCode(tQrBox, { text: qrData, width: 56, height: 56, colorDark: '#071b30', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+            setTimeout(() => {
+              const cvs = tQrBox.querySelector('canvas');
+              const img2 = tQrBox.querySelector('img');
+              if (cvs) { cvs.style.display = 'block'; cvs.style.width = '56px'; cvs.style.height = '56px'; }
+              if (img2) img2.style.display = 'none';
+            }, 30);
+          } catch(e) {}
+        }
+
+        // Teacher Barcode
+        const tBarcode = document.getElementById('teacherBarcodeSvg');
+        if (tBarcode && typeof JsBarcode !== 'undefined') {
+          try {
+            JsBarcode('#teacherBarcodeSvg', barcodeCode, { format: 'CODE128', width: 1.45, height: 34, displayValue: false, margin: 0, lineColor: '#071b30' });
+          } catch(e) {}
+        }
+      } else {
+        document.getElementById('cardClass').textContent = currentPerson.className;
+        document.getElementById('cardRollNo').textContent = currentPerson.rollNo;
+        const catBadge = document.getElementById('cardCategoryBadge');
+        if (catBadge) catBadge.textContent = currentPerson.categoryBadge || 'مقیم طالب علم';
+      }
+
+      // Sync Back Card DOM (Urdu + English Address)
+      document.getElementById('cardBackSession').textContent = currentPerson.session.replace('ء', '').trim();
+      let addrEnResolved = String(currentPerson.addressEn || '').trim();
+      if (!addrEnResolved || (/^basatpur,\s*bara/i.test(addrEnResolved) && currentPerson.address && !currentPerson.address.includes('بستپور'))) {
+        if (typeof window.transliterate === 'function' && currentPerson.address) {
+          addrEnResolved = typeof formatEnglishName === 'function' ? formatEnglishName(window.transliterate(currentPerson.address, 'en')) : window.transliterate(currentPerson.address, 'en');
+        }
+      }
+      addrEnResolved = addrEnResolved || 'Basatpur, Bara, Madhesh, Nepal';
+      document.getElementById('cardBackAddress').innerHTML = `پتہ: ${currentPerson.address} <span style="margin: 0 4px; color: #b8860b;">|</span> فون: <bdo dir="ltr" style="font-family: Poppins, sans-serif; font-weight: 800; unicode-bidi: isolate;">${currentPerson.phone}</bdo><div dir="ltr" class="pvc-en-address-back">Address: ${addrEnResolved}</div>`;
+
+      // Sync Photo
+      const img = document.getElementById('cardPhotoImg');
+      const ph = document.getElementById('cardPhotoEmptyPlaceholder');
+      if (currentPerson.photoUrl && currentPerson.photoUrl.trim() !== '' && !currentPerson.photoUrl.includes('placeholder')) {
+        img.src = currentPerson.photoUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+
+      // Update Card Approval Status Badge
+      const badgeBox = document.getElementById('cardApprovalStatusBadge');
+      if (badgeBox) {
+        if (activeRole === 'faculty') {
+          badgeBox.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-urdu text-[11px] font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-700"></i> معزز استاد کارڈ (Faculty)</span>`;
+        } else if (currentPerson.idCardStatus === 'approved') {
+          badgeBox.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-urdu text-[11px] font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-700"></i> منظور شدہ کارڈ (Approved)</span>`;
+        } else if (currentPerson.idCardStatus === 'revoked') {
+          badgeBox.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-900 border border-red-300 font-urdu text-[11px] font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-ban text-red-700"></i> منسوخ کارڈ (Revoked)</span>`;
+        } else {
+          badgeBox.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-urdu text-[11px] font-bold inline-flex items-center gap-1.5 animate-pulse"><i class="fa-solid fa-lock text-amber-700"></i> زیرِ التواء — ایڈمن کی اجازت درکار ہے</span>`;
+        }
+      }
+
+      // Render Barcode & QR Code
+      renderDynamicQrCode();
+      renderDynamicBarcode();
+    }
+
+    // Dynamic QR Code Generation
+    function renderDynamicQrCode() {
+      const qrBox = document.getElementById('cardQrCodeBox');
+      if (!qrBox || typeof QRCode === 'undefined') return;
+
+      qrBox.innerHTML = '';
+      const cleanId = currentPerson.idNumber || currentPerson.rollNo || 'BSTP-01';
+      const qrData = `https://madrasabasatpur.com/?verify=${encodeURIComponent(cleanId)}`;
+
+      try {
+        qrCodeInstance = new QRCode(qrBox, {
+          text: qrData,
+          width: 70,
+          height: 70,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+
+        setTimeout(() => {
+          const cvs = qrBox.querySelector('canvas');
+          const img = qrBox.querySelector('img');
+          if (cvs) {
+            cvs.style.display = 'block';
+            cvs.style.width = '70px';
+            cvs.style.height = '70px';
+            cvs.style.imageRendering = 'pixelated';
+          }
+          if (img) img.style.display = 'none';
+        }, 30);
+      } catch (err) {
+        console.warn('QR Code generation error:', err);
+      }
+    }
+
+    // Dynamic Barcode Generation (CODE128)
+    function renderDynamicBarcode() {
+      try {
+        const cleanId = currentPerson.idNumber || currentPerson.rollNo || 'BSTP-01';
+        JsBarcode("#cardBarcodeSvg", cleanId, {
+          format: "CODE128",
+          width: 1.35,
+          height: 24,
+          displayValue: true,
+          font: "Poppins",
+          fontSize: 10,
+          fontOptions: "bold",
+          textMargin: 1,
+          margin: 0,
+          lineColor: "#111827"
+        });
+      } catch (err) {
+        console.warn('Barcode generation error:', err);
+      }
+    }
+
+    // Save Modified Changes back to LocalStorage & Supabase (Admin Protected)
+    function saveCardChanges() {
+      checkAdminApprovalBeforeAction(() => {
+      try {
+        window.currentPerson = currentPerson;
+        // 1. Update current active person in localStorage
+        localStorage.setItem('mib_active_pvc_person', JSON.stringify(currentPerson));
+
+        let savedEntity = null;
+        if (currentPerson.role === 'student') {
+          let list = [];
+          const raw = localStorage.getItem('mib_enrolled_students');
+          if (raw) {
+            try { list = JSON.parse(raw); } catch(e){}
+          }
+          if (!Array.isArray(list)) list = [];
+          let idx = list.findIndex(s => String(s.rollNo || s.idCardNo || '') === String(currentPerson.rollNo || currentPerson.idNumber || ''));
+          const cleanSaveDigits = String(currentPerson.rollNo || '01').replace(/^(?:MIB|LOC|BSTP|STU)-/i, '') || '01';
+          const isLocalSave = ((currentPerson.categoryBadge || '').includes('مقامی') || /^LOC-/i.test(String(currentPerson.rollNo || '')));
+          const updatedObj = {
+            id: (idx !== -1 ? list[idx].id : null) || currentPerson.rollNo || currentPerson.idNumber || ('STU-' + Date.now()),
+            rollNo: currentPerson.rollNo || currentPerson.idNumber,
+            idCardNo: currentPerson.idNumber || ('BSTP-' + cleanSaveDigits),
+            studentType: isLocalSave ? 'local' : 'resident',
+            name: currentPerson.nameUrdu,
+            nameUrdu: currentPerson.nameUrdu,
+            nameEn: currentPerson.nameEn,
+            fatherName: currentPerson.fatherUrdu,
+            fatherUrdu: currentPerson.fatherUrdu,
+            fatherEn: currentPerson.fatherEn,
+            deptName: currentPerson.className,
+            className: currentPerson.className,
+            phone: currentPerson.phone,
+            address: currentPerson.address,
+            nationalId: currentPerson.nationalId,
+            categoryBadge: currentPerson.categoryBadge,
+            bloodGroup: currentPerson.bloodGroup || 'B+',
+            session: currentPerson.session,
+            academicYear: String(currentPerson.session || '2026-2027').replace('ء', '').trim(),
+            image: currentPerson.photoUrl || ''
+          };
+
+          if (idx !== -1) {
+            list[idx] = Object.assign(list[idx], updatedObj);
+            savedEntity = list[idx];
+          } else {
+            list.push(updatedObj);
+            savedEntity = updatedObj;
+          }
+          localStorage.setItem('mib_enrolled_students', JSON.stringify(list));
+        } else if (currentPerson.role === 'faculty') {
+          const checkFacId = String(currentPerson.idNumber || '').trim();
+          if (/^(?:BSTP-(?!FAC)\d+|MIB-(?!FAC)\d+|LOC-\d+|MK-\d+|STU-\d+)/i.test(checkFacId)) {
+            showPvcToast('خبردار: طالب علم کے رول/کارڈ نمبر کو اساتذہ کی فہرست میں محفوظ نہیں کیا جا سکتا!');
+            pvcOneTimeAuthorized = false;
+            return;
+          }
+          let list = getTeachersList();
+
+          let idx = -1;
+          if (currentPerson.originalId !== undefined && currentPerson.originalId !== null) {
+            idx = list.findIndex(t => String(t.id) === String(currentPerson.originalId));
+          }
+          if (idx === -1 && currentPerson.idNumber) {
+            idx = list.findIndex(t => t.idCardNo && String(t.idCardNo).toLowerCase() === String(currentPerson.idNumber).toLowerCase());
+          }
+          if (idx === -1 && currentPerson.nameUrdu) {
+            idx = list.findIndex(t => t.nameUrdu && t.nameUrdu === currentPerson.nameUrdu);
+          }
+          if (idx === -1 && currentPerson.nameEn) {
+            idx = list.findIndex(t => t.nameEn && String(t.nameEn).toLowerCase() === String(currentPerson.nameEn).toLowerCase());
+          }
+
+          const targetId = (idx !== -1 ? list[idx].id : (currentPerson.originalId || Date.now()));
+          const teacherObj = {
+            id: targetId,
+            idCardNo: currentPerson.idNumber || 'BSTP-FAC-01',
+            nameUrdu: currentPerson.nameUrdu,
+            nameEn: currentPerson.nameEn,
+            designationUrdu: currentPerson.desigUrdu,
+            designationEn: currentPerson.desigEn,
+            fatherName: currentPerson.fatherUrdu,
+            fatherEn: currentPerson.fatherEn,
+            phone: currentPerson.phone,
+            address: currentPerson.address,
+            bloodGroup: currentPerson.bloodGroup,
+            session: currentPerson.session,
+            image: currentPerson.photoUrl || (idx !== -1 ? list[idx].image : '')
+          };
+
+          if (idx !== -1) {
+            list[idx] = Object.assign(list[idx], teacherObj);
+            savedEntity = list[idx];
+          } else {
+            list.push(teacherObj);
+            savedEntity = teacherObj;
+          }
+          list = sanitizePvcTeachersList(list);
+          localStorage.setItem('mib_teachers', JSON.stringify(list));
+          localStorage.setItem('mib_teachers_db', JSON.stringify(list));
+        }
+        pvcOneTimeAuthorized = false;
+
+        // Atomic Entity Cloud Save to Supabase PostgreSQL
+        if (currentPerson.role === 'faculty' && savedEntity) {
+          if (window.MIB_CLOUD && typeof window.MIB_CLOUD.saveTeacherEntity === 'function') {
+            window.MIB_CLOUD.saveTeacherEntity(savedEntity);
+          }
+        } else if (savedEntity) {
+          if (window.MIB_CLOUD && typeof window.MIB_CLOUD.saveStudentEntity === 'function') {
+            window.MIB_CLOUD.saveStudentEntity(savedEntity);
+          }
+        }
+
+        buildComprehensivePresets();
+        showPvcToast(`${currentPerson.nameUrdu || 'کارڈ'} کی تمام تبدیلیاں کامیابی سے محفوظ ہو گئیں!`);
+      } catch (e) {
+        showPvcToast('محفوظ کرنے میں مسئلہ: ' + e.message);
+      } finally {
+        pvcOneTimeAuthorized = false;
+      }
+      }, { actionType: 'admin_mutation' });
+    }
+    window.saveCardChanges = saveCardChanges;
+    window.saveCurrentCardState = saveCardChanges;
+
+    // Permanent Deletion of Faculty or Student Record from Card Studio (Admin Protected)
+    function deleteCurrentPvcRecord() {
+      checkAdminApprovalBeforeAction(() => {
+      if (activeRole === 'faculty') {
+        const name = currentPerson.nameUrdu || currentPerson.nameEn || 'استاد';
+        if (!confirm(`کیا آپ واقعی استاد "${name}" کا ریکارڈ مکمل طور پر حذف کرنا چاہتے ہیں؟ یہ ریکارڈ مستقل طور پر ہٹ جائے گا۔`)) {
+          return;
+        }
+        try {
+          let deletedIds = [];
+          const rawDel = localStorage.getItem('mib_deleted_teacher_ids');
+          if (rawDel) {
+            try { deletedIds = JSON.parse(rawDel); } catch(e){}
+          }
+
+          let list = [];
+          const raw = localStorage.getItem('mib_teachers') || localStorage.getItem('mib_teachers_db');
+          if (raw) {
+            try { list = JSON.parse(raw); } catch(e){}
+          }
+          if (!Array.isArray(list) || list.length === 0) {
+            const def = (typeof defaultData !== 'undefined' && defaultData.teachers) ||
+                        (window.appDefaultData && window.appDefaultData.teachers) || [];
+            list = JSON.parse(JSON.stringify(def));
+          }
+
+          const target = list.find(t => 
+            (currentPerson.originalId && String(t.id) === String(currentPerson.originalId)) ||
+            (t.idCardNo && currentPerson.idNumber && String(t.idCardNo).toLowerCase() === String(currentPerson.idNumber).toLowerCase()) ||
+            (t.nameUrdu && t.nameUrdu === currentPerson.nameUrdu) ||
+            (t.nameEn && currentPerson.nameEn && String(t.nameEn).toLowerCase() === String(currentPerson.nameEn).toLowerCase())
+          );
+
+          if (target && target.id) {
+            if (!deletedIds.includes(target.id)) deletedIds.push(target.id);
+            if (!deletedIds.includes(String(target.id))) deletedIds.push(String(target.id));
+            if (!deletedIds.includes(Number(target.id))) deletedIds.push(Number(target.id));
+          }
+
+          list = list.filter(t => {
+            if (target && target.id && (t.id == target.id)) return false;
+            if (t.nameUrdu === currentPerson.nameUrdu) return false;
+            return true;
+          });
+
+          localStorage.setItem('mib_deleted_teacher_ids', JSON.stringify(deletedIds));
+          localStorage.setItem('mib_teachers', JSON.stringify(list));
+          localStorage.setItem('mib_teachers_db', JSON.stringify(list));
+
+          if (target && target.id && window.MIB_CLOUD && typeof window.MIB_CLOUD.deleteTeacherEntity === 'function') {
+            window.MIB_CLOUD.deleteTeacherEntity(target.id);
+          }
+          pvcOneTimeAuthorized = false;
+
+          showPvcToast(`استاد "${name}" کا ریکارڈ مستقل طور پر حذف ہو گیا!`);
+          buildComprehensivePresets();
+          const presetSel = document.getElementById('presetSelector');
+          const nextTeacherOpt = presetSel ? Array.from(presetSel.options).find(o => o.value && o.value.startsWith('teacher_')) : null;
+          if (presetSel && nextTeacherOpt) {
+            presetSel.value = nextTeacherOpt.value;
+            handlePresetSelection(nextTeacherOpt.value);
+          } else {
+            loadBlankFaculty();
+          }
+        } catch (e) {
+          showPvcToast('حذف کرنے میں مسئلہ: ' + e.message);
+        }
+      } else {
+        const name = currentPerson.nameUrdu || currentPerson.nameEn || 'طالب علم';
+        const roll = currentPerson.rollNo || currentPerson.idNumber;
+        if (!confirm(`کیا آپ واقعی طالب علم "${name}" (رول: ${roll}) کا ریکارڈ مکمل حذف کرنا چاہتے ہیں؟`)) {
+          return;
+        }
+        try {
+          let deletedRolls = [];
+          const rawDel = localStorage.getItem('mib_deleted_student_rolls');
+          if (rawDel) {
+            try { deletedRolls = JSON.parse(rawDel); } catch(e){}
+          }
+          if (roll && !deletedRolls.includes(roll)) deletedRolls.push(roll);
+          if (roll && !deletedRolls.includes(String(roll))) deletedRolls.push(String(roll));
+
+          let stuList = [];
+          const rawStu = localStorage.getItem('mib_enrolled_students');
+          if (rawStu) {
+            try { stuList = JSON.parse(rawStu); } catch(e){}
+          }
+          stuList = stuList.filter(s => String(s.rollNo || s.idCardNo || '') !== String(roll));
+          localStorage.setItem('mib_enrolled_students', JSON.stringify(stuList));
+
+          let admList = [];
+          const rawAdm = localStorage.getItem('mib_admissions');
+          if (rawAdm) {
+            try { admList = JSON.parse(rawAdm); } catch(e){}
+          }
+          admList = admList.filter(s => String(s.rollNo || s.regId || '') !== String(roll));
+          localStorage.setItem('mib_admissions', JSON.stringify(admList));
+
+          localStorage.setItem('mib_deleted_student_rolls', JSON.stringify(deletedRolls));
+
+          // Trigger cloud deletion & cloud deletedRolls sync across all devices
+          if (roll && window.MIB_CLOUD && typeof window.MIB_CLOUD.deleteStudentEntity === 'function') {
+            window.MIB_CLOUD.deleteStudentEntity(roll);
+          }
+
+          showPvcToast(`طالب علم "${name}" کا ریکارڈ مستقل طور پر حذف ہو گیا!`);
+          buildComprehensivePresets();
+          const presetSel = document.getElementById('presetSelector');
+          const nextStuOpt = presetSel ? Array.from(presetSel.options).find(o => o.value && o.value.startsWith('student_')) : null;
+          if (presetSel && nextStuOpt) {
+            presetSel.value = nextStuOpt.value;
+            handlePresetSelection(nextStuOpt.value);
+          } else {
+            loadBlankStudent();
+          }
+        } catch (e) {
+          showPvcToast('حذف کرنے میں مسئلہ: ' + e.message);
+        } finally {
+          pvcOneTimeAuthorized = false;
+        }
+      }
+      }, { actionType: 'admin_mutation' });
+    }
+
+    // ================= ADMIN PERMISSION & VERIFICATION ENGINE =================
+    let pendingPvcAction = null;
+    let pvcOneTimeAuthorized = false;
+
+    function isPvcAdminAuthorized() {
+      return sessionStorage.getItem('mib_admin_auth') === 'true';
+    }
+
+    function checkAdminApprovalBeforeAction(actionCallback, options = {}) {
+      const actionType = options.actionType || 'download';
+      if (activeRole === 'student' && (currentPerson.idCardStatus === 'revoked' || currentPerson.idCardStatus === 'rejected')) {
+        showPvcToast('یہ شناختی کارڈ منسوخ / کالعدم ہے کیونکہ طالب علم مدرسہ چھوڑ چکا ہے۔ پرنٹ یا ڈاؤنلوڈ ممکن نہیں ہے۔');
+        return;
+      }
+      const studentPreApproved = (actionType === 'download' && activeRole === 'student' && currentPerson.idCardStatus === 'approved');
+      if (isPvcAdminAuthorized() || pvcOneTimeAuthorized || studentPreApproved) {
+        if (typeof actionCallback === 'function') actionCallback();
+        return;
+      }
+      pendingPvcAction = actionCallback;
+      openPvcApprovalModal();
+    }
+
+    function consumePvcDownloadPermission() {
+      pvcOneTimeAuthorized = false;
+      pendingPvcAction = null;
+      if (activeRole !== 'student') return;
+      if (currentPerson.idCardStatus === 'revoked' || currentPerson.idCardStatus === 'rejected') return;
+
+      currentPerson.idCardStatus = 'pending';
+      try {
+        const students = getStudentsList();
+        const rollMatch = String(currentPerson.rollNo || '').trim().toUpperCase();
+        const idMatch = String(currentPerson.idNumber || '').trim().toUpperCase();
+        const st = students.find(s =>
+          (s.rollNo && String(s.rollNo).trim().toUpperCase() === rollMatch) ||
+          (s.idCardNo && String(s.idCardNo).trim().toUpperCase() === idMatch) ||
+          (s.id && String(s.id).trim().toUpperCase() === rollMatch)
+        );
+        const targetRoll = (st && st.rollNo) || currentPerson.rollNo || currentPerson.idNumber;
+        if (st) {
+          st.idCardStatus = 'pending';
+          st.approvedAt = null;
+          st.lastDownloadedAt = new Date().toISOString();
+          saveStudentsList(students);
+        }
+        if (targetRoll && window.MIB_CLOUD && typeof window.MIB_CLOUD.updateStudentStatusEntity === 'function') {
+          window.MIB_CLOUD.updateStudentStatusEntity(targetRoll, 'pending', { approvedAt: null });
+        }
+        if (targetRoll) {
+          let reqs = JSON.parse(localStorage.getItem('mib_card_approval_requests') || '[]');
+          if (Array.isArray(reqs)) {
+            let changed = false;
+            const upperKey = String(targetRoll).trim().toUpperCase();
+            reqs.forEach(r => {
+              if (r && String(r.rollNo || '').trim().toUpperCase() === upperKey && r.status === 'approved') {
+                r.status = 'used';
+                r.downloadedAt = new Date().toISOString();
+                r.updatedAt = new Date().toISOString();
+                changed = true;
+              }
+            });
+            if (changed) {
+              localStorage.setItem('mib_card_approval_requests', JSON.stringify(reqs));
+              if (window.MIB_CLOUD && typeof window.MIB_CLOUD.syncCardApprovalRequestsToCloud === 'function') {
+                window.MIB_CLOUD.syncCardApprovalRequestsToCloud(reqs);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+      updatePreview();
+    }
+
+    function openPvcApprovalModal() {
+      const modal = document.getElementById('pvcApprovalModal');
+      const nameEl = document.getElementById('pvcModalPersonName');
+      const idEl = document.getElementById('pvcModalPersonId');
+      const roleEl = document.getElementById('pvcModalPersonRole');
+      const pinInput = document.getElementById('pvcAdminPinInput');
+
+      if (nameEl) nameEl.textContent = currentPerson.nameUrdu || currentPerson.nameEn || 'حامل کارڈ';
+      if (idEl) idEl.textContent = currentPerson.idNumber || currentPerson.rollNo || '-';
+      if (roleEl) roleEl.textContent = activeRole === 'faculty' ? 'استاذ / فیکلٹی' : 'طالب علم';
+      if (pinInput) pinInput.value = '';
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (pinInput) setTimeout(() => pinInput.focus(), 150);
+      }
+    }
+
+    function closePvcApprovalModal() {
+      const modal = document.getElementById('pvcApprovalModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      pendingPvcAction = null;
+    }
+
+    async function verifyPvcAdminPin() {
+      const pinInput = document.getElementById('pvcAdminPinInput');
+      const entered = pinInput ? pinInput.value.trim() : '';
+      if (!entered) {
+        showPvcToast('برائے مہربانی ایڈمن پاس ورڈ درج فرمائیں۔');
+        if (pinInput) pinInput.focus();
+        return;
+      }
+
+      let isValid = false;
+      if (window.MIB_CLOUD && typeof window.MIB_CLOUD.verifyAdminPin === 'function') {
+        try {
+          const res = await window.MIB_CLOUD.verifyAdminPin(entered);
+          isValid = Boolean(res && res.ok);
+        } catch (e) {}
+      } else {
+        const savedHash = localStorage.getItem('mib_admin_pin') || '';
+        if (savedHash && savedHash.startsWith('sha256$') && typeof crypto !== 'undefined' && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('MIB_BASATPUR_V1:' + entered));
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          isValid = ('sha256$' + hex) === savedHash;
+        }
+      }
+
+      if (isValid) {
+        // Strictly one-time permission per download/action (never grant permanent session admin)
+        pvcOneTimeAuthorized = true;
+        if (activeRole === 'student') {
+          currentPerson.idCardStatus = 'approved';
+          updatePreview();
+        }
+        showPvcToast('ایڈمن کی یک بار تصدیق کامیاب! کارروائی جاری ہے...');
+        const act = pendingPvcAction;
+        closePvcApprovalModal();
+        if (typeof act === 'function') {
+          act();
+        }
+      } else {
+        showPvcToast('غلط پاس ورڈ! برائے مہربانی درست ایڈمن پاس ورڈ درج فرمائیں یا واٹس ایپ پر رابطہ کریں۔');
+        if (pinInput) {
+          pinInput.value = '';
+          pinInput.focus();
+        }
+      }
+    }
+
+    function sendPvcApprovalWhatsApp() {
+      const personName = currentPerson.nameUrdu || currentPerson.nameEn || 'فرد';
+      const personId = currentPerson.idNumber || currentPerson.rollNo || '-';
+      const rollKey = String(currentPerson.rollNo || currentPerson.idNumber || personId).trim();
+      const roleText = activeRole === 'faculty' ? 'استاذ / فیکلٹی' : 'طالب علم';
+
+      if (activeRole === 'student' && rollKey) {
+        try {
+          let reqs = JSON.parse(localStorage.getItem('mib_card_approval_requests') || '[]');
+          if (!Array.isArray(reqs)) reqs = [];
+          reqs = reqs.filter(r => r && String(r.rollNo || '').toUpperCase() !== rollKey.toUpperCase());
+          reqs.unshift({
+            id: 'REQ-' + rollKey + '-' + Date.now(),
+            rollNo: rollKey,
+            studentName: personName,
+            deptName: currentPerson.className || 'شعبہ تحفیظ و ناظرہ',
+            status: 'pending',
+            channel: 'pvc+whatsapp',
+            requestedAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+          localStorage.setItem('mib_card_approval_requests', JSON.stringify(reqs));
+          if (window.MIB_CLOUD && typeof window.MIB_CLOUD.syncCardApprovalRequestsToCloud === 'function') {
+            window.MIB_CLOUD.syncCardApprovalRequestsToCloud(reqs);
+          }
+        } catch (e) {}
+      }
+
+      const text = `السلام علیکم و رحمتہ اللہ و برکاتہ!
+محترم ایڈمن صاحب!
+مدرسہ اسلامیہ بستپور بارا نیپال کے پورٹل سے مندرجہ ذیل ${roleText} کا باضابطہ پی وی سی شناختی کارڈ (CR80 Standard) ڈاؤنلوڈ / پرنٹ کرنے کے لیے اجازت درکار ہے (درخواست ویب سائٹ ایڈمن نوٹیفیکیشن میں بھی ارسال کر دی گئی ہے):
+
+*حامل کارڈ:* ${personName}
+*حیثیت:* ${roleText}
+*آئی ڈی / رول نمبر:* ${personId}
+
+برائے مہربانی ایڈمن منظوری یا ڈاؤنلوڈ پن عنایت فرمائیں۔ شکریہ!`;
+
+      const url = `https://wa.me/919199926301?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    function buildPvcDownloadFilename(person, role, ext = 'pdf', side = '') {
+      const sanitize = (str) => String(str || '')
+        .replace(/[\\/:*?"<>|\r\n\t]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const isFac = role === 'faculty';
+      const rawName = sanitize(
+        (person && (person.nameUrdu || person.name || person.nameEn)) ||
+        (isFac ? 'استاذ کارڈ' : 'طالب علم کارڈ')
+      );
+      const rawRoll = sanitize(
+        isFac
+          ? ((person && (person.idNumber || person.cardNo || person.id)) || 'FAC')
+          : ((person && (person.rollNo || person.idNumber || person.id)) || 'MIB-01')
+      );
+      let base = rawName;
+      if (rawRoll && !base.toUpperCase().includes(rawRoll.toUpperCase())) {
+        base = `${base} - ${rawRoll}`;
+      }
+      if (side) {
+        base = `${base} (${String(side).toLowerCase() === 'back' ? 'Back' : 'Front'})`;
+      }
+      return ext ? `${base}.${ext}` : base;
+    }
+
+    // Standard CR80 PVC Card Printing (Admin Protected - Single-Use)
+    function printCard() {
+      checkAdminApprovalBeforeAction(() => {
+        const origTitle = document.title;
+        document.title = buildPvcDownloadFilename(currentPerson, activeRole, '');
+        window.print();
+        setTimeout(() => {
+          document.title = origTitle;
+          consumePvcDownloadPermission();
+          if (activeRole === 'student') {
+            showPvcToast('پرنٹ مکمل! دوبارہ ڈاؤنلوڈ یا پرنٹ کے لیے پھر اجازت درکار ہوگی۔');
+          }
+        }, 450);
+      }, { actionType: 'download' });
+    }
+
+    // High-Res Card Offscreen Canvas Capture Engine
+    async function captureCardToCanvas(side) {
+      const host = document.createElement('div');
+      host.id = 'pvcOffscreenHost';
+      host.style.cssText = `
+        position: fixed !important;
+        left: -9999px !important;
+        top: 0 !important;
+        width: 536px !important;
+        height: 338px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: -99999 !important;
+        transform: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+      `;
+
+      const originalCard = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
+      const clone = originalCard.cloneNode(true);
+      clone.id = 'clone_' + originalCard.id;
+      clone.style.transform = 'none';
+      clone.style.margin = '0';
+      clone.style.width = '536px';
+      clone.style.height = '338px';
+
+      host.appendChild(clone);
+      document.body.appendChild(host);
+
+      const isFac = activeRole === 'faculty';
+      if (side === 'front') {
+        const cloneQr = clone.querySelector(isFac ? '#teacherQrCodeBox' : '#cardQrCodeBox');
+        if (cloneQr && typeof QRCode !== 'undefined') {
+          cloneQr.innerHTML = '';
+          const cleanId = currentPerson.idNumber || currentPerson.rollNo || (isFac ? 'T-102' : 'BSTP-01');
+          const qrData = `https://madrasabasatpur.com/?verify=${encodeURIComponent(cleanId)}${isFac ? '&type=faculty' : ''}`;
+          const qrSz = isFac ? 56 : 70;
+          new QRCode(cloneQr, {
+            text: qrData,
+            width: qrSz,
+            height: qrSz,
+            colorDark: isFac ? "#071b30" : "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          const cvs = cloneQr.querySelector('canvas');
+          const img = cloneQr.querySelector('img');
+          if (cvs) {
+            cvs.style.display = 'block';
+            cvs.style.width = `${qrSz}px`;
+            cvs.style.height = `${qrSz}px`;
+          }
+          if (img) img.style.display = 'none';
+        }
+      } else {
+        const cloneBarcode = clone.querySelector(isFac ? '#teacherBarcodeSvg' : '#cardBarcodeSvg');
+        if (cloneBarcode && typeof JsBarcode !== 'undefined') {
+          cloneBarcode.id = 'cloneBarcodeSvg';
+          const rawCode = String(currentPerson.idNumber || (isFac ? '102' : 'BSTP-01')).trim();
+          const barcodeVal = isFac
+            ? (rawCode.toUpperCase().startsWith('BSTP-') ? rawCode : ('BSTP-FAC-' + (rawCode.replace(/[^0-9]/g, '').slice(-3) || '102').padStart(3, '0')))
+            : rawCode;
+          JsBarcode('#cloneBarcodeSvg', barcodeVal, {
+            format: "CODE128",
+            width: isFac ? 1.45 : 1.35,
+            height: isFac ? 34 : 24,
+            displayValue: !isFac,
+            font: "Poppins",
+            fontSize: 10,
+            fontOptions: "bold",
+            textMargin: 1,
+            margin: 0,
+            lineColor: isFac ? "#071b30" : "#111827"
+          });
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 260));
+
+      try {
+        const canvas = await html2canvas(clone, {
+          scale: 3,
+          useCORS: true,
+          logging: false,
+          backgroundColor: isFac ? '#ffffff' : '#fffdf7',
+          width: 536,
+          height: 338,
+          onclone: (clonedDoc) => {
+            clonedDoc.querySelectorAll('.truncate').forEach((el) => {
+              el.classList.remove('truncate');
+              el.style.overflow = 'visible';
+              el.style.textOverflow = 'clip';
+            });
+          }
+        });
+        return canvas;
+      } finally {
+        if (host.parentNode) {
+          host.parentNode.removeChild(host);
+        }
+      }
+    }
+
+    // Download Front or Back PNG at High-Res 300+ DPI (Admin Protected)
+    function downloadPNG(side, triggerBtn) {
+      const btn = (triggerBtn && triggerBtn.tagName === 'BUTTON') ? triggerBtn : (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
+      checkAdminApprovalBeforeAction(async () => {
+        const originalText = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> تصویر تیار ہو رہی ہے...';
+          btn.disabled = true;
+        }
+
+        try {
+          const canvas = await captureCardToCanvas(side);
+          const link = document.createElement('a');
+          link.download = buildPvcDownloadFilename(currentPerson, activeRole, 'png', side);
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          consumePvcDownloadPermission();
+          if (activeRole === 'student') {
+            showPvcToast('تصویر ڈاؤنلوڈ ہو گئی! دوبارہ ڈاؤنلوڈ کے لیے پھر ایڈمن اجازت درکار ہوگی۔');
+          }
+        } catch (err) {
+          alert('تصویر ڈاؤنلوڈ کرنے میں مسئلہ آیا: ' + err.message);
+        } finally {
+          if (btn) {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        }
+      });
+    }
+
+    // Download 2-Page Standard CR80 PVC PDF (85.6mm x 53.98mm) (Admin Protected)
+    function downloadPDF(triggerBtn) {
+      const btn = (triggerBtn && triggerBtn.tagName === 'BUTTON') ? triggerBtn : (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
+      checkAdminApprovalBeforeAction(async () => {
+        const originalText = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> PDF تیار ہو رہا ہے...';
+          btn.disabled = true;
+        }
+
+        try {
+          const frontCanvas = await captureCardToCanvas('front');
+          const backCanvas = await captureCardToCanvas('back');
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            orientation: 'landscape',
+            unit: 'mm',
+            format: [85.6, 53.98],
+            compress: true
+          });
+
+          // Page 1: Front Side (Lossless PNG for sharp typography)
+          const frontImgData = frontCanvas.toDataURL('image/png');
+          pdf.addImage(frontImgData, 'PNG', 0, 0, 85.6, 53.98);
+
+          // Page 2: Back Side
+          pdf.addPage([85.6, 53.98], 'landscape');
+          const backImgData = backCanvas.toDataURL('image/png');
+          pdf.addImage(backImgData, 'PNG', 0, 0, 85.6, 53.98);
+
+          pdf.save(buildPvcDownloadFilename(currentPerson, activeRole, 'pdf'));
+          consumePvcDownloadPermission();
+          if (activeRole === 'student') {
+            showPvcToast('PDF ڈاؤنلوڈ ہو گیا! دوبارہ ڈاؤنلوڈ کے لیے پھر ایڈمن اجازت درکار ہوگی۔');
+          }
+        } catch (err) {
+          alert('PDF ڈاؤنلوڈ کرنے میں مسئلہ آیا: ' + err.message);
+        } finally {
+          if (btn && btn.tagName === 'BUTTON') {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          }
+        }
+      });
+    }
+
+    // Helper: Crop sample photo of Abdullah from reference image
+    function cropSamplePhotoFromReference() {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 226;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 62, 242, 180, 226, 0, 0, 180, 226);
+          croppedSamplePhoto = canvas.toDataURL('image/jpeg', 0.95);
+          if (currentPerson.rollNo === '104' && (!currentPerson.photoUrl || currentPerson.photoUrl.includes('id_card_sample_reference.jpg'))) {
+            currentPerson.photoUrl = croppedSamplePhoto;
+            document.getElementById('cardPhotoImg').src = croppedSamplePhoto;
+          }
+        } catch (e) {
+          console.warn('Canvas cropping fallback:', e);
+        }
+      };
+      img.src = 'assets/id_card_sample_reference.jpg';
+    }
+
+    // Master Initialization: URL Params take highest priority, then LocalStorage, then Default
+    window.addEventListener('DOMContentLoaded', () => {
+      cropSamplePhotoFromReference();
+      buildComprehensivePresets();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const qSource = urlParams.get('source');
+      const qType = urlParams.get('type');
+      const qId = urlParams.get('id') || urlParams.get('roll') || urlParams.get('r');
+
+      let loaded = false;
+
+      // 1. If explicitly opened with source=active, try stored active person first
+      if (qSource === 'active') {
+        loaded = loadFromStoredActivePerson();
+      }
+
+      // 2. Explicit faculty request from URL
+      if (!loaded && (qType === 'faculty' || qType === 'teacher')) {
+        loaded = loadTeacherById(qId || '1');
+      } 
+      // 3. Explicit student request from URL
+      else if (!loaded && qType === 'student' && qId) {
+        loaded = loadStudentByRoll(qId);
+      } 
+      // 4. ID provided without explicit type: try student first, then faculty
+      else if (!loaded && qId) {
+        loaded = loadStudentByRoll(qId);
+        if (!loaded) loaded = loadTeacherById(qId);
+      }
+
+      // 5. If opened directly without query params, load stored active person
+      if (!loaded && (!qId && !qType)) {
+        loaded = loadFromStoredActivePerson();
+      }
+
+      // 5. Ultimate fallback: load first real student or first faculty member
+      if (!loaded) {
+        const students = getStudentsList();
+        if (students && students.length > 0) {
+          loadStudentByRoll(students[0].rollNo || students[0].id);
+        } else {
+          loadTeacherById('1');
+        }
+      }
+    });
+
+    // Re-sync presets and active selection once Supabase completes initial cloud hydration
+    window.onCloudDataHydrated = function() {
+      buildComprehensivePresets();
+      const urlParams = new URLSearchParams(window.location.search);
+      const qSource = urlParams.get('source');
+      const qType = urlParams.get('type');
+      const qId = urlParams.get('id') || urlParams.get('roll') || urlParams.get('r');
+      if (qSource !== 'active') {
+        if ((qType === 'faculty' || qType === 'teacher')) {
+          loadTeacherById(qId || '1');
+        } else if (qId) {
+          if (!loadStudentByRoll(qId)) loadTeacherById(qId);
+        }
+      }
+    };
+
+    // Copy Direct Card Link to Clipboard for WhatsApp sharing
+    function shareActiveCardLink() {
+      const sel = document.getElementById('presetSelector');
+      const val = sel ? sel.value : '';
+      if (activeRole === 'faculty') {
+        let tId = '5';
+        if (val.startsWith('teacher_')) tId = val.replace('teacher_', '');
+        else if (currentPerson && currentPerson.idNumber) tId = currentPerson.idNumber;
+        if (window.MIB_CLOUD && typeof window.MIB_CLOUD.copyDirectCardLink === 'function') {
+          window.MIB_CLOUD.copyDirectCardLink('faculty', tId);
+        } else {
+          prompt('اس کارڈ کا لنک کاپی کر کے واٹس ایپ پر بھیجیں:', window.location.href.split('?')[0] + '?type=faculty&id=' + tId);
+        }
+      } else {
+        let sId = '104';
+        if (val.startsWith('student_')) sId = val.replace('student_', '');
+        else if (currentPerson && currentPerson.rollNo) sId = currentPerson.rollNo;
+        if (window.MIB_CLOUD && typeof window.MIB_CLOUD.copyDirectCardLink === 'function') {
+          window.MIB_CLOUD.copyDirectCardLink('student', sId);
+        } else {
+          prompt('اس کارڈ کا لنک کاپی کر کے واٹس ایپ پر بھیجیں:', window.location.href.split('?')[0] + '?type=student&id=' + sId);
+        }
+      }
+    }
+    window.shareActiveCardLink = shareActiveCardLink;
+  </script>
+  <script src="js/photo-capture.js?v=20261212_camera_v1"></script>
+  <script src="js/premium-3d.js?v=20261212_restore_v1" defer></script>
+</body>
+</html>

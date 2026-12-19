@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ایڈمن پینل — مدارس و مساجد پورٹل</title>
+  <link rel="preload" href="assets/fonts/jameel-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- ============ PIN GATE (shown before anything else) ============ -->
+  <div class="gate" id="adminGate">
+    <div class="gate-card">
+      <div class="brand-mark" style="margin:auto" aria-hidden="true">🔐</div>
+      <h1 class="display-title" id="gateTitle" data-i18n="adminGateTitle">ایڈمن پینل — محفوظ داخلہ</h1>
+      <p class="muted" id="gateHint" data-i18n="pinHint">کم از کم 4 ہندسے۔ یہ صرف اس ڈیوائس پر محفوظ ہوتا ہے۔</p>
+      <div class="field" style="text-align:start">
+        <label for="pinInput" id="pinLabel" data-i18n="enterPin">پن کوڈ درج کریں</label>
+        <input id="pinInput" type="password" inputmode="numeric" minlength="4" autocomplete="current-password">
+        <p class="muted" id="pinError" style="color:#a4262c" aria-live="polite"></p>
+      </div>
+      <button type="button" class="btn btn-gold" id="unlockBtn" data-i18n="unlock">داخل ہوں</button>
+      <p class="muted" style="margin-top:1rem" data-i18n="liveNote">یہ پینل صرف اس ڈیوائس پر پن کوڈ سے محفوظ ہے۔</p>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN SHELL (hidden until unlock) ============ -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-side">
+      <div class="display-title" data-i18n="adminCenter">ایڈمن کنٹرول سینٹر</div>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="btn btn-gold admin-tab" data-admin-section="jobs" data-i18n="jobsManage">ملازمتیں</button>
+        <button type="button" class="btn btn-ghost admin-tab" data-admin-section="candidates" data-i18n="candidatesManage">امیدوار</button>
+        <button type="button" class="btn btn-ghost admin-tab" data-admin-section="visitors" data-i18n="visitors">وزٹرز</button>
+      </nav>
+      <div style="margin-top:1.5rem;display:grid;gap:.5rem">
+        <a class="btn btn-emerald" href="index.html" data-i18n="returnPortal">عوامی پورٹل پر واپس جائیں</a>
+        <button type="button" class="btn btn-ghost" id="adminLogout" data-i18n="logout">لاگ آؤٹ</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <section class="admin-section active" id="jobsSection">
+        <h2 class="section-title" data-i18n="jobsManage">ملازمتیں</h2>
+        <table><thead><tr>
+          <th data-i18n="title">عنوان</th><th data-i18n="org">ادارہ</th><th data-i18n="city">شہر</th><th data-i18n="statusLabel">اسٹیٹس</th><th data-i18n="actionsLabel">ایکشنز</th>
+        </tr></thead><tbody id="jobsTableBody"></tbody></table>
+      </section>
+
+      <section class="admin-section" id="candidatesSection">
+        <h2 class="section-title" data-i18n="candidatesManage">امیدوار</h2>
+        <table><thead><tr>
+          <th data-i18n="name">نام</th><th data-i18n="department">شعبہ</th><th data-i18n="city">شہر</th><th data-i18n="statusLabel">اسٹیٹس</th><th data-i18n="actionsLabel">ایکشنز</th>
+        </tr></thead><tbody id="candidatesTableBody"></tbody></table>
+      </section>
+
+      <section class="admin-section" id="visitorsSection">
+        <h2 class="section-title" data-i18n="visitors">وزٹرز</h2>
+        <table><thead><tr>
+          <th data-i18n="dateLabel">تاریخ</th><th data-i18n="countryCityLabel">ملک / شہر</th><th data-i18n="deviceLabel">ڈیوائس</th><th data-i18n="pageLabel">صفحہ</th>
+        </tr></thead><tbody id="visitorsTableBody"></tbody></table>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ EDIT DIALOG ============ -->
+  <dialog id="editDialog">
+    <form method="dialog" class="dialog-head">
+      <h2 data-i18n="edit">ترمیم</h2>
+      <button type="submit" class="btn btn-ghost" aria-label="Close">✕</button>
+    </form>
+    <form id="editForm" class="dialog-body" novalidate>
+      <input type="hidden" name="id" id="editId">
+      <input type="hidden" name="kind" id="editKind">
+      <div class="field"><label for="editTitle" data-i18n="title">عنوان / نام</label><input id="editTitle" name="title" required></div>
+      <div class="field"><label for="editOrg" data-i18n="org">ادارہ / سند</label><input id="editOrg" name="org"></div>
+      <div class="field"><label for="editCity" data-i18n="city">شہر</label><input id="editCity" name="city"></div>
+      <div class="field"><label for="editStatus" data-i18n="statusLabel">اسٹیٹس</label>
+        <select id="editStatus" name="status">
+          <option value="active" data-i18n="statusActive">فعال</option><option value="approved" data-i18n="statusApproved">منظور</option>
+          <option value="filled" data-i18n="statusFilled">مکمل</option><option value="expired" data-i18n="statusExpired">ختم</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold" data-i18n="submit">محفوظ کریں</button>
+        <button type="button" class="btn btn-ghost" data-close-dialog="editDialog" data-i18n="cancel">منسوخ کریں</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/image.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

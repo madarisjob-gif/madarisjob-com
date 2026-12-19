@@ -1,0 +1,827 @@
+/* ==========================================================================
+   MADRASA ISLAMIYA BASATPUR BARA NEPAL
+   CR80 PVC Student Identity Card Stylesheet (Standard 85.6mm x 53.98mm)
+   Bilingual Urdu (Jameel Noori Nastaleeq) & English Layout
+   ========================================================================== */
+
+/* Official Urdu Nastaliq Fonts: Jameel Noori Nastaleeq Regular & Kasheeda */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'),
+       local('Jameel Noori Nastaleeq Regular'),
+       url('../assets/fonts/JameelNooriNastaleeqRegular.woff2') format('woff2'),
+       url('../assets/fonts/JameelNooriNastaleeqRegular.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda';
+  src: local('Jameel Noori Nastaleeq Kasheeda'),
+       url('../assets/fonts/JameelNooriNastaleeqKasheeda.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pvc-maroon: #4d0b17;
+  --pvc-maroon-dark: #3b060f;
+  --pvc-gold: #c8963e;
+  --pvc-gold-light: #fbe29d;
+  --pvc-gold-accent: #d4af37;
+  --pvc-bg: #fffdf7;
+}
+
+/* Base PVC Card Frame (536px x 338px = exact 1.5858 CR80 Aspect Ratio) */
+.pvc-card {
+  width: 536px;
+  height: 338px;
+  min-width: 536px;
+  min-height: 338px;
+  max-width: 536px;
+  max-height: 338px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--pvc-bg);
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.22), 0 4px 10px rgba(77, 11, 23, 0.15);
+  border: 1px solid rgba(200, 150, 62, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+  box-sizing: border-box;
+  background-image: 
+    radial-gradient(rgba(200, 150, 62, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #faf5ea 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Maroon Top Header Banner (Grand Full-Line Layout) */
+.pvc-header-maroon {
+  background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+  border-bottom: 2px solid var(--pvc-gold-accent);
+  padding: 4px 14px 4px 10px;
+  height: 62px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.22);
+  flex-shrink: 0;
+}
+
+/* Madrasa Campus Building Watermark Background (clearly visible while keeping foreground ink needle-sharp) */
+.pvc-building-watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pvc-building-watermark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.34) 0%, rgba(255, 253, 247, 0.26) 100%);
+}
+
+.pvc-building-watermark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: 0.34;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  transform: scale(1.02);
+}
+
+.pvc-building-front-img {
+  object-position: center 32%;
+  opacity: 0.34;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  transform: scale(1.02);
+}
+
+.pvc-building-back-img {
+  object-position: center 32%;
+  opacity: 0.35;
+  filter: contrast(1.08) saturate(1.12) brightness(1.02);
+  transform: scale(1.02);
+}
+
+.pvc-field-lbl,
+.pvc-urdu-name-val,
+.pvc-en-main-name,
+.pvc-en-sub-name,
+.pvc-urdu-sub-val,
+.pvc-urdu-val,
+.pvc-nid-val,
+.pvc-mono-val,
+.pvc-session-val,
+.pvc-phone-val,
+.pvc-guideline-item,
+.pvc-en-address-back {
+  text-shadow: 0 0 6px rgba(255, 253, 247, 0.98), 0 0 2px rgba(255, 255, 255, 0.98);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Back Header */
+.pvc-header-maroon-back {
+  background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+  border-bottom: 2px solid var(--pvc-gold-accent);
+  padding: 5px 12px;
+  height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+
+/* Circular Madrasa Logo Badge with Gold Embossed Rim & Glow */
+.pvc-logo-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #ffd54f;
+  outline: 1.5px solid #d4af37;
+  outline-offset: 1px;
+  box-shadow: 0 0 10px rgba(255, 213, 79, 0.45), 0 3px 6px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  background-color: #ffffff;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.pvc-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Header Text Container with Dedicated Vertical Heights to Avoid Any Collision */
+.pvc-header-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 60px;
+  box-sizing: border-box;
+}
+
+/* Full-Span Header Urdu Typography - Kasheeda Grand Heading Style */
+.pvc-title-urdu {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 25px;
+  font-weight: 900;
+  color: #ffffff;
+  height: 35px;
+  line-height: 35px;
+  margin: 0;
+  padding: 0;
+  display: block;
+  text-shadow: 0 0 1px rgba(255,255,255,0.85), 0 2px 4px rgba(0,0,0,0.7);
+  letter-spacing: normal !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pvc-title-en {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffd54f;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  height: 14px;
+  line-height: 14px;
+  margin: 5px 0 0 0;
+  padding: 0;
+  display: block;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+.pvc-back-title-urdu {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  display: block;
+  text-shadow: 0 0 1px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.6);
+  letter-spacing: normal !important;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Maroon Bottom Accent Bar */
+.pvc-footer-maroon {
+  background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+  border-top: 1.5px solid var(--pvc-gold-accent);
+  height: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.pvc-footer-maroon-web {
+  background: linear-gradient(135deg, #580a1a 0%, #460713 50%, #580a1a 100%);
+  border-top: 1.5px solid var(--pvc-gold-accent);
+  height: 20px;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-family: Poppins, monospace, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding-bottom: 1px;
+  letter-spacing: 0.7px;
+}
+
+/* Passport Photo Frame with Golden Double-Border */
+.pvc-photo-frame {
+  width: 104px;
+  height: 124px;
+  border: 2px solid #b8860b;
+  outline: 1.5px solid #d4af37;
+  outline-offset: 1px;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: #f1ede4;
+  box-shadow: 0 3px 7px rgba(0,0,0,0.22);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.pvc-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dynamic QR Code Box - Crisp & Fully Functional */
+.pvc-qr-box {
+  width: 72px;
+  height: 72px;
+  padding: 2px;
+  background: #ffffff;
+  border: 1.5px solid #d4af37;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  background-color: #ffffff;
+}
+
+/* Ensure only the clean canvas renders; hide duplicate img to prevent corruption */
+.pvc-qr-box canvas {
+  width: 68px !important;
+  height: 68px !important;
+  display: block !important;
+  image-rendering: pixelated;
+}
+
+.pvc-qr-box img {
+  display: none !important;
+}
+
+/* Verified Badge under QR */
+.pvc-verified-badge {
+  font-family: monospace;
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #064e3b;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Student & Faculty Information Block Field Label Styling */
+.pvc-field-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.pvc-field-lbl .lbl-en {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.pvc-field-lbl .lbl-sep {
+  color: #475569;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+  margin: 0 1px;
+}
+
+.pvc-field-lbl .lbl-ur {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #3a040e !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  direction: rtl !important;
+  unicode-bidi: isolate;
+  line-height: 1.1;
+  display: inline-block;
+}
+
+.pvc-field-lbl-urdu {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #3a040e;
+  line-height: 1.2;
+}
+
+.pvc-en-main-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #030712;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  margin-top: 1px;
+}
+
+.pvc-urdu-name-val {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #3a040e;
+  line-height: 1.28;
+}
+
+.pvc-en-sub-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #030712;
+  line-height: 1.2;
+  margin-top: 0px;
+}
+
+.pvc-urdu-sub-val {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #3a040e;
+  line-height: 1.28;
+}
+
+.pvc-en-address {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #030712;
+  line-height: 1.25;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.pvc-en-address-back {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: #033d2c;
+  line-height: 1.45;
+  text-align: left;
+  direction: ltr;
+  margin-top: 2px;
+  padding-bottom: 3px;
+  display: block;
+  overflow: visible;
+  letter-spacing: 0.01em;
+}
+
+.pvc-nid-val {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 900;
+  color: #581c87;
+  line-height: 1.25;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.pvc-urdu-val {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #030712;
+  line-height: 1.28;
+}
+
+.pvc-mono-val {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 900;
+  color: #033d2c;
+  line-height: 1.2;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.pvc-session-val {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #030712;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pvc-phone-val {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #030712;
+  line-height: 1.2;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.pvc-hamza {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 16px;
+  margin-right: 2px;
+}
+
+/* Back Guidelines */
+.pvc-guideline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 18px;
+  line-height: 1.52;
+  color: #030712;
+  font-weight: 800;
+}
+
+.pvc-guideline-num {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-weight: 800;
+  color: #3a040e;
+  font-size: 19px;
+}
+
+/* Golden Circular Embossed Seal (Vector) */
+.pvc-gold-seal-wrap {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(100, 70, 15, 0.35));
+}
+
+/* Guardian Signature Line */
+.pvc-sig-line {
+  border-top: 1.5px solid #374151;
+  width: 88px;
+  margin-bottom: 3px;
+}
+
+/* Barcode Wrap */
+.pvc-barcode-wrap {
+  background: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile & Modal Scale Wrappers */
+.pvc-card-scale-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 410px) {
+  .pvc-card-scale-box .pvc-card {
+    transform: scale(0.56);
+    transform-origin: top center;
+    margin-bottom: -146px;
+  }
+}
+
+@media (min-width: 411px) and (max-width: 575px) {
+  .pvc-card-scale-box .pvc-card {
+    transform: scale(0.64);
+    transform-origin: top center;
+    margin-bottom: -118px;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .pvc-card-scale-box .pvc-card {
+    transform: scale(0.80);
+    transform-origin: top center;
+    margin-bottom: -65px;
+  }
+}
+
+/* Off-Screen Capture Sandbox Rule: Force No Scale */
+#pvcOffscreenHost,
+#pvcOffscreenHost .pvc-card {
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* ================= PRINT STYLES FOR DIRECT CR80 PVC PRINTING =================
+   Page size is set to exact 85.6mm x 53.98mm with zero margins.
+   Each card prints at genuine CR80 size with 3.18mm rounded corners!
+============================================================================= */
+@page {
+  size: 85.6mm 53.98mm;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printableIdCardArea, #printableIdCardArea * {
+    visibility: visible;
+  }
+
+  #printableIdCardArea {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+  }
+
+  .pvc-card-scale-box {
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+  }
+
+  .pvc-card {
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    min-width: 85.6mm !important;
+    min-height: 53.98mm !important;
+    max-width: 85.6mm !important;
+    max-height: 53.98mm !important;
+    margin: 0 !important;
+    border-radius: 3.18mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   TEACHER / FACULTY ID CARD: ROYAL NAVY & PLATINUM SILVER SMART PASS
+   ========================================================================== */
+.pvc-card.pvc-card-teacher-navy {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 16px 36px -8px rgba(5, 23, 46, 0.34), 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+}
+
+.teacher-watermark-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.52;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23cbd5e1' stroke-width='0.7'%3E%3Cpolygon points='28,3 35,21 53,28 35,35 28,53 21,35 3,28 21,21'/%3E%3Crect x='11' y='11' width='34' height='34' transform='rotate(45 28 28)'/%3E%3Crect x='11' y='11' width='34' height='34'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 52px 52px;
+}
+
+.teacher-navy-header-wrap {
+  width: 100%;
+  height: 80px;
+  position: relative;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.teacher-navy-arch-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  display: block;
+  pointer-events: none;
+}
+
+.teacher-title-urdu {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  font-size: 23.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+  margin: 0;
+  white-space: nowrap;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.teacher-title-en {
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.25px;
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.teacher-sub-pill-badge {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: linear-gradient(180deg, #94a3b8 0%, #f1f5f9 26%, #ffffff 48%, #cbd5e1 76%, #64748b 100%);
+  border: 1.5px solid #94a3b8;
+  border-radius: 9999px;
+  padding: 2px 18px;
+  min-height: 22px;
+  box-shadow: 0 3px 8px rgba(5, 23, 46, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: visible;
+}
+
+.teacher-sub-pill-badge .pill-ar {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #061830;
+  letter-spacing: 0 !important;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+.teacher-sub-pill-badge .pill-en,
+.teacher-sub-pill-badge span:not(.pill-ar) {
+  font-family: 'Outfit', 'Poppins', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #061830;
+  letter-spacing: 0.45px;
+  line-height: 1.35;
+  display: inline-block;
+}
+
+.teacher-photo-frame {
+  width: 108px;
+  height: 142px;
+  border-radius: 10px;
+  padding: 3.5px;
+  background: linear-gradient(145deg, #f8fafc 0%, #94a3b8 32%, #e2e8f0 64%, #64748b 100%);
+  border: 1px solid #94a3b8;
+  box-shadow: 0 6px 16px rgba(7, 27, 48, 0.26), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.teacher-field-en {
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.35;
+}
+
+.teacher-field-ur {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif !important;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+.teacher-urdu-val {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  line-height: 1.55 !important;
+  overflow: visible !important;
+}
+
+.teacher-name-kasheeda {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  line-height: 1.62 !important;
+  overflow: visible !important;
+  padding-bottom: 2px;
+}
+
+.teacher-back-title-kasheeda {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif !important;
+  font-size: 20.5px;
+  line-height: 1.35 !important;
+}
+
+.teacher-silver-bar {
+  background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 26%, #ffffff 48%, #cbd5e1 76%, #64748b 100%);
+  border-top: 1px solid #94a3b8;
+  border-bottom: 1px solid #64748b;
+  min-height: 30px;
+  padding: 3px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.teacher-back-header {
+  background: linear-gradient(135deg, #05172e 0%, #0e2f56 50%, #05172e 100%);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(5, 23, 46, 0.28);
+}
+
+.teacher-back-trim {
+  height: 3.5px;
+  width: 100%;
+  background: linear-gradient(90deg, #64748b 0%, #f8fafc 25%, #cbd5e1 50%, #ffffff 75%, #64748b 100%);
+}
+
+

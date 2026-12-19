@@ -1,0 +1,635 @@
+/* Madrasa Islamiya Basatpur - Luxury Islamic & Multilingual Stylesheet */
+
+/* Official Urdu Nastaliq Fonts: Jameel Noori Nastaleeq Regular & Kasheeda */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: local('Jameel Noori Nastaleeq'),
+       local('Jameel Noori Nastaleeq Regular'),
+       url('../assets/fonts/JameelNooriNastaleeqRegular.woff2') format('woff2'),
+       url('../assets/fonts/JameelNooriNastaleeqRegular.woff') format('woff');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda';
+  src: local('Jameel Noori Nastaleeq Kasheeda'),
+       url('../assets/fonts/JameelNooriNastaleeqKasheeda.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --emerald-deep: #093620;
+  --emerald-mid: #0E4D2D;
+  --gold-royal: #C49A3A;
+  --gold-soft: #DFB963;
+  --glass-border: rgba(196, 154, 58, 0.28);
+
+  --color-emerald-deep: #093620;
+  --color-emerald-primary: #0E4D2D;
+  --color-emerald-light: #166534;
+  --color-gold-deep: #9A7422;
+  --color-gold-primary: #C49A3A;
+  --color-gold-bright: #DFB963;
+  --color-cream-bg: #FAF8F3;
+  --color-text-heading: #1F2937;
+  --color-text-body: #4B5563;
+  --color-border-subtle: rgba(196, 154, 58, 0.28);
+}
+
+/* Base setup */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-cream-bg);
+  color: var(--color-text-heading);
+  line-height: 1.55;
+  text-align: start;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  position: relative;
+  font-family: inherit;
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+nav, header, section, footer, main {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Language-Specific Font Stacks & Typography */
+html[lang="ur"] {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+}
+
+html[lang="hi"],
+html[lang="ne"] {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+html[lang="en"] {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-urdu {
+  font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif;
+  line-height: 1.95;
+}
+
+.font-urdu-kasheeda {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif;
+  line-height: 1.85;
+}
+
+html[lang="ur"] section h2:not(.wp-admin-shell h2),
+html[lang="ur"] #madrasa-title,
+html[lang="ur"] #madrasa-tagline,
+html[lang="ur"] #aboutHeading,
+html[lang="ur"] #headMudarrisName {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+}
+
+html[lang="hi"] .font-urdu,
+html[lang="ne"] .font-urdu,
+html[lang="hi"] .font-urdu-kasheeda,
+html[lang="ne"] .font-urdu-kasheeda {
+  font-family: 'Noto Sans Devanagari', sans-serif !important;
+  line-height: 1.6 !important;
+}
+
+html[lang="en"] .font-urdu,
+html[lang="en"] .font-urdu-kasheeda {
+  font-family: 'Inter', sans-serif !important;
+  line-height: 1.5 !important;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h1.font-urdu,
+html[lang="en"] h1.font-urdu-kasheeda,
+html[lang="en"] h2.font-urdu,
+html[lang="en"] h2.font-urdu-kasheeda,
+html[lang="en"] h3.font-urdu {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  text-wrap: balance;
+}
+
+section h1,
+section h2 {
+  text-wrap: balance;
+}
+
+section p {
+  text-wrap: pretty;
+}
+
+.font-arabic {
+  font-family: 'Amiri', serif;
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Topbar & Institutional Language Pill Switcher */
+.luxury-topbar {
+  background-color: var(--emerald-mid);
+  border-bottom: 1px solid rgba(196, 154, 58, 0.36);
+}
+
+.lang-pill-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  background: rgba(9, 54, 32, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(196, 154, 58, 0.35);
+}
+
+.lang-btn {
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.lang-btn:hover {
+  color: #ffffff;
+  background: rgba(196, 154, 58, 0.18);
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, #C49A3A 0%, #DFB963 100%);
+  color: #093620;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(196, 154, 58, 0.35);
+}
+
+/* Institutional Hero (#FAF8F3 Cream + #0E4D2D Emerald + #C49A3A Gold) */
+.hero-institutional {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(14, 77, 45, 0.05) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(196, 154, 58, 0.08) 0%, transparent 45%);
+  border-bottom: 1px solid rgba(196, 154, 58, 0.28);
+}
+
+/* Soft cream/white gradient blend edge across the Hero campus photo */
+.hero-campus-fade {
+  background: linear-gradient(to left, #FAF8F3 0%, rgba(250, 248, 243, 0.72) 22%, rgba(250, 248, 243, 0.14) 55%, transparent 100%);
+}
+
+html[dir="ltr"] .hero-campus-fade {
+  background: linear-gradient(to right, #FAF8F3 0%, rgba(250, 248, 243, 0.72) 22%, rgba(250, 248, 243, 0.14) 55%, transparent 100%);
+}
+
+@media (max-width: 1023px) {
+  .hero-campus-fade,
+  html[dir="ltr"] .hero-campus-fade {
+    background: linear-gradient(to top, rgba(250, 248, 243, 0.45) 0%, transparent 45%);
+  }
+}
+
+#madrasa-title {
+  font-size: clamp(1.75rem, 1.25rem + 2.3vw, 3.05rem);
+  text-wrap: balance;
+  line-height: 1.7;
+  color: #0E4D2D;
+}
+
+html[lang="ur"] #madrasa-title {
+  line-height: 1.8;
+  margin-bottom: 0.65rem;
+}
+
+html[lang="ur"] #madrasa-sub,
+html[lang="ur"] #madrasa-tagline,
+html[lang="ur"] #madrasa-desc {
+  line-height: 1.9;
+}
+
+html[lang="en"] #madrasa-title,
+html[lang="hi"] #madrasa-title,
+html[lang="ne"] #madrasa-title {
+  line-height: 1.2;
+}
+
+#madrasa-sub {
+  color: #9A7422;
+}
+
+#madrasa-tagline {
+  color: #1F2937;
+}
+
+.hero-cta-gold {
+  background: linear-gradient(135deg, #C49A3A 0%, #B3882B 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -5px rgba(196, 154, 58, 0.42);
+}
+
+.hero-cta-gold:hover {
+  background: linear-gradient(135deg, #B3882B 0%, #9A7422 100%);
+}
+
+.hero-cta-emerald {
+  background: #0E4D2D;
+  border: 1px solid #0E4D2D;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(14, 77, 45, 0.35);
+}
+
+.hero-cta-emerald:hover {
+  background: #093620;
+  border-color: #093620;
+}
+
+.hero-cta-outline {
+  background: #FFFFFF;
+  border: 1.5px solid #0E4D2D;
+  color: #0E4D2D;
+}
+
+.hero-cta-outline:hover {
+  background: #0E4D2D;
+  color: #FFFFFF;
+}
+
+/* Subtle Geometric Pattern for Light Institutional Sections */
+.bg-pattern-light {
+  background-color: #FAF8F3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230E4D2D' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpolygon points='36,4 44,28 68,36 44,44 36,68 28,44 4,36 28,28'/%3E%3Crect x='14' y='14' width='44' height='44' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Deep Emerald Geometric Pattern for Dark Accent Sections */
+.bg-islamic-pattern {
+  background-color: #0E4D2D;
+  background-image: radial-gradient(rgba(196, 154, 58, 0.18) 0.8px, transparent 0.8px), radial-gradient(#093620 0.8px, #0E4D2D 0.8px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Floating Action Buttons with Mobile Bottom-Nav & Safe-Area Overlap Protection */
+.floating-widget-wa {
+  position: fixed;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  inset-inline-start: 0.5rem;
+  z-index: 38;
+}
+
+.floating-widget-notice {
+  position: fixed;
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: 0.5rem;
+  z-index: 38;
+}
+
+@media (min-width: 640px) {
+  .floating-widget-wa {
+    bottom: 1.5rem;
+    inset-inline-start: 1.5rem;
+  }
+
+  .floating-widget-notice {
+    bottom: 1.5rem;
+    inset-inline-end: 1.5rem;
+  }
+}
+
+footer {
+  padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 640px) {
+  footer {
+    padding-bottom: 5.5rem !important;
+  }
+}
+
+/* Gold Gradient Accents */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C49A3A 0%, #DFB963 50%, #9A7422 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #DFB963 0%, #C49A3A 55%, #A67F28 100%);
+}
+
+.bg-emerald-gradient {
+  background: linear-gradient(135deg, #093620 0%, #0E4D2D 65%, #166534 100%);
+}
+
+.border-gold-ornament {
+  border-image: linear-gradient(to right, #fbbf24, #d97706, #fbbf24) 1;
+}
+
+/* Islamic Arch Frame */
+.arch-card {
+  border-top-left-radius: 4rem;
+  border-top-right-radius: 4rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px -10px rgba(6, 78, 59, 0.2);
+}
+
+/* Shimmer Animation */
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gold-shimmer-btn {
+  background: linear-gradient(90deg, #d97706 0%, #fbbf24 50%, #d97706 100%);
+  background-size: 200% auto;
+  animation: goldShimmer 4s infinite linear;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1efe7;
+}
+::-webkit-scrollbar-thumb {
+  background: #064e3b;
+  border-radius: 6px;
+  border: 2px solid #f1efe7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
+
+/* Modals */
+.modal-backdrop {
+  background-color: rgba(2, 44, 34, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.glass-card-dark {
+  background: rgba(6, 78, 59, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Printable Certificate / Slip / ID Card Style */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableSlipArea, #printableSlipArea *,
+  #printableStudentSlipArea, #printableStudentSlipArea *,
+  #printableIdCardArea, #printableIdCardArea * {
+    visibility: visible;
+  }
+  #printableSlipArea, #printableStudentSlipArea {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Institutional ID Card Ornate Styling */
+.id-card-frame {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #b45309;
+  box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);
+  overflow: hidden;
+}
+
+.id-card-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: radial-gradient(#064e3b 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.id-card-seal {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 2px 4px rgba(67, 24, 122, 0.25));
+}
+
+/* Calligraphic Stamp Watermark */
+.stamp-watermark {
+  position: relative;
+  overflow: hidden;
+}
+
+.stamp-watermark::after {
+  content: 'مدرسہ اسلامیہ بستپور';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+  font-size: 4rem;
+  color: rgba(6, 78, 59, 0.05);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pulse indicator for live prayer */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.6); }
+  50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+}
+
+.live-prayer-card {
+  border: 2px solid #fbbf24 !important;
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* ================= TABBED & GROUPED GALLERY SYSTEM ================= */
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-fade-in {
+  animation: galleryFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gallery-filter-btn {
+  background: #f5f5f4;
+  color: #374151;
+  border: 1px solid #e7e5e4;
+  cursor: pointer;
+}
+
+.gallery-filter-btn:hover {
+  background: #ecfdf5;
+  color: #05231a;
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.gallery-filter-btn .gal-count-badge {
+  background: rgba(5, 35, 26, 0.08);
+  color: #064e3b;
+}
+
+.gallery-filter-btn.active {
+  background: linear-gradient(135deg, #05231a 0%, #083b2c 100%);
+  color: #ffffff;
+  border-color: #d4af37;
+  box-shadow: 0 6px 18px -4px rgba(5, 35, 26, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+.gallery-filter-btn.active i {
+  color: #d4af37;
+}
+
+.gallery-filter-btn.active .gal-count-badge {
+  background: rgba(212, 175, 55, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.gallery-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gallery-card:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 14px 28px -8px rgba(5, 35, 26, 0.16);
+}
+
+@keyframes lightboxZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-zoom-in {
+  animation: lightboxZoomIn 0.24s ease-out;
+}
+
+/* ================= MOBILE COMPACT & SWIPE OPTIMIZATIONS (< 640px) ================= */
+@media (max-width: 639px) {
+  /* Extra mobile clearance for fixed bottom helpdesk & notice buttons */
+  body {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Tighten top-level section padding cleanly without affecting WP-Admin postboxes */
+  body > section {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.25rem !important;
+  }
+
+  #home {
+    padding-top: 1.15rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Compact section headers */
+  .section-header-compact {
+    margin-bottom: 1.75rem !important;
+  }
+
+  /* Mobile Swipeable Card Carousels: Turns multi-card vertical stacks into a single swipe row */
+  .mobile-swipe-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 1rem !important;
+    padding: 0.25rem 0.25rem 0.85rem 0.25rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .mobile-swipe-grid > * {
+    flex: 0 0 285px !important;
+    width: 285px !important;
+    max-width: 82vw !important;
+    scroll-snap-align: center !important;
+  }
+
+  /* Clean visible indicator for touch horizontal scrolling */
+  .mobile-swipe-grid::-webkit-scrollbar {
+    height: 4px;
+    display: block;
+  }
+  .mobile-swipe-grid::-webkit-scrollbar-track {
+    background: #e7e5e4;
+    border-radius: 999px;
+  }
+  .mobile-swipe-grid::-webkit-scrollbar-thumb {
+    background: #d97706;
+    border-radius: 999px;
+  }
+}
+

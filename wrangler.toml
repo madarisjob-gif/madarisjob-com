@@ -1,0 +1,3 @@
+name = "madarisjob"
+pages_build_output_dir = "madarisjob-recreated"
+compatibility_date = "2026-12-04"

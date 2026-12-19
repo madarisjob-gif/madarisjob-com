@@ -1,0 +1,15 @@
+# Robots.txt for Madrasa Islamia Basatpur Bara Nepal
+# Official Web Portal: https://madrasabasatpur.com
+
+User-agent: *
+Allow: /
+
+# Googlebot & Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemap Location
+Sitemap: https://madrasabasatpur.com/sitemap.xml

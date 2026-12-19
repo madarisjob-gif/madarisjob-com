@@ -1,0 +1,122 @@
+/* ============================================================
+   MOBILE RESPONSIVE HARDENING (works on any phone)
+   Additive safety layer. Does NOT change layout structure or
+   scripts; only prevents horizontal overflow, honours safe
+   areas, sizes media responsively and keeps targets tappable.
+   ============================================================ */
+
+/* Prevent any device from "zooming out" a too-wide page and stop
+   text from being inflated on rotation/mobile browsers. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Never let the page scroll horizontally on a narrow phone. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Full-height on phones incl. dynamic browser chrome (URL bar). */
+body {
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+/* Media never forces wider than its container. */
+img,
+svg,
+video,
+canvas,
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Code / pre blocks scroll instead of breaking the page. */
+pre,
+code,
+kbd,
+samp {
+  max-width: 100%;
+}
+
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tables never widen the page; if a parent scrolls it still works. */
+table {
+  max-width: 100%;
+}
+
+/* Notch / rounded-corner / safe-area phones. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Sticky mobile bars clear the home indicator. */
+body > nav[aria-label="Mobile Bottom Navigation"],
+body > div.fixed.inset-x-0.bottom-0,
+body > div.fixed.bottom-0 {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---- Phones (incl. small 320-480px widths) ---- */
+@media (max-width: 480px) {
+  /* Wrap long unbroken Urdu/URLs instead of overflowing. */
+  body {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Popup card never exceeds screen width. */
+  .welcome-popup-card,
+  .welcome-popup {
+    width: calc(100vw - 24px) !important;
+    max-width: 100% !important;
+  }
+
+  /* Titles reflow rather than overflow. */
+  #madrasa-title,
+  header h1,
+  .font-nastaliq-title {
+    overflow-wrap: anywhere;
+  }
+
+  /* Minimum comfortable tap target for bare controls. */
+  button,
+  [role="button"],
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 44px;
+  }
+}
+
+/* Respect users who want reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

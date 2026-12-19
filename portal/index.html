@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="مدارس، مکاتب اور مساجد کے لیے ملازمتوں اور امیدواروں کا مستند پورٹل">
+  <title>مدارس و مساجد جاب اور خدمات پورٹل</title>
+  <link rel="preload" href="assets/fonts/jameel-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jameel-kasheeda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / TOPBAR ============ -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <!-- Country selector -->
+      <div class="ctrl-group">
+        <select id="countrySelect" class="control" aria-label="Country selector">
+          <option value="ALL" data-i18n="countryAll">▼ سبھی ممالک</option>
+          <option value="NP" data-i18n="countryNP">🇳🇵 نیپال</option>
+          <option value="IN" data-i18n="countryIN">🇮🇳 بھارت</option>
+        </select>
+      </div>
+
+      <!-- Language tabs -->
+      <div class="lang-tabs">
+        <button type="button" class="lang-tab" data-lang-btn="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-tab" data-lang-btn="ar" aria-pressed="false">العربية</button>
+        <button type="button" class="lang-tab active" data-lang-btn="ur" aria-pressed="true">اردو</button>
+      </div>
+
+      <!-- Admin button -->
+      <button type="button" class="btn-admin" id="openAdmin" title="ایڈمن">
+        🛡️ <span data-i18n="admin">ایڈمن میں داخلے</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner shell">
+      <h1 id="heroTitle" class="hero-title" data-i18n="heroTitle">مدرس و مساجد جاب اور خدمات پورٹل</h1>
+      <p class="hero-sub" data-i18n="heroSub">مدارس، مکاتب اور مساجد کے لیے مستند ملازمتوں اور اہلِ علم کے کوائف کا One-Stop مرکز۔ حفظ، ناظرہ و تجوید، درسِ نظامی اور امامت و مؤذنی کے بہترین مواقع۔</p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-badge">5</div>
+          <span data-i18n="statJobs">فعال ملازمتیں</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-badge">6</div>
+          <span data-i18n="statCv">امیدواروں کے کوائف</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-badge">6</div>
+          <span data-i18n="statMasjid">خدمات مساجد</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="shell page-wrap">
+
+    <!-- Active jobs header strip -->
+    <div class="section-strip">
+      <span class="chip badge-icon">💼</span>
+      <span class="chip title" data-i18n="activeJobs">مستقل ملازمتclare</span>
+    </div>
+
+    <!-- Job cards grid -->
+    <section class="jobs-grid" id="jobsGrid" aria-live="polite"></section>
+
+  </main>
+
+  <!-- ============ STICKY BOTTOM ACTION BAR ============ -->
+  <div class="sticky-bar">
+    <button type="button" class="btn btn-gold" id="openJobBtn" data-i18n="postJob">+ نئی ملازمت درج کریں</button>
+    <button type="button" class="btn btn-emerald" id="openCvBtn" data-i18n="registerCv">+ نام درج کریں</button>
+  </div>
+
+  <!-- ============ POST JOB DIALOG ============ -->
+  <dialog id="jobDialog">
+    <form method="dialog" class="dialog-head">
+      <h2 data-i18n="jobFormTitle">نئی ملازمت درج کریں</h2>
+      <button type="submit" class="btn-ghost" aria-label="Close">✕</button>
+    </form>
+    <form id="jobForm" class="dialog-body" novalidate>
+      <div class="field"><label data-i18n="title">عنوان</label><input id="jTitle" name="title" required></div>
+      <div class="field"><label data-i18n="org">ادارہ / مسجد</label><input id="jOrg" name="org" required></div>
+      <div class="field"><label data-i18n="department">شعبہ</label>
+        <select id="jDept" name="department">
+          <option value="hifz" data-i18n="deptHifz">شعبہ حفظ</option>
+          <option value="nazra" data-i18n="deptNazra">ناظرہ مع تجوید</option>
+          <option value="aalim" data-i18n="deptAalim">عالم / تخصص</option>
+          <option value="imam" data-i18n="deptImam">امام / مؤذن</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="city">شہر</label><input id="jCity" name="city" required></div>
+      <div class="field"><label data-i18n="country">ملک</label>
+        <select id="jCountry" name="country"><option value="NP" data-i18n="countryNP">نیپال</option><option value="IN" data-i18n="countryIN">بھارت</option></select>
+      </div>
+      <div class="field"><label data-i18n="salaryRange">معاوضہ</label><input id="jSalary" name="salary"></div>
+      <div class="field"><label data-i18n="phone">فون نمبر</label><input id="jPhone" name="phone" required></div>
+      <div class="field"><label data-i18n="details">تفصیل</label><textarea id="jDetails" name="description"></textarea></div>
+      <div class="field"><label data-i18n="imageUpload">تصویر / دستاویز</label><input id="jImage" name="image" type="file" accept="image/*,.pdf"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-gold" data-i18n="submit">محفوظ کریں</button>
+        <button type="button" class="btn btn-ghost" data-close-dialog="jobDialog" data-i18n="cancel">منسوخ کریں</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ REGISTER CANDIDATE DIALOG ============ -->
+  <dialog id="cvDialog">
+    <form method="dialog" class="dialog-head">
+      <h2 data-i18n="cvFormTitle">امیدوار کا کوائف درج کریں</h2>
+      <button type="submit" class="btn-ghost" aria-label="Close">✕</button>
+    </form>
+    <form id="cvForm" class="dialog-body" novalidate>
+      <div class="field"><label data-i18n="name">نام</label><input id="cName" name="name" required></div>
+      <div class="field"><label data-i18n="department">شعبہ</label>
+        <select id="cDept" name="department">
+          <option value="hifz" data-i18n="deptHifz">شعبہ حفظ</option>
+          <option value="nazra" data-i18n="deptNazra">ناظرہ مع تجوید</option>
+          <option value="aalim" data-i18n="deptAalim">عالم / تخصص</option>
+          <option value="imam" data-i18n="deptImam">امام / مؤذن</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="city">شہر</label><input id="cCity" name="city" required></div>
+      <div class="field"><label data-i18n="country">ملک</label>
+        <select id="cCountry" name="country"><option value="NP" data-i18n="countryNP">نیپال</option><option value="IN" data-i18n="countryIN">بھارت</option></select>
+      </div>
+      <div class="field"><label data-i18n="degree">تعلیمی سند</label><input id="cDegree" name="degree"></div>
+      <div class="field"><label data-i18n="experience">تجربہ</label><input id="cExp" name="experience"></div>
+      <div class="field"><label data-i18n="desiredSalary">مطلوبہ معاوضہ</label><input id="cSalary" name="desired_salary"></div>
+      <div class="field"><label data-i18n="phone">فون نمبر</label><input id="cPhone" name="phone" required></div>
+      <div class="field"><label data-i18n="details">تفصیل</label><textarea id="cBio" name="bio"></textarea></div>
+      <div class="field"><label data-i18n="imageUpload">تصویر / دستاویز</label><input id="cImage" name="image" type="file" accept="image/*,.pdf"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-emerald" data-i18n="submit">محفوظ کریں</button>
+        <button type="button" class="btn btn-ghost" data-close-dialog="cvDialog" data-i18n="cancel">منسوخ کریں</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/image.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

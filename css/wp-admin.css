@@ -1,0 +1,633 @@
+/* ==========================================================================
+   MADRASA ISLAMIA BASATPUR — AUTHENTIC WORDPRESS (WP-ADMIN) DARK THEME
+   Scoped strictly to #adminModal.wp-admin-shell to leave public site intact.
+   ========================================================================== */
+
+#adminModal.wp-admin-shell {
+  --wp-bg-canvas: #161a1d;
+  --wp-bg-bar: #1d2327;
+  --wp-bg-sidebar: #1d2327;
+  --wp-bg-hover: #2c3338;
+  --wp-bg-card: #2c3338;
+  --wp-bg-well: #1e2428;
+  --wp-bg-input: #161a1d;
+  --wp-border: #3c434a;
+  --wp-border-strong: #50575e;
+  --wp-accent: #2271b1;
+  --wp-accent-hover: #135e96;
+  --wp-accent-soft: rgba(34, 113, 177, 0.22);
+  --wp-accent-text: #72aee6;
+  --wp-gold: #f0b849;
+  --wp-text-primary: #f0f0f1;
+  --wp-text-secondary: #c3c4c7;
+  --wp-text-muted: #8c8f94;
+  --wp-green: #00a32a;
+  --wp-green-text: #68de7c;
+  --wp-amber-text: #f0c33c;
+  --wp-red-text: #ff8085;
+
+  color-scheme: only dark;
+  background-color: rgba(16, 19, 22, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--wp-text-primary);
+}
+
+/* Shell Frame (Login mode centered; Auth mode edge-to-edge WP-Admin screen) */
+#adminModal .wp-shell-container {
+  background-color: var(--wp-bg-canvas);
+  color: var(--wp-text-primary);
+  border: 1px solid var(--wp-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 14px;
+  max-width: 100%;
+  transition: all 0.2s ease;
+}
+
+#adminModal:not(.wp-admin-shell--auth) .wp-shell-container {
+  max-width: 440px !important;
+}
+
+#adminModal:not(.wp-admin-shell--auth) .wp-auth-only {
+  display: none !important;
+}
+
+#adminModal.wp-admin-shell--auth {
+  padding: 0 !important;
+}
+
+#adminModal .wp-admin-bar .cloud-sync-status-badge > span {
+  background-color: rgba(0, 163, 42, 0.18) !important;
+  color: #68de7c !important;
+  border-color: rgba(0, 163, 42, 0.4) !important;
+}
+
+#adminModal.wp-admin-shell--auth .wp-shell-container {
+  width: 100%;
+  max-width: 100% !important;
+  height: 100dvh;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
+/* Classic WP-Admin Dark Topbar (#1d2327) */
+#adminModal .wp-admin-bar {
+  background-color: #1d2327;
+  color: var(--wp-text-primary);
+  border-block-end: 1px solid var(--wp-border);
+  min-block-size: 46px;
+  padding-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+#adminModal .wp-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wp-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+#adminModal .wp-bar-btn:hover {
+  background-color: var(--wp-bg-hover);
+  color: var(--wp-accent-text);
+}
+
+#adminModal .wp-bar-btn--danger:hover {
+  background-color: rgba(214, 54, 56, 0.18);
+  color: var(--wp-red-text);
+  border-color: rgba(214, 54, 56, 0.4);
+}
+
+/* WordPress Dark Login Screen */
+#adminModal #adminLoginBox {
+  background-color: var(--wp-bg-canvas);
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+#adminModal #adminLoginBox.hidden {
+  display: none !important;
+}
+
+#adminModal .wp-login-card {
+  width: 100%;
+  max-width: 390px;
+  background-color: var(--wp-bg-card);
+  border: 1px solid var(--wp-border);
+  border-radius: 8px;
+  padding: 26px 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#adminModal .wp-login-card input[type="password"],
+#adminModal .wp-login-card input[type="text"] {
+  background-color: var(--wp-bg-input) !important;
+  color: var(--wp-text-primary) !important;
+  border: 1px solid var(--wp-border-strong) !important;
+  border-radius: 4px !important;
+}
+
+#adminModal .wp-login-card input:focus {
+  border-color: var(--wp-accent-text) !important;
+  box-shadow: 0 0 0 1px var(--wp-accent-text);
+}
+
+#adminModal .wp-btn-primary {
+  background-color: var(--wp-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid #3582c4 !important;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#adminModal .wp-btn-primary:hover {
+  background-color: var(--wp-accent-hover) !important;
+}
+
+#adminModal .wp-btn-secondary {
+  background-color: var(--wp-bg-well) !important;
+  color: var(--wp-accent-text) !important;
+  border: 1px solid var(--wp-accent) !important;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#adminModal .wp-btn-secondary:hover {
+  background-color: var(--wp-accent-soft) !important;
+  color: #ffffff !important;
+}
+
+/* Workspace Split: Collapsible WP Sidebar + Scrollable Content */
+#adminModal .wp-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--wp-bg-canvas);
+}
+
+#adminModal .wp-sidebar {
+  background-color: var(--wp-bg-sidebar);
+  border-inline-end: 1px solid var(--wp-border);
+  width: 244px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.2s ease, transform 0.22s ease;
+  z-index: 35;
+}
+
+/* Desktop & Tablet collapsible sidebar state (768px+) */
+@media (min-width: 768px) {
+  #adminModal.wp-sidebar-collapsed .wp-sidebar {
+    width: 58px;
+  }
+
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-nav-label,
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-nav-badge,
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-nav-section-title,
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-collapse-text {
+    display: none;
+  }
+
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-nav-item {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  #adminModal.wp-sidebar-collapsed .wp-sidebar .wp-collapse-icon {
+    transform: rotate(180deg);
+  }
+}
+
+/* Mobile slide-over navigation drawer (< 768px) */
+#adminModal .wp-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #adminModal .wp-sidebar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: min(260px, 82vw);
+    transform: translateX(105%);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+  }
+
+  [dir="ltr"] #adminModal .wp-sidebar {
+    transform: translateX(-105%);
+  }
+
+  #adminModal.wp-sidebar-mobile-open .wp-sidebar {
+    transform: translateX(0);
+  }
+
+  #adminModal.wp-sidebar-mobile-open .wp-sidebar-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.62);
+    z-index: 30;
+  }
+}
+
+/* Sidebar Navigation Links */
+#adminModal .wp-nav-section-title {
+  padding: 12px 14px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wp-text-muted);
+}
+
+#adminModal .wp-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--wp-text-secondary);
+  background: transparent;
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+  position: relative;
+}
+
+#adminModal .wp-nav-item:hover {
+  background-color: var(--wp-bg-hover);
+  color: var(--wp-accent-text);
+}
+
+#adminModal .wp-nav-item.wp-nav-item--active {
+  background-color: var(--wp-accent);
+  color: #ffffff;
+  font-weight: 700;
+  border-inline-start-color: var(--wp-gold);
+}
+
+#adminModal .wp-nav-item.wp-nav-item--active i {
+  color: #ffffff !important;
+}
+
+#adminModal .wp-nav-item i {
+  width: 18px;
+  text-align: center;
+  font-size: 13.5px;
+  flex-shrink: 0;
+  color: #9ca3af;
+}
+
+#adminModal .wp-nav-badge {
+  margin-inline-start: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--wp-text-primary);
+}
+
+#adminModal .wp-nav-item--active .wp-nav-badge {
+  background-color: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+}
+
+#adminModal .wp-collapse-btn {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--wp-text-muted);
+  border-block-start: 1px solid var(--wp-border);
+  background-color: #191f23;
+  cursor: pointer;
+}
+
+#adminModal .wp-collapse-btn:hover {
+  color: var(--wp-accent-text);
+  background-color: var(--wp-bg-hover);
+}
+
+/* Main Admin Content Area */
+#adminModal .wp-main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--wp-bg-canvas);
+}
+
+/* Dashboard Postbox (WordPress Metaboxes) */
+#adminModal .wp-postbox {
+  background-color: var(--wp-bg-card);
+  border: 1px solid var(--wp-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+#adminModal .wp-postbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-block-end: 1px solid var(--wp-border);
+  background-color: #262c31;
+}
+
+#adminModal .wp-postbox-header h2,
+#adminModal .wp-postbox-header h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--wp-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#adminModal .wp-postbox-body {
+  padding: 14px;
+}
+
+#adminModal .wp-postbox.is-collapsed .wp-postbox-body {
+  display: none;
+}
+
+#adminModal .wp-postbox.is-collapsed .wp-postbox-chevron {
+  transform: rotate(180deg);
+}
+
+/* Notice/Activity rows inside Dashboard */
+#adminModal .wp-activity-row {
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--wp-border);
+  transition: background-color 0.14s;
+}
+
+#adminModal .wp-activity-row:last-child {
+  border-block-end: 0;
+}
+
+#adminModal .wp-activity-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================================================
+   SCOPED DARK THEME ADAPTATION FOR ALL LEGACY ADMIN TAB PANELS
+   Keeps existing JS-rendered rows, inputs, selects & tables high-contrast dark!
+   ========================================================================== */
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] {
+  background-color: var(--wp-bg-canvas) !important;
+  color: var(--wp-text-primary) !important;
+}
+
+/* White & light surface classes inside Admin Tabs -> WP Dark Cards */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-white,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-white\/95,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-white\/90,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-white\/80,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-white\/70 {
+  background-color: var(--wp-bg-card) !important;
+  color: var(--wp-text-primary) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-stone-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-stone-50\/80,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-stone-50\/90,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-stone-100,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-stone-100\/80,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50\/50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50\/70,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50\/80,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50\/90,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-teal-50\/70,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-50\/40,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-50\/60,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-50\/80,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-50\/90,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-50\/60,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-teal-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-indigo-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-blue-50 {
+  background-color: var(--wp-bg-well) !important;
+  color: var(--wp-text-primary) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] [class*="from-emerald-50"],
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] [class*="from-amber-50"] {
+  background-image: none !important;
+  background-color: var(--wp-bg-card) !important;
+}
+
+/* Borders */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-stone-200,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-stone-300,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-stone-100,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-emerald-200,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-emerald-300,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-teal-200,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-amber-200,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-amber-300,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .border-blue-200 {
+  border-color: var(--wp-border) !important;
+}
+
+/* Typography readability */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-900,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-700,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-emerald-950,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-emerald-900,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-teal-950,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-teal-900 {
+  color: var(--wp-text-primary) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-600,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-500,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-stone-400,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-emerald-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-emerald-700 {
+  color: var(--wp-accent-text) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] p.text-stone-600,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] p.text-stone-500,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] span.text-stone-500,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] span.text-stone-400,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] label {
+  color: var(--wp-text-secondary) !important;
+}
+
+/* Dark Inputs, Selects & Textareas */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] select,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] textarea {
+  background-color: var(--wp-bg-input) !important;
+  color: var(--wp-text-primary) !important;
+  border-color: var(--wp-border-strong) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] input::placeholder,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] textarea::placeholder {
+  color: var(--wp-text-muted) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] input:focus,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] select:focus,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] textarea:focus {
+  border-color: var(--wp-accent-text) !important;
+  outline: none;
+  box-shadow: 0 0 0 1px var(--wp-accent-text);
+}
+
+/* Tables inside Admin Tabs */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] table {
+  color: var(--wp-text-primary);
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] thead {
+  background-color: #23282d !important;
+  color: var(--wp-text-primary) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] tbody tr {
+  background-color: var(--wp-bg-card);
+  border-color: var(--wp-border) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] tbody tr:nth-child(even) {
+  background-color: #262c31;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] tbody tr:hover {
+  background-color: #323940 !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .divide-stone-100 > :not([hidden]) ~ :not([hidden]),
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .divide-stone-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--wp-border) !important;
+}
+
+/* Semantic Status Pills & Action Buttons Dark Contrast Fixes */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-green-100,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-emerald-100 {
+  background-color: rgba(0, 163, 42, 0.2) !important;
+  color: var(--wp-green-text) !important;
+  border-color: rgba(0, 163, 42, 0.45) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-amber-100 {
+  background-color: rgba(219, 166, 23, 0.2) !important;
+  color: var(--wp-amber-text) !important;
+  border-color: rgba(219, 166, 23, 0.45) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-red-100,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-red-50,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-rose-50 {
+  background-color: rgba(214, 54, 56, 0.2) !important;
+  color: var(--wp-red-text) !important;
+  border-color: rgba(214, 54, 56, 0.45) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-blue-100,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-purple-100 {
+  background-color: rgba(114, 174, 230, 0.18) !important;
+  color: var(--wp-accent-text) !important;
+  border-color: rgba(114, 174, 230, 0.35) !important;
+}
+
+/* Preserve readable white text inside dark primary action buttons */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-emerald-900,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-emerald-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-emerald-700,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-teal-800 {
+  background-color: var(--wp-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid #3582c4;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-emerald-900:hover,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-emerald-800:hover,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] button.bg-teal-800:hover {
+  background-color: var(--wp-accent-hover) !important;
+}
+
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-amber-900,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-amber-950,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-amber-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-green-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-red-800,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-red-700,
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .text-blue-900 {
+  color: inherit !important;
+}
+
+/* Gold Gradient buttons keep dark readable contrast text */
+#adminModal.wp-admin-shell #adminMainPanel [id^="adminTab"] .bg-gold-gradient {
+  color: #161a1d !important;
+}
+
+/* Custom Dark Scrollbar inside WP-Admin */
+#adminModal.wp-admin-shell ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+#adminModal.wp-admin-shell ::-webkit-scrollbar-track {
+  background: #161a1d;
+}
+
+#adminModal.wp-admin-shell ::-webkit-scrollbar-thumb {
+  background: #3c434a;
+  border-radius: 4px;
+}
+
+#adminModal.wp-admin-shell ::-webkit-scrollbar-thumb:hover {
+  background: #50575e;
+}

@@ -1,0 +1,483 @@
+/* ============================================================
+   MADRASA ISLAMIYA BASATPUR — PREMIUM LUXURY LAYER
+   Emerald + Royal Gold Islamic aesthetic.
+   This file only refines the visual layer; it never changes
+   layout structure, scripts or interactive behaviour.
+   ============================================================ */
+
+:root {
+  --lux-gold-100: #fbf0c4;
+  --lux-gold-200: #f3dd94;
+  --lux-gold-300: #e7c96a;
+  --lux-gold-400: #d4af37;
+  --lux-gold-500: #b8860b;
+  --lux-gold-600: #8d6817;
+  --lux-emerald-950: #031912;
+  --lux-emerald-900: #04241b;
+  --lux-emerald-800: #07402f;
+  --lux-cream: #faf7ef;
+  --lux-cream-deep: #f4eee0;
+  --lux-ink: #12211b;
+  --lux-hairline: rgba(212, 175, 55, 0.32);
+  --lux-shadow-soft: 0 22px 55px -34px rgba(4, 35, 26, 0.5);
+}
+
+/* ---------- Global canvas ---------- */
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  background-color: var(--lux-cream);
+  background-image:
+    radial-gradient(1100px 540px at 88% -8%, rgba(212, 175, 55, 0.11), transparent 62%),
+    radial-gradient(900px 520px at -5% 26%, rgba(7, 64, 47, 0.07), transparent 66%);
+  background-attachment: fixed;
+  color: var(--lux-ink);
+}
+
+::selection {
+  background: #07402f;
+  color: #f3dd94;
+}
+
+/* Refined premium scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1ebdc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0a4a36, #04241b);
+    border: 2px solid #f1ebdc;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #d4af37, #b8860b);
+  }
+}
+
+/* ---------- Top utility bar ---------- */
+.luxury-topbar {
+  background-image:
+    linear-gradient(90deg, #03120d 0%, #083527 48%, #03120d 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.95);
+}
+
+.luxury-topbar a:hover {
+  color: var(--lux-gold-300);
+}
+
+/* ---------- Sticky main navigation ---------- */
+body > header + nav {
+  background: rgba(255, 253, 247, 0.94) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24) !important;
+  box-shadow: 0 18px 45px -32px rgba(3, 25, 18, 0.6) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+body > header + nav::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7) 30%, rgba(251, 240, 196, 0.95) 50%, rgba(212, 175, 55, 0.7) 70%, transparent);
+  opacity: 0.85;
+}
+
+body > header + nav a[href="#admissions"] {
+  background: linear-gradient(135deg, #0a4a36 0%, #04241b 100%);
+  box-shadow: 0 10px 22px -14px rgba(4, 36, 27, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+body > header + nav a[href="#admissions"]:hover {
+  filter: brightness(1.08);
+}
+
+body > header + nav a[href="#donation"] {
+  background: linear-gradient(135deg, #f7e7a8 0%, #d4af37 48%, #b8860b 100%);
+  color: #082018 !important;
+  box-shadow: 0 10px 24px -12px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Navbar brand emblem */
+body > header + nav img {
+  box-shadow: 0 0 0 3px #fffdf7, 0 0 0 5px rgba(212, 175, 55, 0.55), 0 12px 26px -14px rgba(3, 25, 18, 0.7);
+}
+
+/* Dropdown panel */
+body > header + nav .group > div.absolute {
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  background: rgba(255, 253, 248, 0.98) !important;
+  box-shadow: 0 30px 70px -30px rgba(3, 25, 18, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.12);
+}
+
+body > header + nav .group > div.absolute a:hover {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(7, 64, 47, 0.06));
+}
+
+/* ---------- Hero ---------- */
+#home.hero-emerald-luxury {
+  background-color: var(--lux-emerald-950);
+  background-image:
+    radial-gradient(1200px 720px at 50% -14%, rgba(212, 175, 55, 0.18), transparent 62%),
+    radial-gradient(1000px 620px at 100% 104%, rgba(7, 64, 47, 0.72), transparent 68%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M42 7l7 28 28 7-28 7-7 28-7-28-28-7 28-7z'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(160deg, #031912 0%, #06301f 48%, #031912 100%);
+  background-size: auto, auto, 84px 84px, auto;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(3, 25, 18, 0) 55%, rgba(3, 25, 18, 0.55) 100%);
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1160px);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+}
+
+/* Hero branding glass card — double gold frame + deep inner glow */
+.hero-branding-glass {
+  background:
+    linear-gradient(180deg, rgba(6, 48, 32, 0.78) 0%, rgba(3, 25, 18, 0.88) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 221, 148, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 8px rgba(255, 255, 255, 0.018),
+    0 48px 90px -38px rgba(0, 0, 0, 0.95),
+    0 0 100px -26px rgba(212, 175, 55, 0.35);
+}
+
+.hero-branding-glass::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(251, 240, 196, 0.9), transparent);
+}
+
+/* Emblem halo */
+#home .hero-branding-glass img {
+  box-shadow:
+    0 0 0 6px rgba(3, 25, 18, 0.92),
+    0 0 0 7px rgba(212, 175, 55, 0.6),
+    0 0 0 13px rgba(212, 175, 55, 0.12),
+    0 30px 60px -18px rgba(0, 0, 0, 0.85);
+}
+
+#bismillah-banner {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.16), rgba(7, 64, 47, 0.6));
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: #f6e6ae;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px -18px rgba(0, 0, 0, 0.8);
+}
+
+#madrasa-title {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 14px 40px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, #ffffff 35%, #f3e4b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* If a forced-colors / high-contrast mode is active, keep the title readable */
+@media (forced-colors: active) {
+  #madrasa-title {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: #ffffff;
+  }
+}
+
+#madrasa-tagline {
+  color: #f3dd94;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Buttons ---------- */
+.hero-cta-gold,
+.bg-gold-gradient,
+.gold-shimmer-btn {
+  background-image: linear-gradient(135deg, #f9edb6 0%, #d4af37 46%, #b8860b 100%) !important;
+}
+
+.hero-cta-gold {
+  color: #082018 !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 14px 30px -12px rgba(212, 175, 55, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.hero-cta-gold:hover {
+  box-shadow:
+    0 18px 38px -12px rgba(212, 175, 55, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: brightness(1.05) saturate(1.02);
+}
+
+.hero-cta-emerald {
+  background: linear-gradient(180deg, rgba(7, 64, 47, 0.92), rgba(3, 25, 18, 0.95));
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 26px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Hero campus showcase ---------- */
+#home .border-\[\#d4af37\]\/60 {
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.22),
+    0 34px 70px -34px rgba(0, 0, 0, 0.85) !important;
+}
+
+.hero-campus-tab {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.hero-campus-tab.active {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Institutional statistics ---------- */
+#home div:has(> #heroStatStudents) {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(7, 64, 47, 0.55) 0%, rgba(3, 25, 18, 0.72) 100%) !important;
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 50px -30px rgba(0, 0, 0, 0.85);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#home div:has(> #heroStatStudents)::before {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 221, 148, 0.85), transparent);
+  pointer-events: none;
+}
+
+#home div:has(> #heroStatStudents):hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9),
+    0 0 40px -18px rgba(212, 175, 55, 0.55);
+}
+
+#home div:has(> #heroStatStudents) > div:first-child {
+  background: linear-gradient(180deg, #f9edb6 0%, #d4af37 55%, #c99a24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.28));
+}
+
+/* ---------- Section rhythm & ornaments ---------- */
+section[id]:not(#home) {
+  position: relative;
+}
+
+section[id]:not(#home)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1180px);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
+}
+
+section[id]:not(#home) > div {
+  position: relative;
+}
+
+section[id] h2 {
+  text-wrap: balance;
+}
+
+/* Gold eyebrow badges above each section title */
+section[id] .inline-flex.rounded-full.bg-emerald-100 {
+  background: linear-gradient(135deg, #fbf0c4 0%, #f3dd94 100%);
+  color: #5f450b;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+section[id] .inline-flex.rounded-full.bg-emerald-100 i {
+  color: #8d6817 !important;
+}
+
+/* Gold section underline becomes an ornate jewelled rule */
+div.h-1.bg-gold-gradient {
+  position: relative;
+  height: 3px !important;
+  border-radius: 999px !important;
+  background-image: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.15) 7%, #d4af37 34%, #f9edb6 50%, #d4af37 66%, rgba(212, 175, 55, 0.15) 93%, transparent 100%) !important;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+}
+
+div.h-1.bg-gold-gradient::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(135deg, #f9edb6, #d4af37 55%, #b8860b);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18), 0 0 14px rgba(212, 175, 55, 0.55);
+}
+
+/* ---------- Cards & surfaces ---------- */
+#programs .bg-white.rounded-3xl,
+#kafalat .bg-white.rounded-3xl,
+#donation .bg-white.rounded-3xl,
+#news .bg-white.rounded-3xl,
+#contact .bg-white.rounded-3xl,
+#about .bg-white.rounded-3xl {
+  border-color: rgba(212, 175, 55, 0.3) !important;
+  box-shadow: var(--lux-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+#programs .bg-white.rounded-3xl:hover,
+#kafalat .bg-white.rounded-3xl:hover,
+#news .bg-white.rounded-3xl:hover {
+  border-color: rgba(212, 175, 55, 0.65) !important;
+  box-shadow: 0 32px 70px -34px rgba(4, 35, 26, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.16);
+}
+
+.arch-card,
+.glass-card {
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  box-shadow: var(--lux-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.gallery-card {
+  border-color: rgba(212, 175, 55, 0.32) !important;
+  box-shadow: 0 18px 45px -32px rgba(3, 25, 18, 0.55);
+}
+
+.gallery-card:hover {
+  box-shadow: 0 34px 70px -32px rgba(3, 25, 18, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Light patterned bands get a softer, richer paper feel */
+.bg-pattern-light {
+  background-color: #f8f4ea;
+  background-image:
+    radial-gradient(rgba(7, 64, 47, 0.07) 1px, transparent 1px),
+    radial-gradient(700px 320px at 100% 0%, rgba(212, 175, 55, 0.08), transparent 65%);
+  background-size: 20px 20px, auto;
+}
+
+/* ---------- Gallery filter pills ---------- */
+.gallery-filter-btn {
+  border-color: rgba(212, 175, 55, 0.22);
+  background: #fbf7ec;
+}
+
+.gallery-filter-btn.active {
+  background: linear-gradient(135deg, #04241b 0%, #0a4a36 100%);
+  border-color: rgba(212, 175, 55, 0.75);
+  box-shadow: 0 10px 24px -14px rgba(4, 36, 27, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+/* ---------- Prayer section ---------- */
+#prayer.bg-islamic-pattern {
+  background-image:
+    radial-gradient(circle at 16% 20%, rgba(212, 175, 55, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 82%, rgba(7, 64, 47, 0.65), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M36 4l6 26 26 6-26 6-6 26-6-26-26-6 26-6z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(150deg, #031912 0%, #06301f 55%, #031912 100%);
+  background-size: auto, auto, 72px 72px, auto;
+}
+
+/* ---------- Footer ---------- */
+footer.bg-emerald-950 {
+  position: relative;
+  overflow: hidden;
+  background-color: #031912 !important;
+  background-image:
+    radial-gradient(900px 380px at 18% 0%, rgba(212, 175, 55, 0.15), transparent 62%),
+    radial-gradient(800px 380px at 92% 100%, rgba(7, 64, 47, 0.6), transparent 66%),
+    linear-gradient(180deg, #031912 0%, #052a1f 100%) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.4) !important;
+  box-shadow: 0 -30px 60px -40px rgba(0, 0, 0, 0.8);
+}
+
+footer.bg-emerald-950::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M42 7l7 28 28 7-28 7-7 28-7-28-28-7 28-7z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+footer.bg-emerald-950 > div {
+  position: relative;
+  z-index: 1;
+}
+
+footer.bg-emerald-950 h4 {
+  color: #f3dd94;
+}
+
+footer.bg-emerald-950 img {
+  box-shadow: 0 0 0 3px #052a1f, 0 0 0 5px rgba(212, 175, 55, 0.5), 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Mobile bottom navigation ---------- */
+body > nav[aria-label="Mobile Bottom Navigation"] {
+  background: rgba(255, 253, 247, 0.97) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.45) !important;
+  box-shadow: 0 -16px 34px -22px rgba(3, 25, 18, 0.55) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ---------- Floating action buttons ---------- */
+.floating-widget-wa > *,
+.floating-widget-notice > * {
+  box-shadow: 0 18px 38px -16px rgba(3, 25, 18, 0.6) !important;
+}
+
+/* ---------- Reduced motion politeness ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #home div:has(> #heroStatStudents) {
+    transition: none;
+  }
+}

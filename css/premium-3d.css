@@ -1,0 +1,886 @@
+/* ==========================================================================
+   MADRASA ISLAMIA BASATPUR (madrasabasatpur.com)
+   Ultra-Premium Cinematic 3D Animated Website System
+   Emerald Green (#05231a/#083b2c) + Deep Navy (#07162b/#0d2342) + Royal Gold (#d4af37)
+   100% Urdu Nastaleeq/Arabic safe, compositor-driven, accessible reduced-motion
+   ========================================================================== */
+
+:root {
+  --mib-emerald-deep: #093620;
+  --mib-emerald-mid: #0E4D2D;
+  --mib-navy-deep: #0E4D2D;
+  --mib-navy-royal: #166534;
+  --mib-gold-royal: #C49A3A;
+  --mib-gold-soft: #DFB963;
+  --mib-cream: #FAF8F3;
+  --mib-ease-3d: cubic-bezier(0.22, 1, 0.36, 1);
+  --mib-spring-transform: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --mib-perspective: 1150px;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --mib-spring-transform: linear(
+      0, 0.012 1.2%, 0.048 2.5%, 0.195 5.4%, 0.565 11.2%, 0.875 18.2%,
+      1.018 25.5%, 1.045 31.8%, 1.018 42%, 0.996 56%, 1.001 76%, 1
+    );
+  }
+}
+
+/* ================= 1. CROSS-DOCUMENT VIEW TRANSITIONS ================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: mibPageOut 0.34s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: mibPageIn 0.48s var(--mib-ease-3d) both;
+  }
+}
+
+@keyframes mibPageOut {
+  from { opacity: 1; transform: scale(1); filter: blur(0px); }
+  to { opacity: 0; transform: scale(0.985); filter: blur(2px); }
+}
+
+@keyframes mibPageIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.988); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ================= 2. TOP READING SCROLL PROGRESS GLOW BAR ================= */
+.mib-scroll-progress {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 3.5px;
+  z-index: 41;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(var(--mib-scroll-progress, 0));
+  background: linear-gradient(90deg, #0d2342 0%, #d4af37 35%, #f6df8c 65%, #083b2c 100%);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+}
+
+html[dir="rtl"] .mib-scroll-progress {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+    @keyframes mibScrollProgressScale {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .mib-scroll-progress {
+      animation: mibScrollProgressScale linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mib-scroll-progress {
+    display: none !important;
+  }
+}
+
+/* ================= 3. INSTITUTIONAL EMERALD (#0E4D2D) + GOLD (#C49A3A) + CREAM (#FAF8F3) PALETTE ================= */
+.luxury-topbar {
+  background: linear-gradient(90deg, #093620 0%, #0E4D2D 50%, #093620 100%) !important;
+  border-bottom: 1px solid rgba(196, 154, 58, 0.38) !important;
+}
+
+nav.mib-nav-elevated {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 12px 32px -12px rgba(14, 77, 45, 0.16), 0 1px 0 rgba(196, 154, 58, 0.32) !important;
+}
+
+.mib-nav-active {
+  color: #0E4D2D !important;
+  border-bottom-color: #0E4D2D !important;
+  font-weight: 700 !important;
+}
+
+.bg-islamic-pattern {
+  background-color: #0E4D2D !important;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(196, 154, 58, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 84% 78%, rgba(9, 54, 32, 0.9) 0%, transparent 50%),
+    linear-gradient(145deg, #093620 0%, #0E4D2D 55%, #093620 100%) !important;
+}
+
+footer {
+  background: linear-gradient(180deg, #0E4D2D 0%, #093620 65%, #062516 100%) !important;
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid #C49A3A !important;
+}
+
+/* Soft luminous divider across light & alternating sections */
+section:not(#home)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.5) 50%, transparent 100%);
+  z-index: 2;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+}
+
+/* ================= 4. ANIMATED ISLAMIC GEOMETRIC PATTERNS, PARTICLES & PARALLAX ================= */
+.mib-parallax-section:not(.sticky),
+.mib-particles-host:not(.sticky) {
+  position: relative;
+}
+
+.mib-parallax-section,
+.mib-particles-host {
+  overflow: clip;
+}
+
+.mib-parallax-section > .max-w-7xl,
+.mib-parallax-section > .max-w-6xl,
+.mib-parallax-section > .max-w-5xl,
+header.mib-particles-host > .max-w-7xl,
+footer.mib-parallax-section > .max-w-7xl {
+  position: relative;
+  z-index: 2;
+}
+
+.mib-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mib-islamic-lattice {
+  position: absolute;
+  inset: -44px 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.8'%3E%3Cpolygon points='38,4 47,29 72,38 47,47 38,72 29,47 4,38 29,29'/%3E%3Crect x='15' y='15' width='46' height='46' transform='rotate(45 38 38)'/%3E%3Ccircle cx='38' cy='38' r='11' stroke-opacity='0.6'/%3E%3Ccircle cx='38' cy='38' r='2.2' fill='%23d4af37' fill-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 76px 76px;
+  transform: translate3d(var(--mib-hero-mx, 0px), var(--mib-parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+.mib-islamic-lattice-light {
+  opacity: 0.058;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23083b2c' stroke-width='0.75'%3E%3Cpolygon points='38,4 47,29 72,38 47,47 38,72 29,47 4,38 29,29'/%3E%3Crect x='15' y='15' width='46' height='46' transform='rotate(45 38 38)'/%3E%3Ccircle cx='38' cy='38' r='9' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.mib-islamic-rosette {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.19;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9'%3E%3Ccircle cx='120' cy='120' r='112' stroke-dasharray='4 4'/%3E%3Ccircle cx='120' cy='120' r='92'/%3E%3Cpolygon points='120,12 146,94 228,120 146,146 120,228 94,146 12,120 94,94'/%3E%3Cpolygon points='120,28 140,100 212,120 140,140 120,212 100,140 28,120 100,100' transform='rotate(22.5 120 120)' stroke-opacity='0.75'/%3E%3Cpolygon points='120,28 140,100 212,120 140,140 120,212 100,140 28,120 100,100' transform='rotate(45 120 120)' stroke-opacity='0.75'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .mib-islamic-rosette {
+    width: 440px;
+    height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mib-islamic-rosette {
+    animation: mibRosetteSpin 72s linear infinite;
+  }
+}
+
+@keyframes mibRosetteSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mib-parallax-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(58px);
+  transform: translate3d(var(--mib-hero-mx-inv, 0px), var(--mib-parallax-y, 0px), 0);
+}
+
+@media (max-width: 767px) {
+  .mib-parallax-orb {
+    display: none;
+  }
+}
+
+.mib-parallax-orb-gold {
+  width: 340px;
+  height: 340px;
+  top: -70px;
+  inset-inline-start: -80px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, transparent 70%);
+}
+
+.mib-parallax-orb-navy {
+  width: 400px;
+  height: 400px;
+  top: 26%;
+  inset-inline-end: -110px;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.24) 0%, rgba(13, 35, 66, 0.45) 45%, transparent 72%);
+}
+
+.mib-parallax-orb-emerald {
+  width: 360px;
+  height: 360px;
+  bottom: 6%;
+  inset-inline-start: 10%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 72%);
+}
+
+/* Native CSS Scroll-Driven Parallax enhancement for supporting browsers */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes mibNativeParallax {
+      from { transform: translate3d(0, -30px, 0); }
+      to { transform: translate3d(0, 36px, 0); }
+    }
+
+    @keyframes mibNativeParallaxReverse {
+      from { transform: translate3d(0, 32px, 0) scale(1); }
+      to { transform: translate3d(0, -30px, 0) scale(1.06); }
+    }
+
+    .mib-parallax-section {
+      view-timeline: --mibSectionTl block;
+    }
+
+    .mib-parallax-section .mib-islamic-lattice {
+      animation: mibNativeParallax linear both;
+      animation-timeline: --mibSectionTl;
+    }
+
+    .mib-parallax-section .mib-parallax-orb {
+      animation: mibNativeParallaxReverse linear both;
+      animation-timeline: --mibSectionTl;
+    }
+  }
+}
+
+/* ================= 5. CONTINUOUS MOVING ANNOUNCEMENT TICKER ================= */
+.mib-ticker-bar {
+  background: linear-gradient(90deg, #093620 0%, #0E4D2D 50%, #093620 100%);
+  border-top: 2px solid rgba(196, 154, 58, 0.55);
+  border-bottom: 1px solid rgba(196, 154, 58, 0.4);
+  color: #ffffff;
+  position: relative;
+  z-index: 35;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -10px rgba(9, 54, 32, 0.45);
+}
+
+.mib-ticker-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.mib-ticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #d4af37 0%, #f6df8c 100%);
+  color: #05231a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(212, 175, 55, 0.42);
+}
+
+.mib-ticker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #991b1b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mib-ticker-dot {
+    animation: mibSoftPulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes mibSoftPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.mib-ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.mib-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.mib-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline-end: 1.5rem;
+}
+
+.mib-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 0.14rem 0.6rem;
+  border-radius: 9999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mib-ticker-item:hover,
+.mib-ticker-item:focus-visible {
+  color: #f6df8c;
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.mib-ticker-sep {
+  color: rgba(212, 175, 55, 0.72);
+  font-size: 0.65rem;
+}
+
+@keyframes mibMarqueeLTR {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes mibMarqueeRTL {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mib-ticker-track {
+    animation: mibMarqueeLTR 42s linear infinite;
+  }
+
+  html[dir="rtl"] .mib-ticker-track {
+    animation-name: mibMarqueeRTL;
+  }
+
+  .mib-ticker-bar:hover .mib-ticker-track,
+  .mib-ticker-bar:focus-within .mib-ticker-track,
+  .mib-ticker-bar.is-paused .mib-ticker-track {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mib-ticker-track {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .mib-ticker-group[aria-hidden="true"] {
+    display: none;
+  }
+  .mib-ticker-viewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow-x: auto;
+  }
+}
+
+.mib-ticker-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f6df8c;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mib-ticker-toggle:hover {
+  background: rgba(212, 175, 55, 0.24);
+  border-color: #d4af37;
+}
+
+/* ================= 6. HERO 3D TYPOGRAPHY, CREST ORBIT & GLOWING AURAS ================= */
+.hero-branding-glass {
+  background: linear-gradient(155deg, rgba(7, 22, 43, 0.78) 0%, rgba(5, 35, 26, 0.7) 55%, rgba(13, 35, 66, 0.76) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.42) !important;
+  box-shadow:
+    0 32px 72px -15px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 46px -10px rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Crisp Light-Section Institutional Heading Shadow (no dark glow) */
+.mib-hero-title-3d {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.mib-heading-3d {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.bg-islamic-pattern .mib-heading-3d,
+footer .mib-heading-3d {
+  text-shadow:
+    0 1px 0 rgba(196, 154, 58, 0.45),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Solid Emerald Trust Stat Numerals */
+.mib-stat-num-3d {
+  color: #0E4D2D;
+}
+
+.mib-crest-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mib-crest-orbit {
+  position: absolute;
+  inset: -20px;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(212, 175, 55, 0.72);
+  box-shadow: 0 0 32px -4px rgba(212, 175, 55, 0.42);
+  pointer-events: none;
+}
+
+.mib-crest-orbit-inner {
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(246, 223, 140, 0.5);
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.36), inset 0 0 18px rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+}
+
+/* Sculpted 3D Metallic Gold Coin/Medallion Frame for Main Logo */
+.mib-logo-3d-frame {
+  position: relative;
+  border-radius: 9999px;
+  padding: 6px;
+  background: linear-gradient(145deg, #fff5ba 0%, #e5be4c 28%, #8f630c 58%, #d4af37 82%, #fff2ad 100%);
+  box-shadow:
+    0 28px 54px -10px rgba(0, 0, 0, 0.86),
+    0 9px 0 rgba(102, 68, 7, 0.72),
+    0 0 46px rgba(212, 175, 55, 0.46),
+    inset 0 3px 6px rgba(255, 255, 255, 0.75),
+    inset 0 -5px 10px rgba(68, 42, 3, 0.88);
+  transition: transform 0.38s var(--mib-ease-3d), box-shadow 0.38s var(--mib-ease-3d);
+}
+
+.mib-logo-3d-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(160px circle at var(--mib-mx, 32%) var(--mib-my, 24%), rgba(255, 255, 255, 0.32), transparent 62%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 56%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mib-logo-3d-frame {
+    animation: mibMedallion3DSway 7s ease-in-out infinite;
+  }
+
+  .mib-logo-3d-frame:hover {
+    animation-play-state: paused;
+    transform: perspective(950px) rotateX(var(--mib-rx, 4deg)) rotateY(var(--mib-ry, -4deg)) translate3d(0, -6px, 0) scale(1.03);
+    box-shadow:
+      0 34px 66px -10px rgba(0, 0, 0, 0.9),
+      0 12px 0 rgba(102, 68, 7, 0.76),
+      0 0 60px rgba(246, 223, 140, 0.62),
+      inset 0 3px 8px rgba(255, 255, 255, 0.85),
+      inset 0 -5px 12px rgba(68, 42, 3, 0.9);
+  }
+}
+
+@keyframes mibMedallion3DSway {
+  0%, 100% {
+    transform: perspective(950px) rotateX(2.5deg) rotateY(-4deg);
+  }
+  50% {
+    transform: perspective(950px) rotateX(-2.5deg) rotateY(4deg);
+  }
+}
+
+/* Navbar, Footer & Studio Header crisp 3D Medallion Logos */
+.mib-logo-medallion-sm {
+  box-shadow:
+    0 8px 18px -4px rgba(5, 27, 34, 0.45),
+    0 3px 0 rgba(143, 99, 12, 0.65),
+    0 0 16px rgba(212, 175, 55, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5) !important;
+  transition: transform 0.36s var(--mib-spring-transform), box-shadow 0.32s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:hover .mib-logo-medallion-sm,
+  .mib-logo-medallion-sm:hover {
+    transform: perspective(700px) rotateY(-12deg) rotateX(6deg) scale(1.08);
+    box-shadow:
+      0 12px 24px -4px rgba(5, 27, 34, 0.55),
+      0 4px 0 rgba(143, 99, 12, 0.75),
+      0 0 22px rgba(212, 175, 55, 0.55) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mib-crest-orbit {
+    animation: mibOrbitCW 26s linear infinite;
+  }
+  .mib-crest-orbit-inner {
+    animation: mibOrbitCCW 18s linear infinite;
+  }
+  .mib-hero-float {
+    animation: mibHeroFloat 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes mibOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mibOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes mibHeroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+/* Smooth hero & dynamic grid entrance (backwards releases GPU layer cleanly on end) */
+@media (prefers-reduced-motion: no-preference) {
+  .mib-hero-enter {
+    animation: mibHeroRise3D 0.62s var(--mib-ease-3d) backwards;
+    animation-delay: var(--mib-delay, 0ms);
+  }
+
+  .mib-dyn-enter {
+    animation: mibHeroRise3D 0.52s var(--mib-ease-3d) backwards;
+    animation-delay: var(--mib-delay, 0ms);
+  }
+}
+
+@keyframes mibHeroRise3D {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 24px, -22px) rotateX(8deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Campus Photo Smooth Depth Transition */
+.mib-campus-stage {
+  box-shadow:
+    0 26px 60px -12px rgba(3, 15, 28, 0.78),
+    0 0 0 1px rgba(212, 175, 55, 0.3),
+    0 0 38px -14px rgba(212, 175, 55, 0.25) !important;
+  transition: transform 0.45s var(--mib-ease-3d), box-shadow 0.45s var(--mib-ease-3d);
+}
+
+#heroCampusMainImg.mib-img-switching {
+  opacity: 0.45;
+  transform: scale(1.03);
+}
+
+/* ================= 7. UNIVERSAL SCROLL-TRIGGERED 3D CHOREOGRAPHY ================= */
+[data-3d-reveal] {
+  transition:
+    opacity 0.68s var(--mib-ease-3d),
+    transform 0.78s var(--mib-spring-transform);
+  transition-delay: var(--mib-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root.mib-3d-ready) [data-3d-reveal]:not(.is-visible) {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="rise-3d"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(0, 30px, -26px) rotateX(9deg);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="text-3d"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(0, 20px, -22px) rotateX(10deg);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="flip-up"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(0, 34px, -32px) rotateX(11deg) scale(0.96);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="zoom-3d"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(0, 18px, -42px) scale(0.92);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="image-3d"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(0, 22px, -36px) rotateX(6deg) scale(1.04);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="badge-pop"]:not(.is-visible) {
+    transform: translate3d(0, 12px, 0) scale(0.84);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="divider-grow"]:not(.is-visible) {
+    transform: scaleX(0.12);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="slide-start"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(28px, 14px, -22px) rotateY(-8deg);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal="slide-end"]:not(.is-visible) {
+    transform: perspective(var(--mib-perspective)) translate3d(-28px, 14px, -22px) rotateY(8deg);
+  }
+
+  :where(:root.mib-3d-ready) [data-3d-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-3d-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ================= 8. INTERACTIVE 3D CARD TILT, PHOTO DEPTH & GOLD GLOW ================= */
+.mib-card-3d {
+  position: relative;
+  transition:
+    transform 0.36s var(--mib-ease-3d),
+    box-shadow 0.36s var(--mib-ease-3d),
+    border-color 0.28s ease;
+}
+
+.mib-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    280px circle at var(--mib-mx, 50%) var(--mib-my, 50%),
+    rgba(212, 175, 55, 0.2),
+    transparent 65%
+  );
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mib-card-3d:hover {
+    transform: perspective(1050px) rotateX(var(--mib-rx, 0deg)) rotateY(var(--mib-ry, 0deg)) translate3d(0, -7px, 0);
+    transition-delay: 0ms;
+    box-shadow:
+      0 24px 48px -12px rgba(7, 22, 43, 0.26),
+      0 8px 22px -6px rgba(212, 175, 55, 0.28),
+      0 0 0 1px rgba(212, 175, 55, 0.28);
+    border-color: rgba(212, 175, 55, 0.65) !important;
+  }
+
+  .mib-card-3d:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Smooth glass spotlight highlight on showcase photo containers */
+.mib-photo-frame-3d {
+  box-shadow: 0 20px 44px -14px rgba(5, 27, 34, 0.32), 0 0 0 1px rgba(212, 175, 55, 0.28);
+}
+
+/* CR80 PVC ID Card Live Stage (Zero distortion on .pvc-card PDF/PNG capture) */
+.mib-pvc-tilt-shell {
+  display: inline-block;
+  transition: transform 0.36s var(--mib-ease-3d), filter 0.36s var(--mib-ease-3d);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mib-pvc-tilt-shell:hover {
+    transform: perspective(1100px) rotateX(var(--mib-rx, 0deg)) rotateY(var(--mib-ry, 0deg)) translate3d(0, -6px, 0);
+    transition-delay: 0ms;
+    filter: drop-shadow(0 22px 34px rgba(7, 22, 43, 0.28));
+  }
+}
+
+/* ================= 9. PREMIUM GLOWING ANIMATED BUTTONS ================= */
+.mib-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.26s var(--mib-spring-transform),
+    box-shadow 0.28s var(--mib-ease-3d),
+    filter 0.24s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.mib-btn-sheen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  transition: inset-inline-start 0.62s var(--mib-ease-3d);
+}
+
+.hero-cta-gold {
+  box-shadow:
+    0 12px 28px -6px rgba(212, 175, 55, 0.45),
+    0 0 22px -4px rgba(246, 223, 140, 0.28) !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mib-btn-sheen:not(:disabled):hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow:
+      0 14px 28px -6px rgba(5, 35, 26, 0.38),
+      0 0 20px -2px rgba(212, 175, 55, 0.35),
+      0 0 0 1px rgba(212, 175, 55, 0.4);
+  }
+
+  .mib-btn-sheen:not(:disabled):hover::before {
+    inset-inline-start: 145%;
+  }
+}
+
+.mib-btn-sheen:not(:disabled):active {
+  transform: scale(0.97) translate3d(0, 0, 0);
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .floating-widget-wa > button,
+  .floating-widget-notice > button {
+    animation: mibFloatFab 5s ease-in-out infinite;
+  }
+  .floating-widget-notice > button {
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes mibFloatFab {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+/* ================= 10. SMOOTH MODAL REVEAL (@starting-style) ================= */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-backdrop {
+    transition: opacity 0.28s ease;
+  }
+
+  .modal-backdrop:not(.hidden) > div {
+    transition: transform 0.36s var(--mib-spring-transform), opacity 0.26s ease;
+  }
+
+  @starting-style {
+    .modal-backdrop:not(.hidden) {
+      opacity: 0;
+    }
+    .modal-backdrop:not(.hidden) > div {
+      opacity: 0;
+      transform: perspective(950px) translate3d(0, 20px, -18px) scale(0.95);
+    }
+  }
+}
+
+.wp-redirect-card {
+  border-color: rgba(212, 175, 55, 0.42) !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58), 0 0 28px rgba(212, 175, 55, 0.16) !important;
+}
+
+/* Print & Export Guard */
+@media print {
+  .mib-scroll-progress,
+  .mib-ticker-bar,
+  .mib-particles-canvas,
+  .mib-islamic-lattice,
+  .mib-islamic-rosette,
+  .mib-parallax-orb,
+  .mib-crest-orbit,
+  .mib-crest-orbit-inner {
+    display: none !important;
+  }
+  [data-3d-reveal],
+  .mib-card-3d,
+  .mib-pvc-tilt-shell,
+  .mib-btn-sheen {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+}

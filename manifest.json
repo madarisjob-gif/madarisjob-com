@@ -1,0 +1,23 @@
+{
+  "name": "Madrasa Islamia Basatpur",
+  "short_name": "Madrasa Basatpur",
+  "description": "Official web portal of Madrasa Islamia Basatpur Bara Nepal - Hifz-ul-Quran, Nazira and modern education.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05231a",
+  "theme_color": "#064e3b",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
