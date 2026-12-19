@@ -527,18 +527,6 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* ================= POSTER GENERATOR ================= */
-    .poster-preview-canvas {
-      width: 100%;
-      max-width: 420px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 14px;
-      background: #064e3b;
-      box-shadow: 0 10px 28px rgb(6 78 59 / 0.18);
-    }
-
     /* ============================================================
        ADMIN CONTROL CENTER — changes
        1) Single scrollable panel: header + buttons + control cards
@@ -1754,42 +1742,6 @@
     </div>
     <div id="teacher-detail-body" class="dialog-scroll-body p-5 space-y-4 text-slate-800"></div>
     <div id="teacher-detail-footer" class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5 justify-between items-stretch sm:items-center"></div>
-  </dialog>
-
-  <!-- ================= DIALOG 2-B: SHAREABLE POSTER GENERATOR ================= -->
-  <dialog id="poster-dialog" class="portal-dialog" closedby="any" aria-labelledby="poster-dialog-title">
-    <div class="flex items-start justify-between gap-3 px-5 py-4 bg-emerald-900 text-white border-b border-emerald-800">
-      <div>
-        <span id="poster-dialog-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 mb-1.5" data-i18n="poster.badge">شیئر کرنے کے لیے</span>
-        <h1 id="poster-dialog-title" class="font-nastaliq-title text-xl sm:text-2xl font-bold text-white"></h1>
-      </div>
-      <form method="dialog">
-        <button type="submit" value="close" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </form>
-    </div>
-    <div class="dialog-scroll-body p-4 sm:p-5 text-center">
-      <canvas id="poster-canvas" class="poster-preview-canvas" width="1080" height="1350"></canvas>
-      <p id="poster-status" class="mt-2 text-sm font-bold text-slate-500 min-h-[24px]" aria-live="polite"></p>
-    </div>
-    <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
-      <button type="button" id="poster-download-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm min-h-[48px]">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-        </svg>
-        <span data-i18n="poster.downloadBtn">پوسٹر ڈاؤن لوڈ کریں</span>
-      </button>
-      <button type="button" id="poster-share-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm shadow-sm min-h-[48px]">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/>
-        </svg>
-        <span data-i18n="poster.shareBtn">واٹس ایپ / شیئر کریں</span>
-      </button>
-    </div>
   </dialog>
 
   <!-- ================= DIALOG 3: POST A JOB MODAL ================= -->
@@ -3880,30 +3832,6 @@
             copiedSr: 'فون نمبر {phone} کاپی ہو گیا',
             whatsappApplyBtn: 'واٹس ایپ پر درخواست بھیجیں'
           },
-          poster: {
-            badge: 'شیئر کرنے کے لیے',
-            openBtn: 'پوسٹر بنائیں',
-            brand: 'مدارس جابز',
-            tagline: 'مساجد اور مدارس کی خدمات کا معتبر پلیٹ فارم',
-            badgeHiring: 'ملازمت کا اعلان • عملہ درکار ہے',
-            badgeSeeking: 'ملازمت کی تلاش • امیدوار دستیاب ہے',
-            urgent: 'فوری ضرورت',
-            labelOrg: 'ادارہ:',
-            labelName: 'نام:',
-            labelLocation: 'مقام:',
-            labelSalary: 'مشاہرہ:',
-            labelBenefits: 'سہولیات:',
-            labelSubjects: 'مضامین:',
-            contactCta: 'براہِ راست رابطہ کریں',
-            footerNote: 'مفت اشتہار لگانے یا مزید اسامیوں کے لیے ویب سائٹ وزٹ کریں',
-            downloadBtn: 'پوسٹر ڈاؤن لوڈ کریں',
-            shareBtn: 'واٹس ایپ / شیئر کریں',
-            ready: 'پوسٹر تیار ہے۔',
-            downloaded: 'پوسٹر محفوظ ہو گیا۔',
-            downloadFailed: 'ڈاؤن لوڈ میں مسئلہ پیش آیا۔',
-            shared: 'پوسٹر شیئر کر دیا گیا۔',
-            shareUnsupported: 'یہ براؤزر ڈائریکٹ شیئر سپورٹ نہیں کرتا، پوسٹر ڈاؤن لوڈ کر دیا گیا ہے۔'
-          },
           teacherDetail: {
             fulfilledAlert: 'یہ ضرورت پوری ہو چکی ہے (بند) — رابطہ بٹن معطل کر دیے گئے ہیں۔',
             tajweedTitle: 'تجوید و قرأت کی قابلیت',
@@ -4316,30 +4244,6 @@
             copiedSr: 'تم نسخ رقم الهاتف {phone}',
             whatsappApplyBtn: 'التقديم عبر واتساب'
           },
-          poster: {
-            badge: 'جاهز للمشاركة',
-            openBtn: 'إنشاء ملصق',
-            brand: 'مدارس جوبز',
-            tagline: 'منصة موثوقة لخدمات المساجد والمدارس',
-            badgeHiring: 'إعلان وظيفة • مطلوب كادر',
-            badgeSeeking: 'بحث عن عمل • المرشح متاح',
-            urgent: 'حاجة عاجلة',
-            labelOrg: 'المؤسسة:',
-            labelName: 'الاسم:',
-            labelLocation: 'الموقع:',
-            labelSalary: 'الراتب:',
-            labelBenefits: 'المزايا:',
-            labelSubjects: 'المواد:',
-            contactCta: 'للتواصل المباشر',
-            footerNote: 'لنشر إعلان مجاني أو مزيد من الوظائف زُر الموقع',
-            downloadBtn: 'تنزيل الملصق',
-            shareBtn: 'مشاركة عبر واتساب',
-            ready: 'الملصق جاهز.',
-            downloaded: 'تم حفظ الملصق.',
-            downloadFailed: 'تعذّر التنزيل.',
-            shared: 'تم مشاركة الملصق.',
-            shareUnsupported: 'المتصفح لا يدعم المشاركة المباشرة، تم تنزيل الملصق.'
-          },
           teacherDetail: {
             fulfilledAlert: 'تم استيفاء هذا الطلب (مغلق) — تم تعطيل أزرار التواصل.',
             tajweedTitle: 'مستوى التجويد والقراءة',
@@ -4751,30 +4655,6 @@
             copiedLabel: 'Number Copied ✓',
             copiedSr: 'Phone number {phone} copied',
             whatsappApplyBtn: 'Apply via WhatsApp'
-          },
-          poster: {
-            badge: 'Ready to share',
-            openBtn: 'Create Poster',
-            brand: 'MadarisJob',
-            tagline: 'Trusted platform for madrasa & masjid services',
-            badgeHiring: 'Job Announcement • Hiring',
-            badgeSeeking: 'Job Seeker • Candidate Available',
-            urgent: 'Urgent Need',
-            labelOrg: 'Institution:',
-            labelName: 'Name:',
-            labelLocation: 'Location:',
-            labelSalary: 'Salary:',
-            labelBenefits: 'Facilities:',
-            labelSubjects: 'Subjects:',
-            contactCta: 'Contact Directly',
-            footerNote: 'Visit the website to post a free ad or see more openings',
-            downloadBtn: 'Download Poster',
-            shareBtn: 'WhatsApp / Share',
-            ready: 'Poster is ready.',
-            downloaded: 'Poster saved.',
-            downloadFailed: 'Download failed.',
-            shared: 'Poster shared.',
-            shareUnsupported: 'This browser does not support direct sharing, poster downloaded instead.'
           },
           teacherDetail: {
             fulfilledAlert: 'This profile is currently closed — contact buttons are disabled.',
@@ -6171,12 +6051,6 @@
         teacherDetailTitle: document.getElementById('teacher-detail-title'),
         teacherDetailBody: document.getElementById('teacher-detail-body'),
         teacherDetailFooter: document.getElementById('teacher-detail-footer'),
-        posterDialog: document.getElementById('poster-dialog'),
-        posterCanvas: document.getElementById('poster-canvas'),
-        posterTitle: document.getElementById('poster-dialog-title'),
-        posterStatus: document.getElementById('poster-status'),
-        posterDownloadBtn: document.getElementById('poster-download-btn'),
-        posterShareBtn: document.getElementById('poster-share-btn'),
         postJobDialog: document.getElementById('post-job-dialog'),
         postJobForm: document.getElementById('post-job-form'),
         jobCountrySelect: document.getElementById('job-country'),
@@ -7625,12 +7499,6 @@
               <button type="button" data-copy-phone="${escapeHtml(job.phone)}" data-copy-country="${escapeHtml(job.country || 'IN')}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm min-h-[48px]">
                 <span data-copy-label>${escapeHtml(t('jobDetail.copyBtn'))}</span>
               </button>
-              <button type="button" data-poster-job class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-sm min-h-[48px]">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-3.5-3.5L9 20"/>
-                </svg>
-                <span>${escapeHtml(t('poster.openBtn'))}</span>
-              </button>
             </div>
             <a href="${escapeHtml(buildJobWhatsAppUrl(job))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm min-h-[48px]">
               <span>${escapeHtml(t('jobDetail.whatsappApplyBtn'))}</span>
@@ -7639,8 +7507,6 @@
 
         const copyBtn = dom.jobDetailFooter.querySelector('[data-copy-phone]');
         if (copyBtn) copyBtn.addEventListener('click', () => copyPhoneWithFeedback(copyBtn, copyBtn.dataset.copyPhone, copyBtn.dataset.copyCountry));
-        const posterBtn = dom.jobDetailFooter.querySelector('[data-poster-job]');
-        if (posterBtn) posterBtn.addEventListener('click', () => openPosterDialog('job', job));
         const closeBtn = dom.jobDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.jobDetailDialog.close('close'));
 
@@ -7744,12 +7610,6 @@
               <button type="button" data-copy-phone="${escapeHtml(profile.phone)}" data-copy-country="${escapeHtml(profile.country || 'IN')}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm min-h-[48px]">
                 <span data-copy-label>${escapeHtml(t('jobDetail.copyBtn'))}</span>
               </button>
-              <button type="button" data-poster-teacher class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-sm min-h-[48px]">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-3.5-3.5L9 20"/>
-                </svg>
-                <span>${escapeHtml(t('poster.openBtn'))}</span>
-              </button>
             </div>
             <a href="${escapeHtml(buildTeacherWhatsAppUrl(profile))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm min-h-[48px]">
               <span>${escapeHtml(t('teacherDetail.whatsappBtn'))}</span>
@@ -7758,448 +7618,10 @@
 
         const copyBtn = dom.teacherDetailFooter.querySelector('[data-copy-phone]');
         if (copyBtn) copyBtn.addEventListener('click', () => copyPhoneWithFeedback(copyBtn, copyBtn.dataset.copyPhone, copyBtn.dataset.copyCountry));
-        const posterBtn = dom.teacherDetailFooter.querySelector('[data-poster-teacher]');
-        if (posterBtn) posterBtn.addEventListener('click', () => openPosterDialog('teacher', profile));
         const closeBtn = dom.teacherDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.teacherDetailDialog.close('close'));
 
         dom.teacherDetailDialog.showModal();
-      }
-
-      /* ======================================================================
-       * 12-B. SHAREABLE POSTER GENERATOR (jobs & teacher profiles)
-       * ====================================================================== */
-      const POSTER_LATIN_FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif";
-      let activePoster = null;
-
-      function getPosterFonts() {
-        const lang = getActiveLang();
-        if (lang === 'ar') {
-          return { title: "'Amiri', 'Scheherazade New', serif", body: "'Scheherazade New', 'Amiri', serif" };
-        }
-        if (lang === 'en') {
-          return { title: "Georgia, 'Times New Roman', serif", body: "Georgia, 'Times New Roman', serif" };
-        }
-        return {
-          title: "'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif",
-          body: "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif"
-        };
-      }
-
-      async function ensurePosterFontsLoaded(fonts) {
-        if (!document.fonts || !document.fonts.load) return;
-        try {
-          await Promise.allSettled([
-            document.fonts.load(`700 48px ${fonts.title}`),
-            document.fonts.load(`400 28px ${fonts.body}`),
-            document.fonts.load(`700 26px ${fonts.body}`)
-          ]);
-          await document.fonts.ready;
-        } catch (err) {
-          /* Fonts unavailable: canvas falls back to serif. */
-        }
-      }
-
-      function drawRoundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-      }
-
-      function wrapPosterText(ctx, text, maxWidth, maxLines) {
-        const clean = String(text || '').trim();
-        if (!clean) return [];
-        const lines = [];
-        for (const para of clean.split(/\r?\n/)) {
-          const words = para.trim().split(/\s+/).filter(Boolean);
-          let current = '';
-          for (const word of words) {
-            const test = current ? current + ' ' + word : word;
-            if (ctx.measureText(test).width > maxWidth && current) {
-              lines.push(current);
-              current = word;
-            } else {
-              current = test;
-            }
-          }
-          if (current) lines.push(current);
-        }
-        if (lines.length > maxLines) {
-          const trimmed = lines.slice(0, maxLines);
-          trimmed[maxLines - 1] = trimmed[maxLines - 1].replace(/\s*\S*$/, '') + ' ...';
-          return trimmed;
-        }
-        return lines;
-      }
-
-      function drawFittedRightText(ctx, text, xRight, yCenter, maxWidth, baseSize, minSize, color, fontFamily, isBold = false) {
-        let size = baseSize;
-        ctx.fillStyle = color;
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        while (size >= minSize) {
-          ctx.font = `${isBold ? '700' : '400'} ${size}px ${fontFamily}`;
-          if (ctx.measureText(text).width <= maxWidth) break;
-          size -= 2;
-        }
-        ctx.fillText(text, xRight, yCenter);
-      }
-
-      function posterLocationText(record, field) {
-        const meta = getCountryMeta(record.country);
-        const place = tRecord(record, field) || '';
-        if (!place) return tCountryName(meta);
-        const names = [meta.nameUr, meta.nameEn, meta.nameAr].filter(Boolean);
-        if (names.some((n) => place.includes(n))) return place;
-        return place + '، ' + tCountryName(meta);
-      }
-
-      function isPosterUrgent(record) {
-        const remaining = getRemainingDays(record.created_at);
-        return Number.isFinite(remaining) && remaining >= 0 && remaining <= 5;
-      }
-
-      function buildJobPosterData(job) {
-        const facilities = (job.facilities || []).map((fac) => tFacility(fac, false)).join('، ');
-        return {
-          kind: 'job',
-          type: 'hiring',
-          title: tRecord(job, 'title') || '',
-          organization: tRecord(job, 'madrasa') || '',
-          location: posterLocationText(job, 'location'),
-          salary: tRecord(job, 'salary') || '',
-          benefits: facilities,
-          details: tRecord(job, 'requirements') || '',
-          phone: formatDisplayPhone(job.phone, job.country || 'IN'),
-          urgent: isPosterUrgent(job)
-        };
-      }
-
-      function buildTeacherPosterData(profile) {
-        const subjects = (tRecord(profile, 'subjects') || profile.subjects || []).join('، ');
-        const education = tRecord(profile, 'educationHistory') || '';
-        const bio = tRecord(profile, 'bio') || '';
-        const rawSalary = tRecord(profile, 'desiredSalary');
-        return {
-          kind: 'teacher',
-          type: 'seeking',
-          title: tDept(profile.department) || tRecord(profile, 'degree') || '',
-          organization: tRecord(profile, 'name') || '',
-          location: posterLocationText(profile, 'city'),
-          salary: (!rawSalary || rawSalary === 'باہمی مشورے سے') ? t('common.mutualConsultation') : rawSalary,
-          benefits: subjects,
-          details: [education, bio].filter(Boolean).join('\n'),
-          phone: formatDisplayPhone(profile.phone, profile.country || 'IN'),
-          urgent: isPosterUrgent(profile)
-        };
-      }
-
-      async function renderPosterCanvas(canvas, ad) {
-        const ctx = canvas.getContext('2d');
-        const fonts = getPosterFonts();
-        await ensurePosterFontsLoaded(fonts);
-
-        const W = 1080;
-        const H = 1350;
-        canvas.width = W;
-        canvas.height = H;
-
-        const lang = getActiveLang();
-        const setDir = () => { ctx.direction = lang === 'en' ? 'ltr' : 'rtl'; };
-
-        // 1. Emerald gradient background
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#053f30');
-        bgGrad.addColorStop(0.5, '#065f46');
-        bgGrad.addColorStop(1, '#042f24');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle geometric pattern
-        ctx.save();
-        ctx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
-        ctx.lineWidth = 2;
-        for (let x = -60; x < W + 120; x += 120) {
-          for (let y = -60; y < H + 120; y += 120) {
-            ctx.beginPath();
-            ctx.moveTo(x, y - 42);
-            ctx.lineTo(x + 42, y);
-            ctx.lineTo(x, y + 42);
-            ctx.lineTo(x - 42, y);
-            ctx.closePath();
-            ctx.stroke();
-          }
-        }
-        ctx.restore();
-
-        // 2. Double golden frame
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = 5;
-        drawRoundRect(ctx, 32, 32, W - 64, H - 64, 24);
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
-        ctx.lineWidth = 2;
-        drawRoundRect(ctx, 44, 44, W - 88, H - 88, 18);
-        ctx.stroke();
-
-        // 3. Header
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        setDir();
-        ctx.fillStyle = '#facc15';
-        ctx.font = `700 46px ${fonts.body}`;
-        ctx.fillText(t('poster.brand'), W / 2, 102);
-
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = `400 26px ${fonts.body}`;
-        ctx.fillText(t('poster.tagline'), W / 2, 158);
-
-        const lineGrad = ctx.createLinearGradient(140, 0, W - 140, 0);
-        lineGrad.addColorStop(0, 'rgba(212,175,55,0)');
-        lineGrad.addColorStop(0.5, 'rgba(250,204,21,0.95)');
-        lineGrad.addColorStop(1, 'rgba(212,175,55,0)');
-        ctx.strokeStyle = lineGrad;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(140, 198);
-        ctx.lineTo(W - 140, 198);
-        ctx.stroke();
-
-        // 4. Category & "urgent" badges
-        const isHiring = ad.type !== 'seeking';
-        const mainBadgeText = t(isHiring ? 'poster.badgeHiring' : 'poster.badgeSeeking');
-        const urgentText = ad.urgent ? t('poster.urgent') : '';
-        const badgeGap = ad.urgent ? 18 : 0;
-
-        let badgeFontSize = 26;
-        ctx.font = `700 ${badgeFontSize}px ${fonts.body}`;
-        let urgentW = ad.urgent ? ctx.measureText(urgentText).width + 52 : 0;
-        while (badgeFontSize > 18 && ctx.measureText(mainBadgeText).width + 64 + urgentW + badgeGap > W - 120) {
-          badgeFontSize -= 2;
-          ctx.font = `700 ${badgeFontSize}px ${fonts.body}`;
-          urgentW = ad.urgent ? ctx.measureText(urgentText).width + 52 : 0;
-        }
-        const mainBadgeW = ctx.measureText(mainBadgeText).width + 64;
-        const totalBadgeW = mainBadgeW + urgentW + badgeGap;
-        const badgeStartX = (W - totalBadgeW) / 2;
-        const badgeY = 230;
-        const badgeH = 62;
-
-        if (ad.urgent) {
-          ctx.fillStyle = '#b91c1c';
-          drawRoundRect(ctx, badgeStartX, badgeY, urgentW, badgeH, 31);
-          ctx.fill();
-          ctx.strokeStyle = '#fecaca';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = '#ffffff';
-          setDir();
-          ctx.textAlign = 'center';
-          ctx.fillText(urgentText, badgeStartX + urgentW / 2, badgeY + badgeH / 2 + 2);
-        }
-
-        const mainBadgeX = ad.urgent ? badgeStartX + urgentW + badgeGap : badgeStartX;
-        ctx.fillStyle = isHiring ? '#facc15' : '#bae6fd';
-        drawRoundRect(ctx, mainBadgeX, badgeY, mainBadgeW, badgeH, 31);
-        ctx.fill();
-        ctx.fillStyle = '#064e3b';
-        setDir();
-        ctx.textAlign = 'center';
-        ctx.fillText(mainBadgeText, mainBadgeX + mainBadgeW / 2, badgeY + badgeH / 2 + 2);
-
-        // 5. Main white card
-        const cardX = 72;
-        const cardY = 322;
-        const cardW = W - 144;
-        const cardH = 706;
-        const padX = 52;
-        const innerW = cardW - padX * 2;
-        const rightEdge = cardX + cardW - padX;
-
-        ctx.save();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 10;
-        ctx.fillStyle = '#fffdf7';
-        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 28);
-        ctx.fill();
-        ctx.restore();
-
-        ctx.save();
-        drawRoundRect(ctx, cardX, cardY, cardW, 12, 6);
-        ctx.clip();
-        ctx.fillStyle = '#d4af37';
-        ctx.fillRect(cardX, cardY, cardW, 12);
-        ctx.restore();
-
-        // 6. Poster title (up to 2 lines)
-        let cursorY = cardY + 76;
-        ctx.fillStyle = '#064e3b';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        setDir();
-        ctx.font = `700 44px ${fonts.title}`;
-
-        const titleLines = wrapPosterText(ctx, ad.title || (isHiring ? t('poster.badgeHiring') : t('poster.badgeSeeking')), innerW - 20, 2);
-        const titleLineHeight = 82;
-        titleLines.forEach((line, i) => {
-          ctx.fillText(line, W / 2, cursorY + i * titleLineHeight);
-        });
-
-        cursorY += titleLines.length * titleLineHeight - 16;
-
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(cardX + padX, cursorY);
-        ctx.lineTo(rightEdge, cursorY);
-        ctx.stroke();
-        cursorY += 26;
-
-        // 7. Key info rows (empty ones are hidden automatically)
-        const infoRows = [
-          { label: t(isHiring ? 'poster.labelOrg' : 'poster.labelName'), value: ad.organization },
-          { label: t('poster.labelLocation'), value: ad.location },
-          { label: t('poster.labelSalary'), value: ad.salary },
-          { label: ad.kind === 'teacher' ? t('poster.labelSubjects') : t('poster.labelBenefits'), value: ad.benefits }
-        ].filter((row) => row.value && String(row.value).trim().length > 0);
-
-        const rowH = 58;
-        const rowGap = 10;
-
-        for (const row of infoRows) {
-          ctx.fillStyle = '#ecfdf5';
-          drawRoundRect(ctx, cardX + padX, cursorY, innerW, rowH, 14);
-          ctx.fill();
-
-          ctx.fillStyle = '#0f766e';
-          drawRoundRect(ctx, rightEdge - 8, cursorY + 10, 8, rowH - 20, 4);
-          ctx.fill();
-
-          setDir();
-          ctx.textAlign = 'right';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#064e3b';
-          ctx.font = `700 26px ${fonts.body}`;
-          const labelX = rightEdge - 24;
-          ctx.fillText(row.label, labelX, cursorY + rowH / 2 + 2);
-          const labelW = ctx.measureText(row.label).width;
-
-          const valX = labelX - labelW - 18;
-          const valMaxW = valX - (cardX + padX + 18);
-          drawFittedRightText(ctx, String(row.value).trim(), valX, cursorY + rowH / 2 + 2, valMaxW, 26, 19, '#1e293b', fonts.body, false);
-
-          cursorY += rowH + rowGap;
-        }
-
-        // 8. Short details / qualifications
-        if (ad.details && String(ad.details).trim()) {
-          cursorY += 16;
-          const maxBottomY = cardY + cardH - 24;
-          const lineH = 44;
-          const availableLines = Math.floor((maxBottomY - cursorY) / lineH);
-          if (availableLines >= 1) {
-            ctx.font = `400 25px ${fonts.body}`;
-            ctx.fillStyle = '#334155';
-            ctx.textAlign = 'right';
-            setDir();
-            const detailLines = wrapPosterText(ctx, ad.details, innerW - 16, Math.min(availableLines, 4));
-            detailLines.forEach((line, i) => {
-              ctx.fillText(line, rightEdge - 8, cursorY + 18 + i * lineH);
-            });
-          }
-        }
-
-        // 9. Contact strip
-        const ctaY = 1060;
-        const ctaH = 116;
-        const ctaGrad = ctx.createLinearGradient(cardX, ctaY, cardX + cardW, ctaY + ctaH);
-        ctaGrad.addColorStop(0, '#facc15');
-        ctaGrad.addColorStop(0.5, '#eab308');
-        ctaGrad.addColorStop(1, '#d4af37');
-        ctx.fillStyle = ctaGrad;
-        drawRoundRect(ctx, cardX, ctaY, cardW, ctaH, 22);
-        ctx.fill();
-
-        ctx.fillStyle = '#064e3b';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        setDir();
-        ctx.font = `700 25px ${fonts.body}`;
-        ctx.fillText(t('poster.contactCta'), W / 2, ctaY + 34);
-
-        ctx.direction = 'ltr';
-        ctx.font = `800 44px ${POSTER_LATIN_FONT}`;
-        ctx.fillText(String(ad.phone || 'madarisjob.com').trim(), W / 2, ctaY + 80);
-
-        // 10. Footer
-        ctx.direction = 'ltr';
-        ctx.fillStyle = '#facc15';
-        ctx.font = `800 32px ${POSTER_LATIN_FONT}`;
-        ctx.fillText('madarisjob.com', W / 2, 1236);
-
-        ctx.direction = lang === 'en' ? 'ltr' : 'rtl';
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = `400 23px ${fonts.body}`;
-        ctx.fillText(t('poster.footerNote'), W / 2, 1280);
-      }
-
-      async function openPosterDialog(kind, record) {
-        const ad = kind === 'teacher' ? buildTeacherPosterData(record) : buildJobPosterData(record);
-        const safeId = String(record.id || 'poster').replace(/[^a-zA-Z0-9_-]/g, '');
-        activePoster = { ad, fileName: `madarisjob-${kind}-${safeId}.png` };
-        dom.posterTitle.textContent = ad.title || ad.organization || '';
-        dom.posterStatus.textContent = '';
-        dom.posterDialog.showModal();
-        await renderPosterCanvas(dom.posterCanvas, ad);
-        dom.posterStatus.textContent = t('poster.ready');
-      }
-
-      function canvasToPosterBlob() {
-        return new Promise((resolve) => {
-          dom.posterCanvas.toBlob((blob) => resolve(blob), 'image/png');
-        });
-      }
-
-      async function downloadActivePoster() {
-        if (!activePoster) return false;
-        const blob = await canvasToPosterBlob();
-        if (!blob) return false;
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = activePoster.fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        return true;
-      }
-
-      async function shareActivePoster() {
-        if (!activePoster) return 'failed';
-        const blob = await canvasToPosterBlob();
-        if (!blob) return 'failed';
-        const file = new File([blob], activePoster.fileName, { type: 'image/png' });
-        const shareText = `${activePoster.ad.title}\n${activePoster.ad.phone}\nhttps://madarisjob.com`;
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: activePoster.ad.title, text: shareText });
-            return 'shared';
-          } catch (err) {
-            if (err.name === 'AbortError') return 'cancelled';
-          }
-        }
-        const ok = await downloadActivePoster();
-        return ok ? 'fallback-download' : 'failed';
       }
 
       /* ======================================================================
@@ -8784,19 +8206,6 @@
         document.getElementById('mobile-register-teacher-btn').addEventListener('click', () => openRegisterTeacherModal());
         document.getElementById('mosque-post-opening-btn').addEventListener('click', () => openPostJobModal('mosque'));
         document.getElementById('mosque-register-imam-btn').addEventListener('click', () => openRegisterTeacherModal('imam'));
-
-        // Poster generator actions
-        dom.posterDownloadBtn.addEventListener('click', async () => {
-          const ok = await downloadActivePoster();
-          dom.posterStatus.textContent = ok ? t('poster.downloaded') : t('poster.downloadFailed');
-        });
-        dom.posterShareBtn.addEventListener('click', async () => {
-          const result = await shareActivePoster();
-          if (result === 'shared') dom.posterStatus.textContent = t('poster.shared');
-          else if (result === 'fallback-download') dom.posterStatus.textContent = t('poster.shareUnsupported');
-          else if (result === 'failed') dom.posterStatus.textContent = t('poster.downloadFailed');
-        });
-        dom.posterDialog.addEventListener('close', () => { activePoster = null; });
 
         // Modal Dynamic Mode Sync
         dom.postJobForm.querySelectorAll('input[name="openingType"]').forEach((radio) => {
